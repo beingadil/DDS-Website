@@ -167,7 +167,7 @@
 
 /* -- Home hero (layout cloned from the Celestia Smiles hero screenshot) ------ */
 .hero-stage {
-  background: #f5f9ff;
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 30%, #edf5ff 100%);
 }
 .hero-blue-text {
   background: linear-gradient(180deg, #1565d8 0%, #0b49a8 55%, #072e72 100%);
@@ -192,7 +192,7 @@
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
-  color: rgba(10, 63, 150, 0.07);
+  color: rgba(10, 63, 150, 0.08);
   user-select: none;
 }
 
@@ -372,8 +372,7 @@
   width: 100%;
   max-width: 100%;
   margin-top: 0;
-  border: 1px solid rgba(9, 10, 12, 0.06);
-  border-top: 0;
+  border: 0;
   border-radius: 0;
   background: rgba(255, 255, 255, 0.86);
   -webkit-backdrop-filter: blur(16px) saturate(140%);

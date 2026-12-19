@@ -143,7 +143,7 @@ export function initGlassArch(canvas, { url, onReady, onError } = {}) {
     const w = canvas.clientWidth || 1;
     const h = canvas.clientHeight || 1;
     const aspect = w / h;
-    const fillW = aspect >= 1.45 ? 0.42 : aspect >= 1.0 ? 0.54 : 0.68;
+    const fillW = aspect >= 1.45 ? 0.52 : aspect >= 1.0 ? 0.62 : 0.74;
     dist = radius / (Math.tan(THREE.MathUtils.degToRad(fov / 2)) * aspect * fillW);
     camera.aspect = aspect;
     camera.updateProjectionMatrix();

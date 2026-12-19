@@ -14,10 +14,10 @@ const WHATSAPP_GLYPH = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden
 // (no AI-generated image is used).
 export function heroHTML() {
   return `<section class="hero-stage relative isolate w-full overflow-hidden">
-    <div class="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14">
-      <div class="relative flex min-h-[calc(100vh-82px)] flex-col max-lg:pb-16 lg:block lg:pb-24">
+    <div class="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-10 xl:px-16">
+      <div class="relative flex min-h-[calc(100vh-96px)] flex-col max-lg:pb-12 lg:block lg:pb-16">
         <!-- Left statement -->
-        <div class="relative z-20 flex flex-col items-start gap-5 pt-7 sm:gap-6 sm:pt-10 lg:absolute lg:left-0 lg:top-0 lg:w-[40%] lg:pt-14 xl:pt-20">
+        <div class="relative z-20 flex flex-col items-start gap-4 pt-6 sm:gap-5 sm:pt-8 lg:absolute lg:left-0 lg:top-0 lg:w-[40%] lg:pt-12 xl:pt-16">
           <h1 class="hero-blue-text font-ivy-pesto text-[40px] font-normal leading-[1.04] tracking-[-0.03em] sm:text-[50px] lg:text-[52px] xl:text-[66px]">
             <span class="block">Every smile starts</span>
             <span class="block">with a design</span>
@@ -37,7 +37,7 @@ export function heroHTML() {
         </div>
 
         <!-- Right statement + CTA -->
-        <div class="relative z-20 mt-4 flex flex-col items-start gap-5 sm:gap-7 lg:absolute lg:right-0 lg:top-[52%] lg:mt-0 lg:w-[32%] lg:-translate-y-1/2">
+        <div class="relative z-20 mt-3 flex flex-col items-start gap-4 sm:gap-5 lg:absolute lg:right-0 lg:top-[50%] lg:mt-0 lg:w-[32%] lg:-translate-y-1/2">
           <h2 class="hero-blue-text font-ivy-pesto text-[32px] font-normal leading-[1.05] tracking-[-0.03em] sm:text-[42px] lg:text-[40px] xl:text-[54px]">
             <span class="block">Digital dentistry</span>
             <span class="block">made personal.</span>
@@ -50,7 +50,7 @@ export function heroHTML() {
         </div>
 
         <!-- Ghost watermark -->
-        <div class="hero-watermark pointer-events-none absolute inset-x-0 bottom-[-0.06em] z-10 text-center" aria-hidden="true">Digital Dental Solution</div>
+        <div class="hero-watermark pointer-events-none absolute inset-x-0 bottom-[-0.02em] z-10 text-center" aria-hidden="true">Digital Dental Solution</div>
       </div>
     </div>
   </section>`;
