@@ -1,0 +1,47 @@
+import "./style.css";
+import Lenis from "lenis";
+import { renderShell, initShell } from "./shell.js";
+import { initCookie } from "./cookie.js";
+import { initReveal } from "./reveal.js";
+import { initLightbox } from "./lightbox.js";
+import * as home from "./pages/home.js";
+import * as services from "./pages/services.js";
+import * as gallery from "./pages/gallery.js";
+import * as workflow from "./pages/workflow.js";
+import * as contact from "./pages/contact.js";
+
+const PAGES = { home, services, gallery, workflow, contact };
+const requested = document.body.dataset.page || "home";
+const pageName = PAGES[requested] ? requested : "home";
+const page = PAGES[pageName];
+
+const container = document.getElementById("instruct-main-container");
+const app = document.getElementById("app");
+
+// 1. Shared shell: header, main slot, footer, floating WhatsApp button.
+app.innerHTML = renderShell(pageName);
+
+// 2. Page content into the main slot.
+const mount = document.getElementById("page-main");
+mount.innerHTML = page.render();
+
+// 3. Lenis smooth scroll on the app container (same setup as the source).
+const lenis = new Lenis({
+  wrapper: container,
+  content: container.firstElementChild,
+  lerp: 0.1,
+  smoothWheel: true,
+});
+
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+// 4. Behaviours.
+initShell({ container, lenis, page: pageName });
+page.init?.({ container, lenis });
+initReveal();
+initLightbox();
+initCookie();

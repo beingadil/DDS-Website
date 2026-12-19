@@ -1,0 +1,486 @@
+// ---------------------------------------------------------------------------
+// Digital Dental Solution — all site content and links in one place.
+// ---------------------------------------------------------------------------
+
+export const SITE = {
+  name: "Digital Dental Solution",
+  shortName: "DDS",
+  tagline: "Your digital dental lab",
+  // TODO(client): replace the placeholders below with the real details.
+  whatsappNumber: "923000000000",
+  phoneDisplay: "+92 300 0000000",
+  email: "hello@digitaldentalsolution.com",
+  hours: "Mon – Sat : 10am – 10pm",
+  locations: [
+    {
+      city: "Gujranwala",
+      label: "Lab & production",
+      address: "Gujranwala, Punjab, Pakistan",
+      note: "Aligner planning, CAD design and production. Address to be added.",
+    },
+    {
+      city: "Lahore",
+      label: "Home intraoral scan",
+      address: "Lahore, Punjab, Pakistan",
+      note: "Home and clinic visits by booking. Areas to be added.",
+    },
+  ],
+  // Add real profile URLs later, e.g. { name: "Instagram", icon: "photo", href: "https://instagram.com/..." }
+  socials: [],
+};
+
+export const ASSET_BASE = "/sites/digital-dental-solution";
+export const img = (path) => `${ASSET_BASE}/images/${path}`;
+export const vid = (path) => `${ASSET_BASE}/videos/${path}`;
+export const asset = (path) => `${ASSET_BASE}/${path}`;
+
+export function waLink(message) {
+  const base = `https://wa.me/${SITE.whatsappNumber}`;
+  if (!message) return base;
+  return `${base}?text=${encodeURIComponent(message)}`;
+}
+
+export const WHATSAPP_DEFAULT_MESSAGE =
+  "Hello Digital Dental Solution, I would like to ask about a digital dental case.";
+
+/* ------------------------------ Navigation ------------------------------ */
+
+export const NAV_LINKS = [
+  { label: "Services", href: "/services.html", dropdown: true },
+  { label: "Gallery", href: "/gallery.html" },
+  { label: "Workflow", href: "/workflow.html" },
+  { label: "Contact", href: "/contact.html" },
+];
+
+export const CHIP_LABELS = {
+  "3S": "3Shape",
+  EX: "exocad",
+  iT: "iTero",
+  TR: "TRIOS",
+  ME: "Medit",
+  PS: "Primescan",
+};
+
+/* ------------------------------- Services -------------------------------- */
+
+export const SERVICE_GROUPS = [
+  { id: "all", label: "All services", subtitle: "Everything our digital dental lab does" },
+  { id: "aligners", label: "Aligners", subtitle: "Clear aligner planning and in-house manufacturing" },
+  { id: "restorative", label: "Restorative", subtitle: "Crowns, veneers, inlays and endo crowns" },
+  { id: "planning", label: "Implant planning", subtitle: "Scan and CBCT based implant planning" },
+  { id: "scan", label: "Home scan", subtitle: "Home-based intraoral scan in Lahore & Gujranwala" },
+];
+
+export const SERVICES = [
+  {
+    id: "clear-aligner-planning",
+    name: "Clear Aligner Planning",
+    short: "Treatment planning with staging, attachments and IPR, ready for your approval.",
+    description:
+      "Send the intraoral scan and your prescription. We plan the movement from the first tray to the final position, including attachments and IPR, then send the setup back for your approval within 12–24 hours.",
+    icon: "sparkles",
+    group: "aligners",
+    chips: ["3S", "EX"],
+    bullets: ["Digital staging from start to final position", "Attachment and IPR plan", "Refinements after review", "Plan approved before any tray is made"],
+    image: "home/aligner-manufacturing.webp",
+  },
+  {
+    id: "clear-aligner-manufacturing",
+    name: "Clear Aligner Manufacturing",
+    short: "From the approved setup to finished trays and retainers, made in-house.",
+    description:
+      "Once you approve the digital setup, we print the models, thermoform the clear aligner trays and finish them in our lab. Retainers and refinement trays are available on the same case.",
+    icon: "cube",
+    group: "aligners",
+    chips: ["3S", "EX"],
+    bullets: ["Trays made from the approved setup", "Refinement trays and retainers", "Case label with patient and tray number", "Shipped to your clinic"],
+    image: "home/aligner-manufacturing.webp",
+  },
+  {
+    id: "zirconia-crowns",
+    name: "Zirconia Crowns",
+    short: "Scan-based zirconia crowns with clean margins and contacts, ready for the mill.",
+    description:
+      "Full-contour zirconia crowns designed on exocad and 3Shape from your intraoral scan. Margins, contacts and occlusion are checked so the crown seats with less chair time.",
+    icon: "cube",
+    group: "restorative",
+    chips: ["EX", "3S"],
+    bullets: ["Anatomic or reduced occlusal design", "Margin and contact check", "Mill-ready STL and design report", "Single units, bridges and implant crowns"],
+    image: "cad/crown-design.jpeg",
+  },
+  {
+    id: "emax-crowns",
+    name: "E-max Crowns",
+    short: "Lithium disilicate crowns planned for natural translucency and a strong fit.",
+    description:
+      "E-max crowns for anterior and posterior cases, designed with the reduction and cement space your mill or pressing workflow needs.",
+    icon: "sparkles",
+    group: "restorative",
+    chips: ["EX", "3S"],
+    bullets: ["Anterior and posterior units", "Natural contour and shade space", "Mill or press-ready design", "Fast revisions"],
+    image: "cad/anterior-bridge-design.jpeg",
+  },
+  {
+    id: "lithium-disilicate",
+    name: "Lithium Disilicate",
+    short: "Crowns, veneers and onlays designed for lithium disilicate blocks.",
+    description:
+      "Design for E-max and other lithium disilicate materials. We plan the cut-back and connector sizes so the finished unit stays strong.",
+    icon: "beaker",
+    group: "restorative",
+    chips: ["3S", "EX"],
+    bullets: ["Crowns, veneers and onlays", "Connector size check for bridges", "Cut-back design for layering", "Mill-ready files"],
+    image: "cad/bridge-design.jpeg",
+  },
+  {
+    id: "veneers",
+    name: "Veneers",
+    short: "Thin veneers planned for a balanced smile line and a natural surface texture.",
+    description:
+      "Smile design and veneer planning from your scans and photos. We plan the shape and thickness, then send the approved design for production.",
+    icon: "heart",
+    group: "restorative",
+    chips: ["3S", "EX"],
+    bullets: ["Smile line and proportion check", "Minimal preparation planning", "Surface texture and anatomy", "Metal-free and porcelain options"],
+    image: "cad/anterior-bridge-design.jpeg",
+  },
+  {
+    id: "inlay-onlay",
+    name: "Inlay / Onlay",
+    short: "Conservative inlays and onlays with a precise, sealed fit.",
+    description:
+      "Digitally designed inlays and onlays that remove less tooth structure than a full crown. Each piece is checked for fit and contact before it goes to the mill.",
+    icon: "squares-2x2",
+    group: "restorative",
+    chips: ["EX", "3S"],
+    bullets: ["Conservative preparation", "Clean internal fit", "Occlusal and proximal contact check", "Single or multi-unit"],
+    image: "cad/posterior-crown-design.jpeg",
+  },
+  {
+    id: "endo-crowns",
+    name: "Endo Crowns",
+    short: "Endo crowns designed for a strong, sealed fit after root canal treatment.",
+    description:
+      "Digital endo crowns with a deep core and reduced wall thickness. We design the internal relief so the crown seats fully on the prepared tooth.",
+    icon: "shield-check",
+    group: "restorative",
+    chips: ["EX", "3S"],
+    bullets: ["Deep core and internal relief", "Margins placed on sound tooth", "Reduced wall thickness", "Mill-ready STL"],
+    image: "cad/crown-design.jpeg",
+  },
+  {
+    id: "scan-based-pfm",
+    name: "Scan-based PFM Crowns",
+    short: "PFM crowns designed from your intraoral scan, no impression needed.",
+    description:
+      "Porcelain-fused-to-metal crowns with a digitally designed coping and the same anatomy as a full-contour crown. Send the scan and shade; we send back the design ready for production.",
+    icon: "cpu-chip",
+    group: "restorative",
+    chips: ["EX", "3S"],
+    bullets: ["Scan-based coping design", "Even ceramic space", "Metal and zirconia-ceramic options", "Mill-ready files"],
+    image: "cad/bridge-design.jpeg",
+  },
+  {
+    id: "scan-based-zirconia",
+    name: "Scan-based Zirconia Crowns",
+    short: "Zirconia crowns designed directly from intraoral scans.",
+    description:
+      "The same full-contour zirconia workflow, built only from your digital scan and prescription. No physical model is needed unless you ask for a printed one.",
+    icon: "bolt",
+    group: "restorative",
+    chips: ["EX", "3S"],
+    bullets: ["Direct from scan to design", "Optional printed model", "Margin and occlusion check", "12–24 hour turnaround"],
+    image: "cad/posterior-crown-design.jpeg",
+  },
+  {
+    id: "implant-planning",
+    name: "Implant Planning",
+    short: "Implant position, angle and guide planning from CBCT and scans.",
+    description:
+      "We plan the implant position, angle and size from CBCT data and intraoral scans, and prepare the surgical guide design for your review before grinding or printing.",
+    icon: "cog-6-tooth",
+    group: "planning",
+    chips: ["EX", "3S"],
+    bullets: ["CBCT and scan alignment", "3D implant position and angle", "Surgical guide design", "Implant crown design after healing"],
+    image: "cad/implant-crown-design.jpeg",
+  },
+  {
+    id: "home-intraoral-scan",
+    name: "Home Intraoral Scan",
+    short: "We bring the intraoral scanner to your home or clinic in Lahore & Gujranwala.",
+    description:
+      "No scanner at your clinic? We visit your home or clinic with an intraoral scanner, capture the full arch digitally and send the files straight to the lab. For patients and clinics in Lahore and Gujranwala.",
+    icon: "home-modern",
+    group: "scan",
+    chips: ["iT", "TR", "ME", "PS"],
+    bullets: ["Visit at your home or clinic", "Full upper and lower arch scan", "Bite registration and photos", "Files shared with your dentist"],
+    image: "home/workstation.png",
+  },
+];
+
+/* ------------------------ Hero pills + card grid ------------------------ */
+
+export const HERO_CATEGORIES = [
+  { id: "featured", label: "Featured", subtitle: "Explore what Digital Dental Solution can do", icon: "squares-2x2" },
+  { id: "aligners", label: "Aligners", subtitle: "Planning and manufacturing in one digital lab", icon: "sparkles" },
+  { id: "restorative", label: "Restorative", subtitle: "Crowns, veneers and inlays designed for the mill", icon: "shield-check" },
+  { id: "more", label: "More services", subtitle: "Everyday lab work, fully digital", icon: "plus" },
+];
+
+export const HERO_TEMPLATES = {
+  featured: [
+    {
+      title: "Clear Aligners",
+      description: "Plan, stage and manufacture clear aligners in one digital lab",
+      image: "home/aligner-manufacturing.webp",
+      chips: ["3S", "EX", "iT", "TR"],
+    },
+    {
+      title: "Zirconia Crowns",
+      description: "Scan-based zirconia with clean margins and contacts",
+      image: "cad/crown-design.jpeg",
+      chips: ["EX", "3S"],
+    },
+    {
+      title: "Implant Planning",
+      description: "Implant position, angle and guide design from CBCT and scans",
+      image: "cad/implant-crown-design.jpeg",
+      chips: ["EX", "3S"],
+    },
+    {
+      title: "Home Intraoral Scan",
+      description: "We scan at your home or clinic in Lahore & Gujranwala",
+      image: "home/clinicians-reviewing-plan.jpeg",
+      chips: ["iT", "TR", "ME", "PS"],
+    },
+  ],
+  aligners: [
+    { title: "Aligner Planning", description: "Staging, attachments and IPR planned on 3Shape and exocad", icon: "sparkles", chips: ["3S", "EX"] },
+    { title: "Aligner Manufacturing", description: "From approved setup to finished trays and retainers, made in-house", icon: "cube" },
+    { title: "Implant Planning", description: "CBCT-based implant position and guide design", icon: "cog-6-tooth", chips: ["EX", "3S"] },
+    { title: "Home Intraoral Scan", description: "Digital scans at your home or clinic in Lahore & Gujranwala", icon: "home-modern", chips: ["iT", "TR", "ME", "PS"] },
+  ],
+  restorative: [
+    { title: "Zirconia Crowns", description: "Full-contour zirconia designed for the mill", icon: "cube", chips: ["EX", "3S"] },
+    { title: "E-max Crowns", description: "Lithium disilicate crowns with natural translucency", icon: "sparkles", chips: ["EX", "3S"] },
+    { title: "Veneers", description: "Thin veneers planned for a balanced smile line", icon: "heart", chips: ["3S", "EX"] },
+    { title: "Inlay / Onlay", description: "Conservative inlays and onlays with a precise, sealed fit", icon: "squares-2x2", chips: ["EX", "3S"] },
+  ],
+  more: [
+    { title: "Lithium Disilicate", description: "Crowns, veneers and onlays designed for lithium disilicate blocks", icon: "beaker", chips: ["3S", "EX"] },
+    { title: "Endo Crowns", description: "Deep-core endo crowns designed for a strong, sealed fit", icon: "shield-check", chips: ["EX", "3S"] },
+    { title: "Scan-based PFM", description: "PFM crowns designed from your intraoral scan", icon: "cpu-chip", chips: ["EX", "3S"] },
+    { title: "Scan-based Zirconia", description: "Zirconia crowns designed directly from scans", icon: "bolt", chips: ["EX", "3S"] },
+  ],
+};
+
+/* -------------------- "From scan to smile" scroll steps -------------------- */
+
+export const MEET_STEPS = [
+  {
+    id: "scan",
+    icon: "cube-transparent",
+    label: "Scan",
+    title: ["Send the scan,", "from anywhere"],
+    description:
+      "Export from any intraoral scanner — iTero, TRIOS, Medit, CEREC, Primescan or open STL — and send it on WhatsApp with your prescription. In Lahore and Gujranwala we can also visit your clinic or home and scan the case for you.",
+  },
+  {
+    id: "design",
+    icon: "paint-brush",
+    label: "Design",
+    title: ["We plan and", "design it"],
+    description:
+      "Aligner staging or restorative CAD in exocad and 3Shape. Our technicians design margins, contacts and occlusion, then send the case back for your approval within 12–24 hours.",
+  },
+  {
+    id: "deliver",
+    icon: "truck",
+    label: "Deliver",
+    title: ["Approve, then", "we produce"],
+    description:
+      "Download mill-ready files for your lab, or let us manufacture the clear aligners in-house and ship them to your clinic. No online payment: you confirm every case on WhatsApp first.",
+  },
+];
+
+/* -------------------- "Every case, one digital lab" cards -------------------- */
+
+export const USE_CASES = [
+  {
+    id: "aligners",
+    icon: "sparkles",
+    label: "Aligners",
+    prompt:
+      "Plan this clear aligner case: staging, attachments and IPR. Send the digital setup back for my approval before we make the trays.",
+    video: "aligners.mp4",
+    image: "home/aligner-manufacturing.webp",
+  },
+  {
+    id: "crowns",
+    icon: "shield-check",
+    label: "Crown & Bridge",
+    prompt:
+      "Design a scan-based zirconia crown on tooth 46 with clean margins and contacts, and send the mill-ready STL with the design report.",
+    video: "crown-bridge.mp4",
+    image: "cad/crown-design.jpeg",
+  },
+  {
+    id: "implants",
+    icon: "cog-6-tooth",
+    label: "Implant Planning",
+    prompt:
+      "Plan the implant position, angle and size from this CBCT and scan. Prepare a surgical guide design for my review.",
+    video: "implant-planning.mp4",
+    image: "cad/implant-crown-design.jpeg",
+  },
+  {
+    id: "homescan",
+    icon: "home-modern",
+    label: "Home Intraoral Scan",
+    prompt:
+      "Book a home intraoral scan in Lahore or Gujranwala. I will send my location on WhatsApp and pick a time slot.",
+    video: "home-scan.mp4",
+    image: "home/workstation.png",
+  },
+];
+
+/* ------------------------------- Gallery ---------------------------------- */
+
+export const GALLERY_FILTERS = [
+  { id: "all", label: "All cases" },
+  { id: "crowns", label: "Crowns" },
+  { id: "bridges", label: "Bridges" },
+  { id: "implants", label: "Implants" },
+  { id: "dentures", label: "Dentures & splints" },
+  { id: "aligners", label: "Aligner cases" },
+];
+
+export const GALLERY_CASES = [
+  { title: "Anterior Crown Design", tag: "crowns", tagLabel: "Crowns", image: "cad/crown-design.jpeg", note: "Scan-based zirconia crown with natural incisal anatomy." },
+  { title: "Posterior Crown Design", tag: "crowns", tagLabel: "Crowns", image: "cad/posterior-crown-design.jpeg", note: "Molar crown with checked contacts and occlusion." },
+  { title: "Anterior Bridge Design", tag: "bridges", tagLabel: "Bridges", image: "cad/anterior-bridge-design.jpeg", note: "Three-unit anterior bridge with balanced proportions." },
+  { title: "Bridge Design", tag: "bridges", tagLabel: "Bridges", image: "cad/bridge-design.jpeg", note: "Multi-unit bridge designed for the mill." },
+  { title: "Implant Crown Design", tag: "implants", tagLabel: "Implants", image: "cad/implant-crown-design.jpeg", note: "Screw-retained implant crown on a digital model." },
+  { title: "All-on-6 Full-Arch Design", tag: "implants", tagLabel: "Implants", image: "cad/all-on-6-design.jpeg", note: "Full-arch implant bridge planned for a stable bite." },
+  { title: "Full Denture Design", tag: "dentures", tagLabel: "Dentures & splints", image: "cad/full-denture-design.jpeg", note: "Digital complete denture set-up." },
+  { title: "Complete Denture Design", tag: "dentures", tagLabel: "Dentures & splints", image: "cad/complete-denture-design.jpeg", note: "Upper and lower complete denture design." },
+  { title: "Partial Framework Design", tag: "dentures", tagLabel: "Dentures & splints", image: "cad/partial-framework-design.jpeg", note: "Removable partial framework design." },
+  { title: "Occlusal Splint Design", tag: "dentures", tagLabel: "Dentures & splints", image: "cad/splint-design.jpeg", note: "Occlusal splint designed for a night guard case." },
+  { title: "Crossbite — Initial", tag: "aligners", tagLabel: "Aligner cases", image: "cad/crossbite-initial.png", note: "Starting position before aligner treatment." },
+  { title: "Crossbite — Final", tag: "aligners", tagLabel: "Aligner cases", image: "cad/crossbite-final.png", note: "Final position after the approved aligner setup." },
+];
+
+export const HOME_GALLERY_IDS = [0, 2, 4, 7, 9, 11];
+
+/* ------------------------------- Why us ----------------------------------- */
+
+export const STATS = [
+  { value: "12–24h", label: "CAD turnaround" },
+  { value: "~95%", label: "First-pass approval" },
+  { value: "2023", label: "Established" },
+  { value: "3", label: "Core CAD platforms" },
+];
+
+export const WHY_CARDS = [
+  {
+    title: "CAD built for the mill",
+    text: "Every restoration is designed with margins, contacts and nesting in mind — ready for milling or printing.",
+    icon: "cube",
+  },
+  {
+    title: "Aligner plan + manufacture",
+    text: "We do not stop at staging files. We plan and manufacture clear aligners for your patients in-house.",
+    icon: "sparkles",
+  },
+  {
+    title: "12–24 hour CAD turnaround",
+    text: "Most CAD and planning cases return fast so your chair time and lab schedule stay protected.",
+    icon: "clock",
+  },
+  {
+    title: "exocad · 3Shape · OnyxCeph",
+    text: "Specialist technicians working on the platforms your clinic and lab already use.",
+    icon: "cpu-chip",
+  },
+  {
+    title: "~95% first-pass approval",
+    text: "Fewer redesign loops — cleaner CAD, clearer communication and smoother production.",
+    icon: "check-badge",
+  },
+  {
+    title: "Built for clinics and labs",
+    text: "Whether you need design-only outsourcing or finished aligners, we fit your digital workflow.",
+    icon: "building-office",
+  },
+];
+
+/* ------------------------------- Workflow --------------------------------- */
+
+export const WORKFLOW_STEPS = [
+  {
+    n: "01",
+    title: "Case intake",
+    icon: "chat-bubble-oval-left",
+    text: "Send the scans, prescription and case notes on WhatsApp. Tell us the service and the shade or setup you need.",
+    points: ["Message us on WhatsApp", "Attach STL, PLY or scans", "Add your prescription"],
+  },
+  {
+    n: "02",
+    title: "Scans & record review",
+    icon: "magnifying-glass",
+    text: "We check the scan quality, bite and case records before design starts. If anything is missing, we tell you in hours, not days.",
+    points: ["Scan quality check", "Bite and records check", "Clear list of any missing items"],
+  },
+  {
+    n: "03",
+    title: "CAD design / treatment planning",
+    icon: "paint-brush",
+    text: "Our technicians design the aligner staging or restorative CAD on exocad and 3Shape, then send it back for your approval.",
+    points: ["Aligner staging and IPR", "Crown, bridge and veneer CAD", "Implant position and guide design"],
+  },
+  {
+    n: "04",
+    title: "Production files or manufacturing",
+    icon: "cube",
+    text: "After you approve, download mill or print-ready files — or we produce the clear aligners and ship them to your clinic.",
+    points: ["Mill-ready STL and design report", "In-house aligner production", "Shipping to your clinic"],
+  },
+];
+
+export const WORKFLOW_CHECKLIST = [
+  "Upper and lower arch scans (STL, PLY or scanner link)",
+  "Bite registration in centric occlusion",
+  "Prescription: service, teeth, shade and material",
+  "Photos for veneer and smile design cases",
+  "CBCT / DICOM files for implant planning",
+  "Your clinic name and patient ID on the case",
+];
+
+/* --------------------------------- FAQs ----------------------------------- */
+
+export const FAQS = [
+  {
+    q: "How do I send a case?",
+    a: "Message us on WhatsApp with your scans and prescription. We reply within hours and confirm the price and delivery time on WhatsApp before we start.",
+  },
+  {
+    q: "Do I need a 3D scanner?",
+    a: "No. You can send scans from any intraoral scanner. If you do not have a scanner, we can visit your home or clinic in Lahore or Gujranwala and scan the case for you.",
+  },
+  {
+    q: "How fast is a CAD design returned?",
+    a: "Most CAD and aligner planning cases are sent back for approval within 12–24 hours after we receive a complete case.",
+  },
+  {
+    q: "How do I pay?",
+    a: "There is no online payment on this website. We confirm the price on WhatsApp, and you pay the lab directly by the method we agree on WhatsApp.",
+  },
+  {
+    q: "Can I request changes to a design?",
+    a: "Yes. Revisions are included until you approve the design. Tell us what to change on WhatsApp and we update the case.",
+  },
+  {
+    q: "Do you make the aligners in-house?",
+    a: "Yes. After you approve the digital setup, we manufacture the clear aligner trays and retainers in our lab and ship them to your clinic.",
+  },
+];

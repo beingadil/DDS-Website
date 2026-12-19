@@ -1,0 +1,558 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens. The layout, type scale, radii and neutral palette come from
+   the instruct.ai design system; brand-* tokens come from the Digital Dental
+   Solution logo blue (#0078f0 family, also used by premiumcadcam.com).
+--------------------------------------------------------------------------- */
+@theme {
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #fcfcfc;
+  --color-neutral-100: #f9fafa;
+  --color-neutral-200: #f4f5f6;
+  --color-neutral-250: #eeeff1;
+  --color-neutral-300: #e3e5e8;
+  --color-neutral-400: #9fa3a7;
+  --color-neutral-500: #6d7378;
+  --color-neutral-600: #4c5257;
+  --color-neutral-700: #3b4045;
+  --color-neutral-800: #22262a;
+  --color-neutral-900: #14181b;
+  --color-neutral-950: #090a0c;
+
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9ecff;
+  --color-brand-200: #b8dcff;
+  --color-brand-300: #86c5ff;
+  --color-brand-400: #4da6ff;
+  --color-brand-500: #0078f0;
+  --color-brand-600: #0064c8;
+  --color-brand-700: #0050a0;
+  --color-brand-deep: #07090d;
+
+  --color-dark-neutral-100: #f5f5f5;
+  --color-dark-neutral-200: #e5e5e5;
+  --color-dark-neutral-500: #6d7378;
+  --color-dark-neutral-600: #4c5257;
+  --color-dark-neutral-700: #3b4045;
+
+  --radius-2: 0.25rem;
+  --radius-3: 0.5rem;
+  --radius-5: 0.75rem;
+  --radius-6: 1rem;
+  --radius-7: 1.5rem;
+  --radius-8: 2rem;
+
+  --text-h2: 40px;
+  --text-h2--line-height: 52px;
+  --text-h3: 28px;
+  --text-h3--line-height: 36px;
+  --text-t3: 20px;
+  --text-t3--line-height: 28px;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-2xs: 10px;
+  --text-2xs--line-height: 14px;
+
+  --container-container: 740px;
+  --container-workflow: 600px;
+
+  --font-satoshi: "satoshi", "satoshi Fallback", sans-serif;
+  --font-sf-mono: "sfMono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-ivy: ivypresto-headline, serif;
+
+  --shadow-card: 0px 4px 25px 0px #37373712;
+  --shadow-float: 0 12px 40px -12px rgba(0, 120, 240, 0.28);
+}
+
+/* -- Fonts ---------------------------------------------------------------- */
+@font-face {
+  font-family: satoshi;
+  src: url("/sites/digital-dental-solution/fonts/satoshi.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "satoshi Fallback";
+  src: local("Arial");
+  ascent-override: 92.36%;
+  descent-override: 21.95%;
+  line-gap-override: 9.14%;
+  size-adjust: 109.35%;
+}
+@font-face {
+  font-family: sfMono;
+  src: url("/sites/digital-dental-solution/fonts/sf-mono-regular.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: sfMono;
+  src: url("/sites/digital-dental-solution/fonts/sf-mono-semibold.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: sfMono Fallback;
+  src: local("Arial");
+  ascent-override: 70.28%;
+  descent-override: 17.81%;
+  line-gap-override: 0%;
+  size-adjust: 135.47%;
+}
+@font-face {
+  font-family: "ivypresto-headline";
+  src: url("/sites/digital-dental-solution/fonts/ivypresto-headline-400.woff2") format("woff2");
+  font-display: auto;
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+}
+@font-face {
+  font-family: "ivypresto-headline";
+  src: url("/sites/digital-dental-solution/fonts/ivypresto-headline-700.woff2") format("woff2");
+  font-display: auto;
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+}
+
+/* -- Base ----------------------------------------------------------------- */
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    font-family: var(--font-satoshi);
+    background-color: var(--color-neutral-0);
+    color: var(--color-neutral-900);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-brand-700);
+  }
+  /* Lenis smooth-scroll rules (scroll wrapper is #instruct-main-container) */
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+}
+
+/* -- Custom utilities & component classes --------------------------------- */
+.font-ivy-pesto {
+  font-family: ivypresto-headline, serif;
+}
+.font-regular {
+  font-weight: 400;
+}
+.font-satoshi {
+  font-family: var(--font-satoshi);
+}
+.font-sf-mono {
+  font-family: var(--font-sf-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* -- Home hero (layout cloned from the Celestia Smiles hero screenshot) ------ */
+.hero-stage {
+  background: #f5f9ff;
+}
+.hero-blue-text {
+  background: linear-gradient(180deg, #1565d8 0%, #0b49a8 55%, #072e72 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.hero-glass-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.hero-glass-canvas:active {
+  cursor: grabbing;
+}
+.hero-watermark {
+  font-family: ivypresto-headline, serif;
+  font-size: clamp(30px, 7.6vw, 112px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: rgba(10, 63, 150, 0.07);
+  user-select: none;
+}
+
+.MeetInstructGradient {
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(177deg, #56657c, #07090d);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.StickyTitleGradient {
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(171deg, #56657c, #0b1626);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.PixelatedVideo {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+@keyframes fade-opacity-in {
+  0% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fade-opacity-in-with-delay {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.FadeOpacityIn {
+  animation: fade-opacity-in 0.3s ease-in-out;
+}
+.FadeOpacityInWithDelay {
+  animation: fade-opacity-in-with-delay 0.5s ease-in-out;
+}
+.FadeOpacityInWithLongDelay {
+  animation: fade-opacity-in-with-delay 1s ease-in-out;
+}
+
+/* Template grid enter/exit animations (mirrors the source framer variants) */
+@keyframes template-grid-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes template-grid-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.template-grid-leaving {
+  animation: template-grid-out 0.2s ease-in-out forwards;
+}
+.template-grid-entering {
+  animation: template-grid-in 0.2s ease-in-out both;
+}
+
+/* Dropdown / mobile menu / cookie animations (from the instruct clone) */
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.dropdown-enter {
+  animation: dropdown-in 0.15s ease-out both;
+}
+@keyframes mobile-menu-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.mobile-menu {
+  animation: mobile-menu-in 0.2s ease both;
+}
+.mobile-menu-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+}
+.mobile-menu-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.mobile-menu-collapse > div {
+  overflow: hidden;
+}
+@keyframes cookie-in {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.cookie-banner {
+  animation: cookie-in 0.25s ease-in-out both;
+}
+.cursor-grabbing {
+  cursor: grabbing;
+}
+
+/* -- Scroll reveal (lightweight IntersectionObserver helper) -------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -- Gallery / case cards -------------------------------------------------- */
+.case-card img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.case-card:hover img {
+  transform: scale(1.06);
+}
+
+/* -- Workflow timeline ------------------------------------------------------ */
+.workflow-line {
+  background: linear-gradient(180deg, var(--color-brand-400), var(--color-brand-500) 55%, var(--color-neutral-250));
+}
+
+/* -- FAQ -------------------------------------------------------------------- */
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+}
+.faq-plus {
+  transition: transform 0.2s ease;
+}
+
+/* -- Lightbox --------------------------------------------------------------- */
+.lightbox {
+  animation: fade-opacity-in 0.2s ease both;
+}
+
+/* -- Site header: full-width bar at the top, compact floating bar on scroll ----- */
+#site-header {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0;
+  border: 1px solid rgba(9, 10, 12, 0.06);
+  border-top: 0;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 1px 0 rgba(9, 10, 12, 0.02);
+  transition:
+    max-width 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+    margin-top 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-radius 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 0.4s ease,
+    background-color 0.4s ease,
+    box-shadow 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+#site-header .header-row {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  transition:
+    padding 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+    max-width 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+  max-width: 1600px;
+}
+.header-accent {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0078f0 0%, #4da6ff 38%, #d9a21b 72%, #d9a21b 100%);
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+#site-header[data-state="scrolled"] {
+  max-width: 1200px;
+  margin-top: 8px;
+  border-color: rgba(9, 10, 12, 0.06);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 14px 34px -14px rgba(9, 10, 12, 0.22),
+    0 2px 6px rgba(9, 10, 12, 0.05);
+}
+#site-header[data-state="scrolled"] .header-row {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  max-width: 1200px;
+}
+#site-header[data-state="scrolled"] .header-accent,
+#site-header[data-state="scrolled"] .header-only-full {
+  opacity: 0;
+  pointer-events: none;
+}
+#site-header[data-state="scrolled"] .header-only-full {
+  display: none;
+}
+.header-logo {
+  --mark-size: 46px;
+  transition: --mark-size 0.4s ease;
+  gap: 0.6rem;
+}
+.header-logo .brand-mark {
+  width: var(--mark-size);
+  height: var(--mark-size);
+  transition: width 0.45s cubic-bezier(0.22, 0.61, 0.36, 1), height 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.header-logo .brand-word {
+  font-size: 19px;
+  transition: font-size 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.header-logo .brand-sub {
+  margin-top: 0.3rem;
+  letter-spacing: 0.26em;
+  transition: margin-top 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+#site-header[data-state="scrolled"] .header-logo {
+  --mark-size: 36px;
+}
+#site-header[data-state="scrolled"] .header-logo .brand-word {
+  font-size: 16px;
+}
+#site-header[data-state="scrolled"] .header-logo .brand-sub {
+  margin-top: 0.2rem;
+}
+.brand-mark {
+  width: var(--mark-size, 36px);
+  height: var(--mark-size, 36px);
+}
+@media (max-width: 767px) {
+  #site-header .header-row {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .header-logo {
+    --mark-size: 40px;
+  }
+  .header-logo .brand-word {
+    font-size: 16px;
+  }
+  #site-header[data-state="scrolled"] .header-logo {
+    --mark-size: 34px;
+  }
+}
+
+/* Centre the wide Services dropdown under the header on tablet / small desktop */
+@media (max-width: 1199px) {
+  #services-menu .dropdown-enter {
+    position: fixed;
+    top: 82px;
+    left: 50%;
+    margin-left: -320px;
+    width: 640px;
+    max-width: calc(100vw - 24px);
+  }
+}
+
+/* -- 3D canvas card ------------------------------------------------------------ */
+.arch-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.arch-canvas:active {
+  cursor: grabbing;
+}
+
+/* -- Floating WhatsApp button ------------------------------------------------ */
+.float-wa {
+  box-shadow:
+    0 10px 30px -6px rgba(37, 211, 102, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.12);
+}
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+.float-wa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  animation: wa-pulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+/* Hide horizontal scrollbar on the case strip while keeping it scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .FadeOpacityIn,
+  .FadeOpacityInWithDelay,
+  .FadeOpacityInWithLongDelay,
+  .template-grid-leaving,
+  .template-grid-entering,
+  .dropdown-enter,
+  .mobile-menu,
+  .cookie-banner,
+  .lightbox {
+    animation-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .float-wa::after {
+    animation: none;
+  }
+}
