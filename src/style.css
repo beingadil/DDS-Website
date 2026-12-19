@@ -67,6 +67,55 @@
   --shadow-float: 0 12px 40px -12px rgba(0, 120, 240, 0.28);
 }
 
+/* -- Motion tokens (transitions.dev / transitions-polish) ------------------- */
+:root {
+  /* Durations */
+  --duration-stagger: 40ms;
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --duration-slow: 400ms;
+  --duration-very-slow: 500ms;
+  /* Easings */
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: ease-in-out;
+  --ease-out: ease-out;
+  --ease-linear: linear;
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1);
+  /* Distances */
+  --distance-micro: 4px;
+  --distance-small: 6px;
+  --distance-base: 8px;
+  --distance-medium: 12px;
+  --distance-large: 30px;
+  /* Scales */
+  --scale-large: 0.96;
+  --scale-medium: 0.97;
+  --scale-small: 0.98;
+  --scale-tiny: 0.99;
+  /* Blur */
+  --blur-small: 2px;
+  --blur-medium: 3px;
+  --blur-large: 8px;
+
+  /* transitions-dev recipe tunables */
+  --dropdown-open-dur: var(--duration-fast);
+  --dropdown-close-dur: var(--duration-quick);
+  --dropdown-pre-scale: var(--scale-medium);
+  --dropdown-closing-scale: var(--scale-tiny);
+  --dropdown-ease: var(--ease-smooth-out);
+  --icon-swap-dur: var(--duration-fast);
+  --icon-swap-blur: var(--blur-small);
+  --icon-swap-start-scale: 0.25;
+  --icon-swap-ease: var(--ease-in-out);
+  --acc-expand: var(--duration-fast);
+  --acc-collapse: var(--duration-fast);
+  --acc-chevron: var(--duration-fast);
+  --acc-ease: var(--ease-smooth-out);
+}
+
 /* -- Fonts ---------------------------------------------------------------- */
 @font-face {
   font-family: satoshi;
@@ -232,53 +281,119 @@
   }
 }
 .FadeOpacityIn {
-  animation: fade-opacity-in 0.3s ease-in-out;
+  animation: fade-opacity-in var(--duration-slow) var(--ease-smooth-out);
 }
 .FadeOpacityInWithDelay {
-  animation: fade-opacity-in-with-delay 0.5s ease-in-out;
+  animation: fade-opacity-in-with-delay var(--duration-slow) var(--ease-smooth-out);
 }
 .FadeOpacityInWithLongDelay {
   animation: fade-opacity-in-with-delay 1s ease-in-out;
 }
 
-/* Template grid enter/exit animations (mirrors the source framer variants) */
-@keyframes template-grid-out {
-  to {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
+/* Menu dropdown (transitions.dev recipe 05-menu-dropdown) */
+.t-dropdown {
+  transform-origin: top left;
+  transform: scale(var(--dropdown-pre-scale));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dropdown-open-dur) var(--dropdown-ease),
+    opacity var(--dropdown-open-dur) var(--dropdown-ease);
+  will-change: transform, opacity;
 }
-@keyframes template-grid-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.t-dropdown[data-origin="top-right"] {
+  transform-origin: top right;
 }
-.template-grid-leaving {
-  animation: template-grid-out 0.2s ease-in-out forwards;
+.t-dropdown[data-origin="top-center"] {
+  transform-origin: top center;
 }
-.template-grid-entering {
-  animation: template-grid-in 0.2s ease-in-out both;
+.t-dropdown[data-origin="bottom-left"] {
+  transform-origin: bottom left;
+}
+.t-dropdown[data-origin="bottom-center"] {
+  transform-origin: bottom center;
+}
+.t-dropdown[data-origin="bottom-right"] {
+  transform-origin: bottom right;
+}
+.t-dropdown.is-open {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+.t-dropdown.is-closing {
+  transform: scale(var(--dropdown-closing-scale));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dropdown-close-dur) var(--dropdown-ease),
+    opacity var(--dropdown-close-dur) var(--dropdown-ease);
 }
 
-/* Dropdown / mobile menu / cookie animations (from the instruct clone) */
-@keyframes dropdown-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Accordion expand (transitions.dev recipe 21-accordion) */
+.t-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--acc-collapse) var(--acc-ease);
 }
-.dropdown-enter {
-  animation: dropdown-in 0.15s ease-out both;
+.t-acc[data-open="true"] .t-acc-panel {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--acc-expand) var(--acc-ease);
 }
+.t-acc-panel-inner {
+  overflow: hidden;
+  opacity: 0;
+  filter: blur(2px);
+  transition:
+    opacity var(--acc-collapse) var(--acc-ease),
+    filter var(--acc-collapse) var(--acc-ease);
+}
+.t-acc[data-open="true"] .t-acc-panel-inner {
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    opacity var(--acc-expand) var(--acc-ease),
+    filter var(--acc-expand) var(--acc-ease);
+}
+.t-acc-chevron {
+  display: inline-flex;
+  transform: scaleY(1);
+  transform-origin: center;
+  transition: transform var(--acc-chevron) var(--acc-ease);
+}
+.t-acc-chevron path {
+  vector-effect: non-scaling-stroke;
+}
+.t-acc[data-open="true"] .t-acc-chevron {
+  transform: scaleY(-1);
+}
+
+/* Icon swap (transitions.dev recipe 09-icon-swap) */
+.t-icon-swap {
+  position: relative;
+  display: inline-grid;
+}
+.t-icon-swap .t-icon {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--icon-swap-dur) var(--icon-swap-ease),
+    filter var(--icon-swap-dur) var(--icon-swap-ease),
+    transform var(--icon-swap-dur) var(--icon-swap-ease);
+}
+.t-icon-swap[data-state="a"] .t-icon[data-icon="a"],
+.t-icon-swap[data-state="b"] .t-icon[data-icon="b"] {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+.t-icon-swap[data-state="a"] .t-icon[data-icon="b"],
+.t-icon-swap[data-state="b"] .t-icon[data-icon="a"] {
+  opacity: 0;
+  filter: blur(var(--icon-swap-blur));
+  transform: scale(var(--icon-swap-start-scale));
+}
+
+/* Mobile menu / cookie banner */
 @keyframes mobile-menu-in {
   from {
     opacity: 0;
@@ -288,23 +403,12 @@
   }
 }
 .mobile-menu {
-  animation: mobile-menu-in 0.2s ease both;
-}
-.mobile-menu-collapse {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.25s ease;
-}
-.mobile-menu-collapse[data-open="true"] {
-  grid-template-rows: 1fr;
-}
-.mobile-menu-collapse > div {
-  overflow: hidden;
+  animation: mobile-menu-in var(--duration-fast) var(--ease-smooth-out) both;
 }
 @keyframes cookie-in {
   from {
     opacity: 0;
-    transform: translateY(25px);
+    transform: translateY(var(--distance-large));
   }
   to {
     opacity: 1;
@@ -312,7 +416,7 @@
   }
 }
 .cookie-banner {
-  animation: cookie-in 0.25s ease-in-out both;
+  animation: cookie-in var(--duration-slow) var(--ease-smooth-out) both;
 }
 .cursor-grabbing {
   cursor: grabbing;
@@ -321,10 +425,10 @@
 /* -- Scroll reveal (lightweight IntersectionObserver helper) -------------- */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(var(--distance-medium));
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity var(--duration-slow) var(--ease-smooth-out),
+    transform var(--duration-slow) var(--ease-smooth-out);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
@@ -335,10 +439,11 @@
 
 /* -- Gallery / case cards -------------------------------------------------- */
 .case-card img {
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--duration-slow) var(--ease-smooth-out);
 }
 .case-card:hover img {
   transform: scale(1.06);
+  transition-duration: var(--duration-fast);
 }
 
 /* -- Workflow timeline ------------------------------------------------------ */
@@ -358,102 +463,209 @@
   transform: rotate(45deg);
 }
 .faq-plus {
-  transition: transform 0.2s ease;
+  transition: transform var(--duration-fast) var(--ease-smooth-out);
 }
 
 /* -- Lightbox --------------------------------------------------------------- */
 .lightbox {
-  animation: fade-opacity-in 0.2s ease both;
+  animation: fade-opacity-in var(--duration-fast) var(--ease-smooth-out) both;
 }
 
-/* -- Site header: full-width bar at the top, compact floating bar on scroll ----- */
+/* -- Site header: transparent over the page at the top, compact frosted bar on scroll ---- */
 #site-header {
   position: relative;
   width: 100%;
-  max-width: 100%;
-  margin-top: 0;
-  border: 0;
-  border-radius: 0;
-  background: rgba(255, 255, 255, 0.86);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: 0 1px 0 rgba(9, 10, 12, 0.02);
+  background: transparent;
   transition:
-    max-width 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
-    margin-top 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
-    border-radius 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
-    border-color 0.4s ease,
-    background-color 0.4s ease,
-    box-shadow 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+    max-width var(--duration-slow) var(--ease-smooth-out),
+    margin-top var(--duration-slow) var(--ease-smooth-out),
+    border-radius var(--duration-slow) var(--ease-smooth-out),
+    background-color var(--duration-slow) var(--ease-smooth-out),
+    box-shadow var(--duration-slow) var(--ease-smooth-out);
 }
 #site-header .header-row {
-  padding-top: 16px;
-  padding-bottom: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
   transition:
-    padding 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
-    max-width 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+    padding var(--duration-slow) var(--ease-smooth-out),
+    max-width var(--duration-slow) var(--ease-smooth-out);
   max-width: 1600px;
 }
-.header-accent {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #0078f0 0%, #4da6ff 38%, #d9a21b 72%, #d9a21b 100%);
-  opacity: 1;
-  transition: opacity 0.35s ease;
-}
+/* Scrolled: compact frosted bar with an inner highlight and a blue-tinted shadow */
 #site-header[data-state="scrolled"] {
   max-width: 1200px;
-  margin-top: 8px;
-  border-color: rgba(9, 10, 12, 0.06);
+  margin-top: 10px;
   border-radius: 1.5rem;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
   box-shadow:
-    0 14px 34px -14px rgba(9, 10, 12, 0.22),
-    0 2px 6px rgba(9, 10, 12, 0.05);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 18px 40px -18px rgba(12, 46, 97, 0.28),
+    0 2px 6px rgba(12, 46, 97, 0.05);
 }
 #site-header[data-state="scrolled"] .header-row {
-  padding-top: 10px;
-  padding-bottom: 10px;
+  padding-top: 9px;
+  padding-bottom: 9px;
   max-width: 1200px;
-}
-#site-header[data-state="scrolled"] .header-accent,
-#site-header[data-state="scrolled"] .header-only-full {
-  opacity: 0;
-  pointer-events: none;
 }
 #site-header[data-state="scrolled"] .header-only-full {
   display: none;
 }
+
+/* Nav capsule with a raised pill for the current page or an open menu */
+.nav-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: rgba(9, 10, 12, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(9, 10, 12, 0.05);
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 9999px;
+  padding: 7px 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  color: var(--color-neutral-600);
+  background: none;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-smooth-out),
+    background-color var(--duration-fast) var(--ease-smooth-out),
+    box-shadow var(--duration-fast) var(--ease-smooth-out);
+}
+.nav-link:hover {
+  color: var(--color-neutral-950);
+  background: rgba(255, 255, 255, 0.6);
+}
+.nav-link[aria-current="page"],
+.nav-link[aria-expanded="true"] {
+  color: var(--color-neutral-950);
+  background: var(--color-neutral-0);
+  box-shadow:
+    0 1px 2px rgba(12, 46, 97, 0.1),
+    0 6px 14px -8px rgba(12, 46, 97, 0.22);
+}
+.nav-caret {
+  display: inline-flex;
+  transition: transform var(--duration-fast) var(--ease-smooth-out);
+}
+.nav-link[aria-expanded="true"] .nav-caret {
+  transform: rotate(180deg);
+}
+
+/* Header call to action */
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  padding: 8px 14px 8px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+  background: var(--color-brand-500);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 10px 22px -10px rgba(0, 120, 240, 0.7);
+  transition:
+    background-color var(--duration-quick) var(--ease-smooth-out),
+    transform var(--duration-quick) var(--ease-smooth-out),
+    box-shadow var(--duration-quick) var(--ease-smooth-out);
+}
+.header-cta:hover {
+  background: var(--color-brand-600);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 14px 26px -12px rgba(0, 120, 240, 0.75);
+}
+.header-cta:active {
+  transform: translateY(0) scale(0.98);
+}
+.header-cta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.header-cta .cta-arrow {
+  display: inline-flex;
+  opacity: 0.85;
+  transition: transform var(--duration-quick) var(--ease-smooth-out);
+}
+.header-cta:hover .cta-arrow {
+  transform: translate(1px, -1px);
+  opacity: 1;
+}
+
+/* Mobile menu button */
+.header-burger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  color: var(--color-neutral-900);
+  cursor: pointer;
+  transition: background-color var(--duration-quick) var(--ease-smooth-out);
+}
+.header-burger:hover {
+  background: rgba(9, 10, 12, 0.05);
+}
+@media (min-width: 768px) {
+  .header-burger {
+    display: none;
+  }
+}
+
+/* Keyboard focus */
+.nav-link:focus-visible,
+.header-cta:focus-visible,
+.header-burger:focus-visible,
+.header-logo:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
 .header-logo {
-  --mark-size: 46px;
-  transition: --mark-size 0.4s ease;
-  gap: 0.6rem;
+  --mark-size: 42px;
+  border-radius: 9999px;
 }
 .header-logo .brand-mark {
-  width: var(--mark-size);
-  height: var(--mark-size);
-  transition: width 0.45s cubic-bezier(0.22, 0.61, 0.36, 1), height 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: width var(--duration-slow) var(--ease-smooth-out), height var(--duration-slow) var(--ease-smooth-out);
 }
 .header-logo .brand-word {
-  font-size: 19px;
-  transition: font-size 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  font-size: 18px;
+  transition: font-size var(--duration-slow) var(--ease-smooth-out);
 }
 .header-logo .brand-sub {
-  margin-top: 0.3rem;
-  letter-spacing: 0.26em;
-  transition: margin-top 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  margin-top: 0.28rem;
+  letter-spacing: 0.24em;
+  transition: margin-top var(--duration-slow) var(--ease-smooth-out);
 }
 #site-header[data-state="scrolled"] .header-logo {
-  --mark-size: 36px;
+  --mark-size: 34px;
 }
 #site-header[data-state="scrolled"] .header-logo .brand-word {
-  font-size: 16px;
+  font-size: 15.5px;
 }
 #site-header[data-state="scrolled"] .header-logo .brand-sub {
-  margin-top: 0.2rem;
+  margin-top: 0.18rem;
 }
 .brand-mark {
   width: var(--mark-size, 36px);
@@ -464,22 +676,25 @@
     padding-top: 10px;
     padding-bottom: 10px;
   }
+  .header-cta {
+    display: none;
+  }
   .header-logo {
-    --mark-size: 40px;
+    --mark-size: 38px;
   }
   .header-logo .brand-word {
     font-size: 16px;
   }
   #site-header[data-state="scrolled"] .header-logo {
-    --mark-size: 34px;
+    --mark-size: 32px;
   }
 }
 
 /* Centre the wide Services dropdown under the header on tablet / small desktop */
 @media (max-width: 1199px) {
-  #services-menu .dropdown-enter {
+  #services-menu .t-dropdown {
     position: fixed;
-    top: 82px;
+    top: 74px;
     left: 50%;
     margin-left: -320px;
     width: 640px;
@@ -538,9 +753,6 @@
   .FadeOpacityIn,
   .FadeOpacityInWithDelay,
   .FadeOpacityInWithLongDelay,
-  .template-grid-leaving,
-  .template-grid-entering,
-  .dropdown-enter,
   .mobile-menu,
   .cookie-banner,
   .lightbox {
@@ -550,6 +762,13 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .t-dropdown,
+  .t-acc-panel,
+  .t-acc-panel-inner,
+  .t-acc-chevron,
+  .t-icon-swap .t-icon {
+    transition: none !important;
   }
   .float-wa::after {
     animation: none;
