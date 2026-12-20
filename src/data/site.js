@@ -25,7 +25,8 @@ export const SITE = {
     },
   ],
   socials: [
-    { name: "Facebook", icon: "globe-alt", href: "https://www.facebook.com/p/Dental-Solutions-61554907406159/" },
+    { name: "Facebook", icon: "facebook", href: "https://www.facebook.com/p/Dental-Solutions-61554907406159/" },
+    { name: "Instagram", icon: "instagram", href: "https://www.instagram.com/dental_solutionspk/" },
   ],
 };
 
