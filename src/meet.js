@@ -39,7 +39,7 @@ function scanCardHTML() {
     <div class="relative flex h-[780px] w-[821px] max-w-full items-center justify-center overflow-hidden rounded-8 bg-gradient-to-b from-brand-50 to-brand-100 max-md:h-[560px]">
       <div class="pointer-events-none absolute inset-x-0 top-0 z-10 h-44 bg-gradient-to-b from-white/80 to-transparent"></div>
       <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44 bg-gradient-to-t from-white/60 to-transparent"></div>
-      <canvas id="arch-canvas" class="arch-canvas absolute inset-0 z-[5] hidden" aria-label="Interactive 3D scan of a real upper dental arch — drag to rotate"></canvas>
+      <canvas id="arch-canvas" class="arch-canvas absolute inset-0 z-[5] hidden" aria-label="Interactive 3D scan of real upper and lower dental arches — drag to rotate"></canvas>
       <img id="arch-fallback" alt="Digital dental arch model" class="absolute inset-0 h-full w-full object-cover" src="${img("cad/all-on-6-design.jpeg")}">
       <div class="pointer-events-none absolute left-5 top-5 z-20 flex items-center gap-2 rounded-6 bg-white/80 px-3 py-2 ring-1 ring-white/70 backdrop-blur">
         ${icon("cube-transparent", 16, "#0078F0")}<span class="font-sf-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-600">Real-time 3D scan</span>
@@ -84,20 +84,20 @@ function designCardHTML() {
 
 function deliverCardHTML() {
   return `<div data-meet-card="deliver">
-    <div class="relative flex h-[780px] w-[821px] max-w-full items-center justify-center overflow-hidden rounded-8 bg-neutral-950 max-md:h-[560px]">
-      <video data-deliver-video class="absolute inset-0 h-full w-full object-cover opacity-90" muted loop playsinline preload="metadata" aria-label="Milling machine making a dental restoration">
+    <div class="relative flex h-[780px] w-[821px] max-w-full items-center justify-center overflow-hidden rounded-8 bg-neutral-100 max-md:h-[560px]">
+      <video data-deliver-video class="absolute inset-0 h-full w-full object-cover opacity-80" muted loop playsinline preload="metadata" aria-label="Milling machine making a dental restoration">
         <source src="${vid("milling.mp4")}" type="video/mp4">
       </video>
-      <div class="absolute inset-0 bg-gradient-to-b from-neutral-950/70 via-neutral-950/10 to-neutral-950/85"></div>
-      <div class="absolute left-5 top-5 z-20 flex items-center gap-2 rounded-6 bg-white/10 px-3 py-2 ring-1 ring-white/15 backdrop-blur">
-        ${icon("play", 16, "#ffffff")}<span class="font-sf-mono text-[11px] font-semibold uppercase tracking-wider text-white/90">Milling · production</span>
+      <div class="absolute inset-0 bg-gradient-to-b from-white/80 via-white/15 to-white/85"></div>
+      <div class="absolute left-5 top-5 z-20 flex items-center gap-2 rounded-6 bg-white/85 px-3 py-2 ring-1 ring-neutral-200 backdrop-blur">
+        ${icon("play", 16, "#0078F0")}<span class="font-sf-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-700">Milling · production</span>
       </div>
       <div class="absolute bottom-5 left-5 right-5 z-20 flex items-end justify-between gap-4">
-        <div class="max-w-[380px] rounded-6 bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur">
-          <p class="text-base font-semibold text-white">Clear aligners made in-house</p>
-          <p class="mt-1 text-sm text-white/70">Approve the setup, then we print, form and ship the trays to your clinic.</p>
+        <div class="max-w-[380px] rounded-6 bg-white/90 p-4 ring-1 ring-neutral-200 backdrop-blur">
+          <p class="text-base font-semibold text-neutral-900">Clear aligners made in-house</p>
+          <p class="mt-1 text-sm text-neutral-600">Approve the setup, then we print, form and ship the trays to your clinic.</p>
         </div>
-        <img src="${img("home/aligner-manufacturing.webp")}" alt="Clear aligner manufacturing" loading="lazy" class="h-24 w-36 rounded-5 object-cover ring-1 ring-white/20 max-md:hidden">
+        <img src="${img("home/aligner-manufacturing.webp")}" alt="Clear aligner manufacturing" loading="lazy" class="h-24 w-36 rounded-5 object-cover ring-1 ring-neutral-200 max-md:hidden">
       </div>
       <div class="pointer-events-none absolute inset-0 z-20 rounded-8 opacity-3 ring-1 ring-neutral-950 inset-ring-1"></div>
     </div>

@@ -6,14 +6,30 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 // entry 3DPX-003002 ("Upper dental tooth model", public domain). The original
 // 1.9M-triangle scan is reduced to a web-size mesh (see docs brief).
 //
-// - Scan step: a light plane sweeps over the real mesh and fills it ivory,
+// The same scan is shown twice, like the hero: the upper arch sits on top with
+// its crowns pointing down and the lower arch sits below, upside down, with its
+// crowns pointing up. The front teeth face the camera and meet in the middle,
+// so the pair reads as a full set of teeth in a closed bite.
+//
+// - Scan step: a light plane sweeps over both real meshes and fills them ivory,
 //   while the blue wireframe shows the scanned surface.
-// - Drag / swipe horizontally to rotate; the arch also turns gently by itself.
+// - Drag / swipe horizontally to rotate; the pair also turns gently by itself.
 // - setProgress(p) adds a scroll-linked turn.
 
 const BRAND = 0x0078f0;
-const TILT = 0.18; // forward tilt of the arch (radians)
+const TILT = 0.03; // slight forward tilt of the pair (radians)
 const SWEEP_MS = 5200;
+// Bite gap between the upper and lower front teeth, as a fraction of the arch
+// width. Negative: the scan's bounding box is taller than the front teeth, so
+// the centres must move closer for the front teeth to nearly meet.
+const BITE_GAP = -0.08;
+const LOWER_SHIFT_X = -0.06; // line the two arches up centre to centre
+// The scan is Z-up (occlusal surface +Z) and its front midline points to
+// (-0.455, 0.890) in its XY plane. Turn each arch so the crowns face the other
+// arch and the front teeth face the camera.
+const FRONT_YAW = Math.atan2(0.455, 0.89);
+const UPPER_ROT = { x: Math.PI / 2, y: FRONT_YAW };
+const LOWER_ROT = { x: -Math.PI / 2, y: Math.PI - FRONT_YAW };
 
 export function initToothArch(canvas, { url, onReady, onError } = {}) {
   if (!canvas) return null;
@@ -34,8 +50,9 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 50);
-  camera.position.set(0, 1.42, 1.62);
-  camera.lookAt(0, -0.04, 0.02);
+  // Front view from a little above, like the hero pair.
+  camera.position.set(0, 0.9, 2.2);
+  camera.lookAt(0, 0.02, 0);
 
   /* ---------- Lights ---------- */
   scene.add(new THREE.HemisphereLight(0xffffff, 0xbcd7ff, 1.1));
@@ -81,9 +98,9 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
   root.add(arch);
 
   /* ---------- State ---------- */
-  let mesh = null;
-  let wire = null;
-  let halfHeight = 0.17;
+  let solids = [];
+  let wires = [];
+  let halfHeight = 0.31;
   let ready = false;
   let rafId = 0;
   let running = false;
@@ -91,7 +108,7 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
   let dragging = false;
   let lastX = 0;
   let velocity = 0;
-  const baseRot = 0.1;
+  const baseRot = 0.12;
   let currentRot = baseRot;
   let targetRot = baseRot;
   let scrollRot = 0;
@@ -101,11 +118,11 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
   function setWireframe(on) {
     scanMode = on;
     if (!ready) return;
-    wire.visible = on;
+    wires.forEach((w) => (w.visible = on));
     if (!on) scanPlane.constant = 5;
   }
 
-  // The arch passes through its best 3/4 view (p = 0.5) when the card fills
+  // The pair passes through its best front view (p = 0.5) when the card fills
   // the viewport, and turns away as it enters and leaves.
   function setProgress(p) {
     const t = Math.min(Math.max(p, 0), 1);
@@ -128,8 +145,7 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
         }
         const geom = source.geometry.clone();
         source.geometry.dispose();
-        // Source scan is Z-up (occlusal surface +Z); turn it to Y-up.
-        geom.rotateX(-Math.PI / 2);
+        // Keep the scan in its own frame (Z-up, occlusal +Z) and centre it.
         geom.computeBoundingBox();
         const box = geom.boundingBox;
         const center = box.getCenter(new THREE.Vector3());
@@ -137,15 +153,35 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
         const scale = 1 / Math.max(size.x, size.y, size.z);
         geom.translate(-center.x, -center.y, -center.z);
         geom.scale(scale, scale, scale);
-        geom.computeBoundingSphere();
         geom.computeVertexNormals();
 
-        halfHeight = (size.y * scale) / 2;
-        mesh = new THREE.Mesh(geom, solidMat);
-        wire = new THREE.Mesh(geom, wireMat);
-        wire.visible = scanMode;
+        const archWidth = size.x * scale;
+        const archHeight = size.z * scale; // crown height (occlusal axis)
+        const gap = archWidth * BITE_GAP;
+        const offset = archHeight / 2 + gap / 2;
+        halfHeight = offset + archHeight / 2;
+
+        // Two copies of the real scan share one geometry: upper on top (crowns
+        // down) and lower below (crowns up), front teeth facing the camera.
+        const poses = [
+          { rot: UPPER_ROT, y: offset, x: 0 },
+          { rot: LOWER_ROT, y: -offset, x: LOWER_SHIFT_X },
+        ];
+        for (const pose of poses) {
+          const solid = new THREE.Mesh(geom, solidMat);
+          solid.rotation.order = "YXZ";
+          solid.rotation.set(pose.rot.x, pose.rot.y, 0);
+          solid.position.set(pose.x, pose.y, 0);
+          const wire = new THREE.Mesh(geom, wireMat);
+          wire.rotation.order = "YXZ";
+          wire.rotation.set(pose.rot.x, pose.rot.y, 0);
+          wire.position.copy(solid.position);
+          wire.visible = scanMode;
+          arch.add(solid, wire);
+          solids.push(solid);
+          wires.push(wire);
+        }
         if (!scanMode) scanPlane.constant = 5;
-        arch.add(mesh, wire);
         ready = true;
         resize();
         onReady?.();
@@ -177,14 +213,14 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
     }
     currentRot += (targetRot - currentRot) * 0.08;
 
-    const bob = prefersReduced ? 0 : Math.sin(time * 0.0008) * 0.02;
+    const bob = prefersReduced ? 0 : Math.sin(time * 0.0008) * 0.012;
     root.position.y = bob;
     arch.rotation.y = currentRot + scrollRot;
     arch.rotation.x = TILT + (prefersReduced ? 0 : Math.sin(time * 0.0004) * 0.012);
 
     if (ready) {
       if (scanMode) {
-        // Light plane sweeps from the base of the arch to the biting edge and back.
+        // Light plane sweeps from the lower arch up to the upper arch and back.
         const t = (time % SWEEP_MS) / SWEEP_MS;
         const s = 0.5 - 0.5 * Math.cos(t * Math.PI * 2);
         const pad = 0.025;
@@ -270,7 +306,7 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
     resize,
     dispose() {
       stop();
-      mesh?.geometry.dispose();
+      solids[0]?.geometry.dispose();
       solidMat.dispose();
       wireMat.dispose();
       renderer.dispose();

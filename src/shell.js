@@ -27,17 +27,17 @@ export function footerHTML() {
     .map((id) => SERVICES.find((s) => s.id === id))
     .filter(Boolean);
 
-  return `<footer class="flex flex-col">
-    <div class="bg-neutral-800 text-white md:py-14 py-8" data-glass-scheme="dark">
+  return `<footer class="flex flex-col border-t border-neutral-200 bg-neutral-50 text-neutral-900">
+    <div class="md:py-14 py-8">
       <div class="max-w-6xl px-4 mx-auto flex flex-col gap-10">
         <div class="flex justify-between items-start md:items-center gap-8 max-md:flex-col">
           <div class="flex flex-col gap-4">
-            <a href="/" aria-label="${SITE.name} home" class="w-fit">${logoHTML({ dark: true, size: 46 })}</a>
-            <p class="text-sm text-neutral-400 max-w-md leading-relaxed">Digital dental lab for clear aligners, zirconia and E-max crowns, veneers, inlay/onlay, scan-based crowns and implant planning. Serving clinics and patients in Gujranwala, Lahore and across Pakistan.</p>
+            <a href="/" aria-label="${SITE.name} home" class="w-fit">${logoHTML({ size: 46 })}</a>
+            <p class="text-sm text-neutral-600 max-w-md leading-relaxed">Digital dental lab for clear aligners, zirconia and E-max crowns, veneers, inlay/onlay, scan-based crowns and implant planning. Serving clinics and patients in Gujranwala, Lahore and across Pakistan.</p>
           </div>
           <div class="flex gap-2">
-            <a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" class="lg-btn lg-btn--plain inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white">
-              ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>WhatsApp the lab</span>
+            <a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" class="lg-btn lg-btn--plain inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium">
+              ${icon("chat-bubble-oval-left", 16, "#1d1d1f")}<span>WhatsApp the lab</span>
             </a>
           </div>
         </div>
@@ -45,29 +45,29 @@ export function footerHTML() {
         <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
           <div class="flex flex-col gap-3">
             <p class="font-sf-mono text-[11px] uppercase tracking-wider text-neutral-500">Company</p>
-            ${company.map((l) => `<a class="text-neutral-300 hover:text-white transition-colors w-fit" href="${l.href}">${l.label}</a>`).join("")}
+            ${company.map((l) => `<a class="text-neutral-700 hover:text-brand-600 transition-colors w-fit" href="${l.href}">${l.label}</a>`).join("")}
           </div>
           <div class="flex flex-col gap-3">
             <p class="font-sf-mono text-[11px] uppercase tracking-wider text-neutral-500">Services</p>
-            ${quickServices.map((s) => `<a class="text-neutral-300 hover:text-white transition-colors w-fit" href="/services.html#${s.id}">${s.name}</a>`).join("")}
+            ${quickServices.map((s) => `<a class="text-neutral-700 hover:text-brand-600 transition-colors w-fit" href="/services.html#${s.id}">${s.name}</a>`).join("")}
           </div>
           <div class="flex flex-col gap-3">
             <p class="font-sf-mono text-[11px] uppercase tracking-wider text-neutral-500">Contact</p>
-            <a class="text-neutral-300 hover:text-white transition-colors w-fit" href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener">WhatsApp: ${SITE.phoneDisplay}</a>
-            <a class="text-neutral-300 hover:text-white transition-colors w-fit" href="mailto:${SITE.email}">${SITE.email}</a>
-            <p class="text-neutral-400">${SITE.hours}</p>
+            <a class="text-neutral-700 hover:text-brand-600 transition-colors w-fit" href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener">WhatsApp: ${SITE.phoneDisplay}</a>
+            <a class="text-neutral-700 hover:text-brand-600 transition-colors w-fit" href="mailto:${SITE.email}">${SITE.email}</a>
+            <p class="text-neutral-500">${SITE.hours}</p>
           </div>
           <div class="flex flex-col gap-3">
             <p class="font-sf-mono text-[11px] uppercase tracking-wider text-neutral-500">Where we work</p>
-            ${SITE.locations.map((l) => `<p class="text-neutral-300"><span class="font-medium text-white">${l.city}</span><br><span class="text-neutral-400">${l.label}</span></p>`).join("")}
+            ${SITE.locations.map((l) => `<p class="text-neutral-700"><span class="font-medium text-neutral-900">${l.city}</span><br><span class="text-neutral-500">${l.label}</span></p>`).join("")}
           </div>
         </div>
       </div>
     </div>
-    <div class="flex gap-6 bg-neutral-900 text-white py-6">
+    <div class="flex gap-6 border-t border-neutral-200 py-6">
       <div class="flex gap-6 w-full max-w-6xl mx-auto md:justify-between justify-center items-center px-4 max-md:flex-wrap">
         <p class="text-sm text-neutral-500">© 2026 ${SITE.name}. All rights reserved.</p>
-        <button id="cookie-settings-button" class="text-sm text-neutral-400 cursor-pointer hover:text-white transition-colors">Cookie Settings</button>
+        <button id="cookie-settings-button" class="text-sm text-neutral-600 cursor-pointer hover:text-neutral-900 transition-colors">Cookie Settings</button>
       </div>
     </div>
   </footer>`;
@@ -81,29 +81,29 @@ export function floatHTML() {
 
 export function ctaBandHTML() {
   return `<section class="w-full max-w-[1200px] mx-auto px-4 pb-20 reveal">
-    <div class="relative overflow-hidden rounded-8 bg-neutral-950 px-6 py-12 md:px-14 md:py-16 text-white" data-glass-scheme="dark">
-      <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-500/30 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-28 -left-16 h-72 w-72 rounded-full bg-brand-400/15 blur-3xl"></div>
+    <div class="relative overflow-hidden rounded-8 border border-neutral-200 bg-gradient-to-b from-brand-50 to-neutral-0 px-6 py-12 md:px-14 md:py-16 text-neutral-900">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-28 -left-16 h-72 w-72 rounded-full bg-brand-400/10 blur-3xl"></div>
       <div class="relative flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div class="flex flex-col gap-3 max-w-xl">
-          <p class="font-sf-mono text-xs uppercase tracking-wider text-brand-300">Start a case</p>
-          <h2 class="text-h2 max-md:text-[32px] max-md:leading-[1.15] font-ivy-pesto font-normal leading-[1.2]">Start your first case today.</h2>
-          <p class="text-body text-neutral-400">Send the scans on WhatsApp. We confirm the price and the delivery time on WhatsApp — there is no online payment on this website.</p>
+          <p class="font-sf-mono text-xs uppercase tracking-wider text-brand-600">Start a case</p>
+          <h2 class="text-h2 max-md:text-[32px] max-md:leading-[1.15] font-ivy-pesto font-normal leading-[1.2] MeetInstructGradient">Start your first case today.</h2>
+          <p class="text-body text-neutral-600">Send the scans on WhatsApp. We confirm the price and the delivery time on WhatsApp — there is no online payment on this website.</p>
         </div>
         <div class="flex flex-wrap items-center gap-3">
           <a href="${waLink("Hello Digital Dental Solution, I would like to start a case. Here are the details:")}" target="_blank" rel="noopener" class="lg-btn lg-btn--prominent inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white">
             ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>WhatsApp us</span>
           </a>
-          <a href="/contact.html" class="lg-btn lg-btn--plain inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white">
-            <span>Contact the lab</span>${icon("arrow-right", 16, "#ffffff")}
+          <a href="/contact.html" class="lg-btn lg-btn--plain inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold">
+            <span>Contact the lab</span>${icon("arrow-right", 16, "#1d1d1f")}
           </a>
         </div>
       </div>
       <div class="relative mt-10 grid grid-cols-2 gap-3 text-sm md:grid-cols-4">
         ${["12–24h CAD turnaround", "~95% first-pass approval", "Gujranwala & Lahore", SITE.hours]
           .map(
-            (t) => `<div class="flex items-center gap-2 rounded-5 bg-white/[0.06] px-3 py-2.5 ring-1 ring-white/10">
-              ${icon("check-circle", 16, "#86c5ff")}<span class="text-neutral-200">${t}</span>
+            (t) => `<div class="flex items-center gap-2 rounded-5 bg-white px-3 py-2.5 ring-1 ring-neutral-200">
+              ${icon("check-circle", 16, "#0078F0")}<span class="text-neutral-700">${t}</span>
             </div>`,
           )
           .join("")}

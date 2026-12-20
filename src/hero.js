@@ -107,7 +107,7 @@ export function heroHTML() {
     <div class="hero-object-wrap">
       <div class="hero-object">
         <div class="hero-arch-halo" aria-hidden="true"></div>
-        <canvas id="hero-glass" class="hero-glass-canvas" role="img" aria-label="Real 3D scan of an upper dental arch in blue glass - drag to rotate"></canvas>
+        <canvas id="hero-glass" class="hero-glass-canvas" role="img" aria-label="Real 3D scan of upper and lower dental arches in gold glass, a full set of teeth in a closed bite - drag to rotate"></canvas>
         <div id="hero-fallback" hidden class="absolute inset-0 flex items-center justify-center">
           <img src="${img("cad/crown-design.jpeg")}" alt="Zirconia crown CAD design" class="h-[80%] max-h-[340px] w-auto max-w-[70%] rounded-8 object-contain shadow-[0_30px_60px_-30px_rgba(9,10,12,0.45)] ring-1 ring-neutral-950/10">
         </div>
@@ -230,13 +230,14 @@ export function initHero({ container } = {}) {
   });
   gsap.from(".hero-arch-halo", { opacity: 0, scale: 0.86, duration: 1.3, ease: "power3.out", delay: 0.2 });
   gsap.from(".hero-object", { opacity: 0, scale: 0.92, duration: 1.5, ease: "expo.out", delay: 0.18 });
+  // Rail copy and buttons slide up only; they never start from opacity 0, so
+  // they stay readable even if the animation is paused or interrupted.
   gsap.from(".hero-front-copy > *, .hero-front-actions", {
     y: 18,
-    opacity: 0,
     duration: 0.8,
     ease: "power3.out",
     stagger: 0.08,
-    delay: 0.5,
+    delay: 0.3,
   });
 
   // ---- Scroll parallax ---------------------------------------------------
@@ -251,8 +252,9 @@ export function initHero({ container } = {}) {
       const p = self.progress;
       gsap.set(".hero-kinetic", { y: -24 * p });
       gsap.set(".hero-object", { y: 34 * p });
-      // Keep the white scrim in place; only the rail content drifts and fades.
-      gsap.set(".hero-front-inner", { y: 14 * p, opacity: 1 - p * 1.05 });
+      // Keep the white scrim in place and the rail copy fully readable;
+      // the rail only drifts a little as the hero scrolls out.
+      gsap.set(".hero-front-inner", { y: 14 * p });
     },
   });
 }
