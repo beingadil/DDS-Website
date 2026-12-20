@@ -3,9 +3,9 @@ import { ctaBandHTML, pageHeroHTML } from "../shell.js";
 import { GALLERY_CASES, GALLERY_FILTERS, img } from "../data/site.js";
 
 const PILL_ACTIVE =
-  "flex cursor-pointer items-center gap-1.5 rounded-6 border border-brand-300 bg-brand-50 px-3 py-2 transition-colors duration-200";
+  "lg-seg lg-seg--on flex cursor-pointer items-center gap-1.5 px-3 py-2";
 const PILL_INACTIVE =
-  "flex cursor-pointer items-center gap-1.5 rounded-6 border border-dashed border-neutral-300 px-3 py-2 transition-colors duration-200 hover:bg-neutral-50";
+  "lg-seg flex cursor-pointer items-center gap-1.5 px-3 py-2";
 
 function caseCardHTML(c) {
   return `<button type="button" data-case-tag="${c.tag}" data-lightbox-src="${img(c.image)}" data-lightbox-title="${escapeHtml(c.title)}" data-lightbox-note="${escapeHtml(c.note)}" class="gallery-card case-card reveal group relative flex flex-col overflow-hidden rounded-7 border-1 border-neutral-250 bg-neutral-0 text-left">

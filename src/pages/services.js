@@ -4,9 +4,9 @@ import { ctaBandHTML, pageHeroHTML } from "../shell.js";
 import { SERVICES, SERVICE_GROUPS, CHIP_LABELS, img, waLink } from "../data/site.js";
 
 const PILL_ACTIVE =
-  "flex cursor-pointer items-center gap-1.5 rounded-6 border border-brand-300 bg-brand-50 px-3 py-2 transition-colors duration-200";
+  "lg-seg lg-seg--on flex cursor-pointer items-center gap-1.5 px-3 py-2";
 const PILL_INACTIVE =
-  "flex cursor-pointer items-center gap-1.5 rounded-6 border border-dashed border-neutral-300 px-3 py-2 transition-colors duration-200 hover:bg-neutral-50";
+  "lg-seg flex cursor-pointer items-center gap-1.5 px-3 py-2";
 
 const groupLabel = (id) => SERVICE_GROUPS.find((g) => g.id === id)?.label || id;
 
