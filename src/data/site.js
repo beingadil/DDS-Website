@@ -6,27 +6,27 @@ export const SITE = {
   name: "Digital Dental Solution",
   shortName: "DDS",
   tagline: "Your digital dental lab",
-  // TODO(client): replace the placeholders below with the real details.
-  whatsappNumber: "923000000000",
-  phoneDisplay: "+92 300 0000000",
-  email: "hello@digitaldentalsolution.com",
-  hours: "Mon – Sat : 10am – 10pm",
+  whatsappNumber: "923307124377",
+  phoneDisplay: "+92 330 7124377",
+  email: "umar.irshad1042@gmail.com",
+  hours: "24 hours",
   locations: [
     {
       city: "Gujranwala",
       label: "Lab & production",
-      address: "Gujranwala, Punjab, Pakistan",
-      note: "Aligner planning, CAD design and production. Address to be added.",
+      address: "Street 1 Bukhari Road, Civil Lines, Gujranwala, 54000, Pakistan",
+      note: "Aligner planning, CAD design and production.",
     },
     {
       city: "Lahore",
       label: "Home intraoral scan",
-      address: "Lahore, Punjab, Pakistan",
-      note: "Home and clinic visits by booking. Areas to be added.",
+      address: "4D Commercial Zone, Canal View Main Blvd, Canal View, Lahore, Pakistan",
+      note: "Home and clinic visits by booking.",
     },
   ],
-  // Add real profile URLs later, e.g. { name: "Instagram", icon: "photo", href: "https://instagram.com/..." }
-  socials: [],
+  socials: [
+    { name: "Facebook", icon: "globe-alt", href: "https://www.facebook.com/p/Dental-Solutions-61554907406159/" },
+  ],
 };
 
 export const ASSET_BASE = "/sites/digital-dental-solution";
