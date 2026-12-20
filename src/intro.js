@@ -1,25 +1,29 @@
 // Brand intro: the logo lockup shows, masks in, grows, then the stage lifts
-// away to reveal the site.
+// away to reveal the site - or, on the home hero, the logo's ring expands onto
+// the 3D arch and hands the stage over to it (composite handoff).
 // - Once per session (sessionStorage); force with ?intro=1
 // - Click / Enter / Space / Escape skips
-// - Never shows under prefers-reduced-motion
+// - Reduced motion gets a short, non-moving variant
 import { img } from "./data/site.js";
 
 const STORAGE_KEY = "dds-intro-seen";
 const HOLD_MS = 2700;
 const LEAVE_MS = 1100;
 
+const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const rectStyle = (r) => ({
+  left: `${r.left}px`,
+  top: `${r.top}px`,
+  width: `${r.width}px`,
+  height: `${r.height}px`,
+});
+
 export function initIntro({ lenis } = {}) {
   const force = new URLSearchParams(window.location.search).has("intro");
   try {
     if (sessionStorage.getItem(STORAGE_KEY) === "1" && !force) return;
   } catch {}
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    try {
-      sessionStorage.setItem(STORAGE_KEY, "1");
-    } catch {}
-    return;
-  }
 
   let el;
   try {
@@ -28,14 +32,17 @@ export function initIntro({ lenis } = {}) {
     el.className = "site-intro";
     el.setAttribute("aria-hidden", "true");
     el.innerHTML = `<div class="site-intro-lockup">
-      <img class="site-intro-mark" src="${img("brand/logo.png")}" alt="" width="58" height="58">
+      <img class="site-intro-mark" src="${img("brand/logo.png")}" alt="" width="64" height="64">
       <div class="site-intro-word">
         <span class="site-intro-line"><span>Digital Dental</span></span>
-        <span class="site-intro-line site-intro-sub"><span>Solution</span></span>
+        <span class="site-intro-line site-intro-sub"><span>Solutions</span></span>
       </div>
-    </div>`;
+    </div>
+    <span class="site-intro-ring" aria-hidden="true"></span>`;
     document.body.appendChild(el);
     document.documentElement.classList.add("intro-open");
+    // The handoff opens the page behind the ring instead of un-clipping it.
+    if (document.getElementById("hero-glass")) document.documentElement.classList.add("intro-handoff");
     lenis?.stop();
   } catch (e) {
     console.error("intro create failed", e);
@@ -49,13 +56,24 @@ export function initIntro({ lenis } = {}) {
     try {
       sessionStorage.setItem(STORAGE_KEY, "1");
     } catch {}
-    document.documentElement.classList.add("intro-opening");
-    el.classList.add("is-out");
     lenis?.start();
-    window.setTimeout(() => {
-      el.remove();
-      document.documentElement.classList.remove("intro-open", "intro-opening");
-    }, LEAVE_MS);
+
+    const canvas = document.getElementById("hero-glass");
+    const heroObject = document.querySelector(".hero-object");
+    const canHandoff = !!canvas && !!heroObject && !canvas.classList.contains("hidden");
+
+    if (canHandoff) {
+      runHandoff({ el, canvas, heroObject });
+    } else {
+      document.documentElement.classList.remove("intro-handoff");
+      document.documentElement.classList.add("intro-opening");
+      el.classList.add(prefersReduced() ? "is-out is-quiet" : "is-out");
+      window.setTimeout(() => {
+        el.remove();
+        document.documentElement.classList.remove("intro-open", "intro-opening");
+      }, LEAVE_MS);
+    }
+
     window.setTimeout(() => {
       const logo = document.querySelector(".header-logo");
       if (!logo) return;
@@ -64,7 +82,7 @@ export function initIntro({ lenis } = {}) {
     }, 550);
   };
 
-  const timer = window.setTimeout(finish, HOLD_MS);
+  const timer = window.setTimeout(finish, prefersReduced() ? 1600 : HOLD_MS);
   el.addEventListener("click", () => {
     window.clearTimeout(timer);
     finish();
@@ -79,4 +97,72 @@ export function initIntro({ lenis } = {}) {
     },
     { once: true },
   );
+}
+
+// The ring starts on the logo mark's circle, expands to the arch's on-screen
+// footprint, and the hero canvas settles in inside it while the intro fades.
+function runHandoff({ el, canvas, heroObject }) {
+  const html = document.documentElement;
+  const reduced = prefersReduced();
+  const mark = el.querySelector(".site-intro-mark");
+  const word = el.querySelector(".site-intro-word");
+  const ring = el.querySelector(".site-intro-ring");
+  if (!ring || !mark || !word) return;
+
+  const start = mark.getBoundingClientRect();
+  const target = heroObject.getBoundingClientRect();
+  // Hug the circle inside the logo png rather than its image box.
+  const inset = start.width * 0.07;
+  const from = {
+    left: start.left + inset,
+    top: start.top + inset,
+    width: start.width - inset * 2,
+    height: start.height - inset * 2,
+  };
+
+  Object.assign(ring.style, rectStyle(from));
+  el.classList.add("is-handoff");
+
+  const ringMs = reduced ? 320 : 780;
+  const ease = "cubic-bezier(.22,.68,.18,1)";
+
+  try {
+    ring.animate(
+      [
+        { ...rectStyle(from), opacity: 0 },
+        { opacity: 1, offset: 0.15 },
+        { ...rectStyle(target), opacity: 1 },
+      ],
+      { duration: ringMs, easing: ease, fill: "forwards" },
+    );
+    const fadeMs = reduced ? 120 : 220;
+    for (const node of [word, mark]) {
+      node.animate([{ opacity: 1 }, { opacity: 0 }], { duration: fadeMs, easing: "ease", fill: "forwards" });
+    }
+    canvas.animate(
+      [
+        { opacity: 0, transform: reduced ? "none" : "scale(.94)" },
+        { opacity: 1, transform: "scale(1)" },
+      ],
+      {
+        duration: reduced ? 260 : 650,
+        delay: reduced ? 0 : 140,
+        easing: "cubic-bezier(.16,1,.3,1)",
+        fill: "both",
+      },
+    );
+  } catch (e) {
+    console.warn("intro handoff animation failed", e);
+  }
+
+  window.setTimeout(() => {
+    try {
+      ring.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease", fill: "forwards" });
+    } catch {}
+  }, ringMs - 140);
+
+  window.setTimeout(() => {
+    el.remove();
+    html.classList.remove("intro-open", "intro-handoff");
+  }, ringMs + 280);
 }

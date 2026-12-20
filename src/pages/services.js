@@ -43,7 +43,7 @@ function serviceCardHTML(s) {
       </ul>
       <div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
         ${chipsHTML(s.chips)}
-        <a href="${waLink(`Hello Digital Dental Solution, I would like to ask about ${s.name}.`)}" target="_blank" rel="noopener" class="lg-btn lg-btn--prominent inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white">
+        <a href="${waLink(`Hello Digital Dental Solutions, I would like to ask about ${s.name}.`)}" target="_blank" rel="noopener" class="lg-btn lg-btn--prominent inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white">
           ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>WhatsApp about this</span>
         </a>
       </div>

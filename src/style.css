@@ -336,6 +336,79 @@
   background: linear-gradient(180deg, var(--color-brand-400), var(--color-brand-500) 55%, var(--color-neutral-250));
 }
 
+/* Sticky step rail (desktop) + scroll states for the timeline. */
+.workflow-layout { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.workflow-rail { display: none; }
+@media (min-width: 1024px) {
+  .workflow-layout { grid-template-columns: 200px 1fr; gap: 48px; }
+  .workflow-rail {
+    display: flex; flex-direction: column; gap: 4px;
+    position: sticky; top: 110px; align-self: start;
+  }
+}
+.workflow-rail-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 8px; text-align: left; cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+.workflow-rail-item:hover { background: var(--color-neutral-100); }
+.workflow-rail-item::before {
+  content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--color-neutral-300);
+  transition: background var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+.workflow-rail-num {
+  font-family: var(--font-sf-mono), monospace; font-size: 11px; font-weight: 600;
+  letter-spacing: .08em; color: var(--color-neutral-400);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.workflow-rail-label {
+  font-size: 13px; font-weight: 500; color: var(--color-neutral-400);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.workflow-rail-item.is-done .workflow-rail-num,
+.workflow-rail-item.is-done .workflow-rail-label { color: var(--color-neutral-600); }
+.workflow-rail-item.is-done::before { background: var(--color-brand-300); }
+.workflow-rail-item.is-active .workflow-rail-num { color: var(--color-brand-500); }
+.workflow-rail-item.is-active .workflow-rail-label { color: var(--color-neutral-900); font-weight: 600; }
+.workflow-rail-item.is-active::before { background: var(--color-brand-500); transform: scale(1.35); }
+
+.workflow-card {
+  transition:
+    transform .5s cubic-bezier(.22,.68,.18,1),
+    border-color .5s var(--ease-out),
+    box-shadow .5s var(--ease-out),
+    background-color .5s var(--ease-out);
+}
+.workflow-step.is-active .workflow-card {
+  transform: translateY(-4px);
+  border-color: var(--color-brand-200);
+  background: #ffffff;
+  box-shadow: 0 18px 40px -24px rgba(0,120,240,.35);
+}
+.workflow-chip {
+  transition:
+    transform .5s cubic-bezier(.22,.68,.18,1),
+    box-shadow .5s var(--ease-out);
+}
+.workflow-step.is-active .workflow-chip {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 5px rgba(0,120,240,.12), 0 8px 20px -8px rgba(0,120,240,.7);
+}
+.workflow-line {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .7s cubic-bezier(.22,.68,.18,1);
+}
+.workflow-step.is-active .workflow-line,
+.workflow-step.is-done .workflow-line { transform: scaleY(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-card, .workflow-chip, .workflow-line,
+  .workflow-rail-item, .workflow-rail-item::before { transition: none; }
+  .hero-looks-thumb, .hero-look, .hero-look-dot, .hero-look-name { transition: none; }
+}
+
 /* -- FAQ -------------------------------------------------------------------- */
 .faq-item summary {
   list-style: none;
@@ -619,29 +692,46 @@ html.intro-open body,
 html.intro-opening,
 html.intro-opening body { overflow: visible !important; }
 .site-intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#f4f9ff;cursor:pointer;animation:intro-fade .45s ease both;overflow:visible}
-.site-intro.is-out{pointer-events:none;background-color:transparent;transition:background-color .5s ease .3s}
+.site-intro.is-out{pointer-events:none;background-color:transparent;transition:background-color .5s ease .25s}
 .site-intro.is-out .site-intro-lockup{animation:intro-exit .95s cubic-bezier(.6,0,.3,1) both}
-.site-intro-lockup{display:flex;align-items:center;gap:16px;transform-origin:50% 50%;animation:intro-grow 1.15s cubic-bezier(.22,.68,.18,1) 1.05s both;will-change:transform}
-.site-intro-mark{width:58px;height:58px;object-fit:contain;animation:intro-mark .9s cubic-bezier(.22,.68,.18,1) both}
+.site-intro-lockup{display:flex;align-items:center;gap:18px;transform-origin:50% 50%;animation:intro-grow 1.15s cubic-bezier(.22,.68,.18,1) 1.05s both;will-change:transform}
+.site-intro-mark{width:64px;height:64px;object-fit:contain;animation:intro-mark .9s cubic-bezier(.22,.68,.18,1) both}
 .site-intro-word{display:flex;flex-direction:column;line-height:1;text-align:left;white-space:nowrap}
-.site-intro-line{display:block;overflow:hidden;font-family:var(--font-satoshi),sans-serif;font-size:24px;font-weight:600;letter-spacing:-.01em;color:#111418;line-height:1.1;white-space:nowrap}
-.site-intro-line>span{display:inline-block;transform:translateY(115%);animation:intro-mask .8s cubic-bezier(.22,.68,.18,1) .2s both}
-.site-intro-sub{margin-top:8px;font-family:var(--font-sf-mono),monospace;font-size:10px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#6b7280;line-height:1;white-space:nowrap}
-.site-intro-sub>span{animation:intro-mask .8s cubic-bezier(.22,.68,.18,1) .38s both}
+.site-intro-line{display:block;overflow:hidden;padding-block:.08em;font-family:var(--font-ivy),serif;font-size:clamp(30px,3.4vw,40px);font-weight:400;letter-spacing:-.015em;color:#0e1116;line-height:1.12;white-space:nowrap}
+.site-intro-line>span{display:inline-block;animation:intro-mask .9s cubic-bezier(.22,.68,.18,1) .25s both}
+.site-intro-sub{margin-top:9px;font-family:var(--font-sf-mono),monospace;font-size:10px;font-weight:600;letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;color:#0078f0;line-height:1;white-space:nowrap}
+.site-intro-sub>span{display:inline-block;animation:intro-mask .9s cubic-bezier(.22,.68,.18,1) .45s both}
 @keyframes intro-fade{from{opacity:0}to{opacity:1}}
-@keyframes intro-mask{from{transform:translateY(115%)}to{transform:translateY(0)}}
-@keyframes intro-mark{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes intro-mask{from{transform:translateY(110%)}to{transform:none}}
+@keyframes intro-mark{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 @keyframes intro-grow{from{transform:scale(1)}to{transform:scale(1.9)}}
 @keyframes intro-exit{from{transform:scale(1.9);opacity:1}to{transform:scale(3.2);opacity:0}}
 /* The page un-clips outward from the logo while the intro leaves */
 #instruct-main-container{transition:clip-path 1s cubic-bezier(.65,0,.25,1)}
 html.intro-open #instruct-main-container{clip-path:circle(0% at 50% 38%)}
 html.intro-opening #instruct-main-container{clip-path:circle(150% at 50% 38%)}
+/* Composite handoff: no un-clip - the ring opens onto the live hero instead */
+html.intro-handoff #instruct-main-container{clip-path:none}
+.site-intro.is-handoff{pointer-events:none;background-color:transparent;transition:background-color .55s ease .12s}
+.site-intro-ring{
+  position:fixed;z-index:201;border-radius:50%;pointer-events:none;
+  border:1.5px solid rgba(0,120,240,.55);
+  box-shadow:0 0 0 1px rgba(255,255,255,.9) inset,0 0 44px rgba(0,120,240,.18),0 0 0 6px rgba(255,255,255,.35) inset;
+  opacity:0;
+}
+.site-intro.is-handoff .site-intro-ring{opacity:1}
+.site-intro.is-quiet .site-intro-lockup{animation:intro-quiet .3s ease both}
+@keyframes intro-quiet{from{opacity:1}to{opacity:0}}
 /* The opening logo lands in the header */
 .header-logo.logo-pulse{animation:logo-pulse .8s cubic-bezier(.22,.68,.18,1)}
 @keyframes logo-pulse{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
 
-@media (prefers-reduced-motion:reduce){.site-intro{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .site-intro .site-intro-mark,
+  .site-intro .site-intro-lockup,
+  .site-intro .site-intro-line>span,
+  .site-intro .site-intro-sub>span{animation:none}
+}
 
 /* Hallmark redesign: clip horizontal overflow at the root */
 html{overflow-x:clip}
@@ -691,19 +781,16 @@ html{overflow-x:clip}
 
 /* Centred real arch with a soft white halo so rows flow behind it cleanly */
 .hero-object-wrap{
-  position:absolute;left:0;right:0;top:12px;bottom:164px;z-index:2;
+  position:absolute;left:0;right:0;top:12px;bottom:212px;z-index:2;
   display:flex;align-items:center;justify-content:center;
   pointer-events:none;
 }
 .hero-object{position:relative;z-index:1;width:min(68vw,960px);height:100%;max-height:720px;isolation:isolate}
-.hero-arch-halo{
-  position:absolute;inset:0;margin:auto;z-index:0;
-  width:150%;height:104%;
-  border-radius:50%;
-  pointer-events:none;
-  background:radial-gradient(closest-side,#fff 0%,#fff 48%,rgba(255,255,255,.88) 53%,rgba(255,255,255,.45) 59%,rgba(255,255,255,0) 66%);
-}
-.hero-object .hero-glass-canvas{position:absolute;inset:0;z-index:1;pointer-events:auto}
+.hero-object .hero-glass-canvas{position:absolute;inset:0;z-index:1;pointer-events:auto;cursor:grab}
+.hero-object .hero-glass-canvas:active{cursor:grabbing}
+/* Click-focus: the headline wall dims so the arch reads as the subject. */
+.hero-kinetic{transition:opacity .45s ease}
+.hero-stage.arch-focus .hero-kinetic{opacity:.3}
 #hero-fallback{z-index:1}
 
 /* Bottom rail: existing copy left, actions right, white scrim keeps it legible */
@@ -723,6 +810,52 @@ html{overflow-x:clip}
 .hero-front-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;pointer-events:auto}
 .hero-front a{pointer-events:auto}
 
+/* Hero look switcher: gold glass, clear aligner, ivory scan.
+   One segmented control with a sliding navy thumb behind the active option. */
+.hero-looks{
+  position:relative;display:inline-flex;align-items:center;gap:2px;
+  margin:12px 0 4px;padding:4px;border-radius:999px;
+  background:rgba(255,255,255,.84);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(10,43,78,.10);
+  box-shadow:0 14px 34px -22px rgba(10,43,78,.45),0 1px 0 rgba(255,255,255,.9) inset;
+  pointer-events:auto;
+}
+.hero-looks-thumb{
+  position:absolute;top:4px;bottom:4px;left:0;width:0;
+  border-radius:999px;background:#0A2B4E;
+  box-shadow:0 10px 22px -12px rgba(10,43,78,.7);
+  transition:transform .45s cubic-bezier(.22,.68,.18,1),width .45s cubic-bezier(.22,.68,.18,1);
+  pointer-events:none;
+}
+.hero-look{
+  position:relative;z-index:1;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 14px 7px 10px;border-radius:999px;border:0;background:transparent;
+  color:#4c5257;cursor:pointer;text-align:left;
+  transition:color .25s ease;
+}
+.hero-look:hover{color:#0A2B4E}
+.hero-look:focus-visible{outline:2px solid #0078F0;outline-offset:2px}
+.hero-look.is-active{color:#fff}
+.hero-look-dot{
+  width:18px;height:18px;border-radius:999px;flex:none;
+  box-shadow:inset 0 0 0 1px rgba(10,43,78,.16),0 1px 2px rgba(10,43,78,.18);
+  transition:transform .25s ease;
+}
+.hero-look.is-active .hero-look-dot{transform:scale(1.06)}
+.hero-look-dot--gold{background:radial-gradient(circle at 32% 28%,#fff6d8,#e0b24a 55%,#b97f08)}
+.hero-look-dot--aligner{background:radial-gradient(circle at 32% 28%,#fff,#cfe6ff 52%,#5aa7f5)}
+.hero-look-dot--ivory{background:radial-gradient(circle at 32% 28%,#fff,#f4efe4 60%,#d9d0bd)}
+.hero-look-text{display:flex;flex-direction:column;line-height:1.15}
+.hero-look-name{
+  font-family:var(--font-sf-mono),monospace;font-size:9.5px;
+  letter-spacing:.12em;text-transform:uppercase;opacity:.55;
+  transition:opacity .25s ease;
+}
+.hero-look.is-active .hero-look-name{opacity:.72}
+.hero-look-service{font-size:12.5px;font-weight:600;white-space:nowrap}
+
 @media (min-width:640px){
   .hero-front-inner{padding:0 32px}
 }
@@ -734,9 +867,8 @@ html{overflow-x:clip}
   .hero-front-inner{padding:0 64px}
 }
 @media (max-width:1023px){
-  .hero-object-wrap{top:12px;bottom:178px}
+  .hero-object-wrap{top:12px;bottom:226px}
   .hero-object{width:min(78vw,960px)}
-  .hero-arch-halo{width:172%;height:100%}
   .hero-front-row{
     flex-direction:column;align-items:flex-start;gap:16px;
     padding:16px 0 28px;
@@ -749,8 +881,11 @@ html{overflow-x:clip}
 @media (max-width:639px){
   .hero-kinetic{--hero-rows:9}
   .hero-row--extra{display:flex}
-  .hero-object-wrap{top:0;bottom:230px}
+  .hero-object-wrap{top:0;bottom:310px}
+  .hero-look{padding:6px 10px 6px 9px;gap:7px}
+  .hero-look-dot{width:15px;height:15px}
+  .hero-look-name{display:none}
+  .hero-look-service{font-size:12px}
   .hero-object{width:min(95vw,520px);max-height:560px}
-  .hero-arch-halo{width:200%;height:112%}
   .hero-front-row{padding-bottom:84px}
 }

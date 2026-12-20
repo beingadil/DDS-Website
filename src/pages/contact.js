@@ -159,7 +159,7 @@ export function init() {
     error.classList.add("hidden");
 
     const lines = [
-      "Hello Digital Dental Solution, I would like to send a case enquiry.",
+      "Hello Digital Dental Solutions, I would like to send a case enquiry.",
       `Name: ${name}`,
       clinic ? `Clinic / patient: ${clinic}` : null,
       `Service: ${service}`,

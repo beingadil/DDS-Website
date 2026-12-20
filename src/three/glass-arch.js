@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 // Home hero centrepiece: the real upper-arch dental scan (NIH 3D Print Exchange
 // entry 3DPX-003002, public domain — the same mesh as the "Scan" step) shown in
@@ -34,6 +35,15 @@ const LOWER_SHIFT_X = -0.06;
 const FRONT_YAW = Math.atan2(0.455, 0.89); // ≈ +0.472 rad: front of the upper arch to +Z
 const UPPER_ROT = { x: Math.PI / 2, y: FRONT_YAW };
 const LOWER_ROT = { x: -Math.PI / 2, y: Math.PI - FRONT_YAW };
+
+// Looks the hero buttons can switch between. Each one changes the material:
+// gold = brand gold glass, aligner = white and blue clear aligner plastic,
+// ivory = opaque matte scan.
+const LOOKS = {
+  gold: { color: 0xffffff, transmission: 1, thickness: 0.95, roughness: 0.04, attenuation: 0xd79604, attenuationDistance: 1.3 },
+  aligner: { color: 0xffffff, transmission: 1, thickness: 0.7, roughness: 0.06, attenuation: 0x3d9bff, attenuationDistance: 0.95 },
+  ivory: { color: 0xfaf6ee, transmission: 0, thickness: 0.95, roughness: 0.34, attenuation: 0xfaf6ee, attenuationDistance: 1.3 },
+};
 
 function canvasTexture(width, height, draw) {
   const canvas = document.createElement("canvas");
@@ -93,6 +103,14 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
     light.position.set(...position);
     scene.add(light);
   }
+  // Cool rim lights pick up the brand blue in the glass edges so the gold
+  // arch ties into the blue type wall instead of sitting on top of it.
+  const rimLight = new THREE.DirectionalLight(0x4da6ff, 2.4);
+  rimLight.position.set(-3.2, 2.2, -3.4);
+  scene.add(rimLight);
+  const rimFill = new THREE.DirectionalLight(0x86c5ff, 1.1);
+  rimFill.position.set(3.4, -1.2, -2.6);
+  scene.add(rimFill);
 
   /* ---------- Soft blue halo behind the arches ---------- */
   const glow = new THREE.Sprite(
@@ -125,6 +143,17 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
     side: THREE.DoubleSide,
   });
 
+  function setLook(name) {
+    const cfg = LOOKS[name] || LOOKS.gold;
+    glassMat.color.setHex(cfg.color);
+    glassMat.transmission = cfg.transmission;
+    glassMat.thickness = cfg.thickness;
+    glassMat.roughness = cfg.roughness;
+    glassMat.attenuationColor.setHex(cfg.attenuation);
+    glassMat.attenuationDistance = cfg.attenuationDistance;
+    glassMat.needsUpdate = true;
+  }
+
   const arch = new THREE.Group();
   arch.rotation.set(BASE_TILT, BASE_YAW, ROLL);
   scene.add(arch);
@@ -144,6 +173,14 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
   let radius = 0.71;
   let widthRatio = 0.71;
   let heightRatio = 0.4;
+  // Interaction: hover lift/highlight, click-to-focus dolly, drag-to-turn.
+  let hovering = false;
+  let hoverT = 0;
+  let focusT = 0;
+  let focusTarget = 0;
+  let pressMoved = 0;
+  let camBase = { x: 0, y: 0, z: 1 };
+  let glowBase = 1;
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Pointer parallax: the pair leans toward the cursor. */
@@ -157,6 +194,12 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
     },
     { passive: true },
   );
+  canvas.addEventListener("pointerenter", () => {
+    hovering = true;
+  });
+  canvas.addEventListener("pointerleave", () => {
+    hovering = false;
+  });
 
   function resize() {
     const w = canvas.clientWidth || 1;
@@ -175,7 +218,9 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
     camera.position.set(0, dist * 0.2, dist * 0.98);
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
-    glow.scale.setScalar(dist * 0.58);
+    camBase = { x: camera.position.x, y: camera.position.y, z: camera.position.z };
+    glowBase = dist * 0.58;
+    glow.scale.setScalar(glowBase);
 
     if (!running) renderer.render(scene, camera);
   }
@@ -192,15 +237,21 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
         onError?.(new Error("The scan model has no mesh."));
         return;
       }
-      const geom = source.geometry;
+      let geom = source.geometry;
       geom.computeBoundingBox();
       const box = geom.boundingBox;
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
+      // Scans often export as triangle soup; weld split vertices so the
+      // shared normals shade the surface smoothly instead of faceted.
+      if (!geom.index) {
+        const tolerance = Math.max(size.x, size.y, size.z) * 1e-5;
+        geom = mergeVertices(geom, tolerance);
+      }
+      geom.computeVertexNormals();
       const scale = 1 / Math.max(size.x, size.y, size.z);
       geom.translate(-center.x, -center.y, -center.z);
       geom.scale(scale, scale, scale);
-      geom.computeVertexNormals();
 
       const archWidth = size.x * scale; // left to right
       const archDepth = size.y * scale; // front to back
@@ -228,7 +279,10 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
       arch.add(upper, lower);
 
       radius = Math.hypot(archWidth / 2, pairHeight / 2, archDepth / 2);
-      widthRatio = archWidth / (2 * radius);
+      // Worst-case horizontal half-extent over any yaw: the XZ diagonal.
+      // Fitting this instead of the front width keeps the pair inside the
+      // canvas while it is dragged all the way around.
+      widthRatio = Math.hypot(archWidth / 2, archDepth / 2) / radius;
       // On screen the depth of the arch adds to its height, seen from above.
       const screenHeight = pairHeight * Math.cos(0.2) + archDepth * Math.sin(0.2);
       heightRatio = screenHeight / (2 * radius);
@@ -253,11 +307,21 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
     const p = getProgress ? Math.min(Math.max(getProgress(), 0), 1) : 0;
     const px = prefersReduced ? 0 : pointerX;
     const py = prefersReduced ? 0 : pointerY;
+    // Ease hover/focus so the arch lifts, brightens and the wall dims around it.
+    const ease = prefersReduced ? 1 : 0.08;
+    hoverT += ((hovering ? 1 : 0) - hoverT) * ease;
+    focusT += (focusTarget - focusT) * (prefersReduced ? 1 : 0.06);
+    arch.scale.setScalar(1 + hoverT * 0.025 + focusT * 0.02);
+    glassMat.envMapIntensity = 2.3 + hoverT * 0.8 + focusT * 0.5;
+    glow.scale.setScalar(glowBase * (1 + hoverT * 0.05 + focusT * 0.08));
+    // No dolly on focus: the pair already fills the canvas, so zooming clips it.
+    camera.position.set(camBase.x, camBase.y + focusT * 0.01, camBase.z * (1 + hoverT * 0.015 - p * 0.05));
+    camera.lookAt(0, 0, 0);
     // The pair rests on its front view and only sways; drag still turns it
     // all the way around to inspect the back.
     const sway = prefersReduced ? 0 : Math.sin(time * 0.0005) * SWAY;
     arch.position.y = (prefersReduced ? 0 : Math.sin(time * 0.0008) * 0.014) - p * 0.06;
-    arch.rotation.y = yaw + sway + p * SCROLL_TURN + px * 0.12;
+    arch.rotation.y = yaw + sway + p * SCROLL_TURN + px * 0.12 + focusT * 0.18;
     arch.rotation.x = BASE_TILT + p * 0.1 + py * 0.05 + (prefersReduced ? 0 : Math.sin(time * 0.0004) * 0.012);
 
     renderer.render(scene, camera);
@@ -277,16 +341,23 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
     if (e.button !== 0) return;
     dragging = true;
     lastX = e.clientX;
+    pressMoved = 0;
     velocity = 0;
   });
   window.addEventListener("pointermove", (e) => {
     if (!dragging) return;
     const dx = e.clientX - lastX;
     lastX = e.clientX;
+    pressMoved += Math.abs(dx);
     targetYaw += dx * 0.008;
     velocity = dx * 0.008;
   });
   window.addEventListener("pointerup", () => {
+    // A press that barely moved is a click: toggle the focus presentation.
+    if (dragging && pressMoved < 6) {
+      focusTarget = focusTarget ? 0 : 1;
+      document.querySelector(".hero-stage")?.classList.toggle("arch-focus", focusTarget === 1);
+    }
     dragging = false;
   });
   window.addEventListener("pointercancel", () => {
@@ -312,5 +383,5 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
   resize();
   start();
 
-  return true;
+  return { setLook };
 }

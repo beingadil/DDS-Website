@@ -31,6 +31,15 @@ const FRONT_YAW = Math.atan2(0.455, 0.89);
 const UPPER_ROT = { x: Math.PI / 2, y: FRONT_YAW };
 const LOWER_ROT = { x: -Math.PI / 2, y: Math.PI - FRONT_YAW };
 
+// Look of the pair for each workflow step. rot is the resting yaw, so each
+// step turns the pair to a new angle.
+const STAGES = {
+  intake: { color: 0xfaf6ee, roughness: 0.36, metalness: 0, wire: false, rot: 0.12 },
+  scan: { color: 0xe8f3ff, roughness: 0.3, metalness: 0, wire: true, rot: -0.3 },
+  design: { color: 0xf0cd85, roughness: 0.16, metalness: 0.55, wire: false, rot: 0.4 },
+  production: { color: 0xcfe6ff, roughness: 0.08, metalness: 0.1, wire: false, rot: 0.05 },
+};
+
 export function initToothArch(canvas, { url, onReady, onError } = {}) {
   if (!canvas) return null;
 
@@ -122,6 +131,19 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
     if (!on) scanPlane.constant = 5;
   }
 
+  // Change the look of the pair for a workflow step: intake (ivory model),
+  // scan (blue wireframe sweep), design (gold) and production (light blue).
+  function setStage(name) {
+    const cfg = STAGES[name] || STAGES.intake;
+    solidMat.color.setHex(cfg.color);
+    solidMat.roughness = cfg.roughness;
+    solidMat.metalness = cfg.metalness;
+    solidMat.needsUpdate = true;
+    setWireframe(cfg.wire);
+    velocity = 0;
+    targetRot = cfg.rot;
+  }
+
   // The pair passes through its best front view (p = 0.5) when the card fills
   // the viewport, and turns away as it enters and leaves.
   function setProgress(p) {
@@ -181,7 +203,6 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
           solids.push(solid);
           wires.push(wire);
         }
-        if (!scanMode) scanPlane.constant = 5;
         ready = true;
         resize();
         onReady?.();
@@ -302,6 +323,7 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
 
   return {
     setWireframe,
+    setStage,
     setProgress,
     resize,
     dispose() {

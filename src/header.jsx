@@ -29,6 +29,7 @@ const PAGE_HREF = {
   services: "/services.html",
   gallery: "/gallery.html",
   workflow: "/workflow.html",
+  faq: "/faq.html",
   contact: "/contact.html",
 };
 
@@ -175,6 +176,7 @@ function Header({ page, lenis }) {
             <SideNavItem label="Services" href="/services.html" isSelected={page === "services"} onClick={() => setMenuOpen(false)} />
             <SideNavItem label="Gallery" href="/gallery.html" isSelected={page === "gallery"} onClick={() => setMenuOpen(false)} />
             <SideNavItem label="Workflow" href="/workflow.html" isSelected={page === "workflow"} onClick={() => setMenuOpen(false)} />
+            <SideNavItem label="FAQ" href="/faq.html" isSelected={page === "faq"} onClick={() => setMenuOpen(false)} />
             <SideNavItem label="Contact" href="/contact.html" isSelected={page === "contact"} onClick={() => setMenuOpen(false)} />
           </SideNavSection>
 

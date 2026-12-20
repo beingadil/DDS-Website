@@ -14,8 +14,9 @@ import * as services from "./pages/services.js";
 import * as gallery from "./pages/gallery.js";
 import * as workflow from "./pages/workflow.js";
 import * as contact from "./pages/contact.js";
+import * as faq from "./pages/faq.js";
 
-const PAGES = { home, services, gallery, workflow, contact };
+const PAGES = { home, services, gallery, workflow, contact, faq };
 const requested = document.body.dataset.page || "home";
 const pageName = PAGES[requested] ? requested : "home";
 const page = PAGES[pageName];

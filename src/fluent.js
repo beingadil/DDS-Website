@@ -23,7 +23,7 @@ function cardHTML(u) {
         <div class="pointer-events-auto flex flex-col gap-3 rounded-7 bg-neutral-0/70 p-3 backdrop-blur-xs">
           <p class="font-satoshi text-t3 font-medium text-neutral-600 max-md:text-base">${escapeHtml(u.prompt)}</p>
           <div class="flex items-center gap-2">
-            <a href="${waLink(`Hello Digital Dental Solution, ${u.prompt}`)}" target="_blank" rel="noopener" aria-label="Ask about ${escapeHtml(u.label)} on WhatsApp" class="rounded-5 p-2 text-neutral-900 bg-none transition-colors hover:bg-neutral-200">
+            <a href="${waLink(`Hello Digital Dental Solutions, ${u.prompt}`)}" target="_blank" rel="noopener" aria-label="Ask about ${escapeHtml(u.label)} on WhatsApp" class="rounded-5 p-2 text-neutral-900 bg-none transition-colors hover:bg-neutral-200">
               ${icon("plus", 20, "#9FA3A7")}
             </a>
             <a href="/gallery.html" aria-label="${escapeHtml(u.label)} case gallery" class="rounded-5 border-none bg-neutral-200 p-2 text-neutral-900 ring-1 ring-neutral-300 ring-inset transition-colors hover:bg-neutral-300">

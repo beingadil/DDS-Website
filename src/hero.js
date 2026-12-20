@@ -6,7 +6,14 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const START_CASE_MESSAGE =
-  "Hello Digital Dental Solution, I would like to start a case. Here are the details:";
+  "Hello Digital Dental Solutions, I would like to start a case. Here are the details:";
+
+// 3D looks in the hero switcher. Each look names the service it shows.
+const HERO_LOOKS = [
+  { id: "gold", look: "Gold glass", service: "Zirconia Crowns" },
+  { id: "aligner", look: "Clear aligner", service: "Clear Aligners" },
+  { id: "ivory", look: "Ivory scan", service: "Scan-based Zirconia" },
+];
 
 // Full-bleed kinetic headline wall. Every phrase is existing site copy or a
 // real service of the lab, so the moving type stays factual. Rows alternate
@@ -19,7 +26,7 @@ const HERO_ROWS = [
     phrases: [
       "Every smile starts with a design that fits.",
       "Designed in one lab, approved by you.",
-      "Digital Dental Solution",
+      "Digital Dental Solutions",
     ],
   },
   {
@@ -106,7 +113,6 @@ export function heroHTML() {
     <!-- The real upper-arch scan, centred above the rows -->
     <div class="hero-object-wrap">
       <div class="hero-object">
-        <div class="hero-arch-halo" aria-hidden="true"></div>
         <canvas id="hero-glass" class="hero-glass-canvas" role="img" aria-label="Real 3D scan of upper and lower dental arches in gold glass, a full set of teeth in a closed bite - drag to rotate"></canvas>
         <div id="hero-fallback" hidden class="absolute inset-0 flex items-center justify-center">
           <img src="${img("cad/crown-design.jpeg")}" alt="Zirconia crown CAD design" class="h-[80%] max-h-[340px] w-auto max-w-[70%] rounded-8 object-contain shadow-[0_30px_60px_-30px_rgba(9,10,12,0.45)] ring-1 ring-neutral-950/10">
@@ -117,10 +123,22 @@ export function heroHTML() {
     <!-- One bottom rail: existing copy on the left, actions on the right -->
     <div class="hero-front">
       <div class="hero-front-inner">
+        <div class="hero-looks" role="group" aria-label="Change the 3D teeth look">
+          <span class="hero-looks-thumb" aria-hidden="true"></span>
+          ${HERO_LOOKS.map(
+            (l) => `<button type="button" data-hero-look="${l.id}" class="hero-look" aria-pressed="false">
+              <span class="hero-look-dot hero-look-dot--${l.id}" aria-hidden="true"></span>
+              <span class="hero-look-text">
+                <span class="hero-look-name">${l.look}</span>
+                <span class="hero-look-service">${l.service}</span>
+              </span>
+            </button>`,
+          ).join("")}
+        </div>
         <div class="hero-front-row">
           <div class="hero-front-copy">
             <p class="hero-lede m-0 text-[13.5px] leading-relaxed text-neutral-600">
-              Digital Dental Solution is a digital dental lab for clear aligners, zirconia and E-max crowns, veneers and implant planning - designed in one lab, approved by you.
+              Digital Dental Solutions is a digital dental lab for clear aligners, zirconia and E-max crowns, veneers and implant planning - designed in one lab, approved by you.
             </p>
             <p class="hero-trust m-0 text-[11px] tracking-[0.02em] text-neutral-500">12-24h CAD turnaround - ~95% first-pass approval - Gujranwala &amp; Lahore</p>
           </div>
@@ -167,6 +185,34 @@ export function initHero({ container } = {}) {
     console.warn("Hero 3D preview could not start.", error);
   }
   if (!arch) showFallback();
+
+  // Look switcher: gold glass, clear aligner, ivory scan. Hidden when the 3D
+  // model cannot load, so the buttons never point at nothing.
+  const lookButtons = [...document.querySelectorAll("[data-hero-look]")];
+  const lookThumb = document.querySelector(".hero-looks-thumb");
+  const moveThumb = (button) => {
+    if (!lookThumb || !button) return;
+    lookThumb.style.width = `${button.offsetWidth}px`;
+    lookThumb.style.transform = `translateX(${button.offsetLeft}px)`;
+  };
+  if (arch) {
+    const applyLook = (id) => {
+      arch.setLook(id);
+      lookButtons.forEach((b) => {
+        const on = b.dataset.heroLook === id;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", String(on));
+        if (on) moveThumb(b);
+      });
+    };
+    lookButtons.forEach((b) => b.addEventListener("click", () => applyLook(b.dataset.heroLook)));
+    applyLook(HERO_LOOKS[0].id);
+    // Widths settle once the webfonts are in, and change again on resize.
+    document.fonts?.ready.then(() => moveThumb(document.querySelector("[data-hero-look].is-active")));
+    window.addEventListener("resize", () => moveThumb(document.querySelector("[data-hero-look].is-active")));
+  } else {
+    document.querySelector(".hero-looks")?.setAttribute("hidden", "");
+  }
 
   // GSAP: entrance once, kinetic rows, then depth parallax tied to the Lenis
   // scroll position. Reduced motion gets the static wall, arch and rail.
@@ -228,7 +274,6 @@ export function initHero({ container } = {}) {
     stagger: 0.055,
     delay: 0.05,
   });
-  gsap.from(".hero-arch-halo", { opacity: 0, scale: 0.86, duration: 1.3, ease: "power3.out", delay: 0.2 });
   gsap.from(".hero-object", { opacity: 0, scale: 0.92, duration: 1.5, ease: "expo.out", delay: 0.18 });
   // Rail copy and buttons slide up only; they never start from opacity 0, so
   // they stay readable even if the animation is paused or interrupted.

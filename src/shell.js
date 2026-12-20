@@ -26,6 +26,7 @@ export function footerHTML() {
     { label: "Services", href: "/services.html" },
     { label: "Gallery", href: "/gallery.html" },
     { label: "Workflow", href: "/workflow.html" },
+    { label: "FAQ", href: "/faq.html" },
     { label: "Contact", href: "/contact.html" },
   ];
   const quickServices = ["clear-aligner-planning", "clear-aligner-manufacturing", "zirconia-crowns", "veneers", "implant-planning", "home-intraoral-scan"]
@@ -110,7 +111,7 @@ export function ctaBandHTML() {
           <p class="text-body text-neutral-600">Send the scans on WhatsApp. We confirm the price and the delivery time on WhatsApp — there is no online payment on this website.</p>
         </div>
         <div class="flex flex-wrap items-center gap-3">
-          <a href="${waLink("Hello Digital Dental Solution, I would like to start a case. Here are the details:")}" target="_blank" rel="noopener" class="lg-btn lg-btn--prominent inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white">
+          <a href="${waLink("Hello Digital Dental Solutions, I would like to start a case. Here are the details:")}" target="_blank" rel="noopener" class="lg-btn lg-btn--prominent inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white">
             ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>WhatsApp us</span>
           </a>
           <a href="/contact.html" class="lg-btn lg-btn--plain inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold">
