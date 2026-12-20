@@ -92,12 +92,11 @@ function deliverCardHTML() {
       <div class="absolute left-5 top-5 z-20 flex items-center gap-2 rounded-6 bg-white/85 px-3 py-2 ring-1 ring-neutral-200 backdrop-blur">
         ${icon("play", 16, "#0078F0")}<span class="font-sf-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-700">Milling · production</span>
       </div>
-      <div class="absolute bottom-5 left-5 right-5 z-20 flex items-end justify-between gap-4">
-        <div class="max-w-[380px] rounded-6 bg-white/90 p-4 ring-1 ring-neutral-200 backdrop-blur">
-          <p class="text-base font-semibold text-neutral-900">Clear aligners made in-house</p>
-          <p class="mt-1 text-sm text-neutral-600">Approve the setup, then we print, form and ship the trays to your clinic.</p>
+      <div class="absolute bottom-5 left-5 right-5 z-20">
+        <div class="max-w-[420px] rounded-6 bg-white/90 p-4 ring-1 ring-neutral-200 backdrop-blur">
+          <p class="text-base font-semibold text-neutral-900">Milled in-house</p>
+          <p class="mt-1 text-sm text-neutral-600">Approve the design, then we mill, finish and ship the restoration to your clinic.</p>
         </div>
-        <img src="${img("home/aligner-manufacturing.webp")}" alt="Clear aligner manufacturing" loading="lazy" class="h-24 w-36 rounded-5 object-cover ring-1 ring-neutral-200 max-md:hidden">
       </div>
       <div class="pointer-events-none absolute inset-0 z-20 rounded-8 opacity-3 ring-1 ring-neutral-950 inset-ring-1"></div>
     </div>
