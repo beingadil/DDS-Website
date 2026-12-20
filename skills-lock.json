@@ -1,0 +1,21 @@
+{
+  "skills": {
+    "transitions-dev": {
+      "commit": "60eea7cbc49059b0a436a70a9832d3d8e48076ff",
+      "computedHash": "e305ce269cd8463d75195dcb15cb5c82258f6d462284213fd1a213532b24eb2d",
+      "installMode": "copy",
+      "skillPath": "skills/transitions-dev/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github"
+    },
+    "transitions-polish": {
+      "commit": "60eea7cbc49059b0a436a70a9832d3d8e48076ff",
+      "computedHash": "37a0842bfb0d9778b9a01fdd83947749476a9549addc60b31c9b8bfe2b2d9aae",
+      "installMode": "copy",
+      "skillPath": "skills/transitions-polish/SKILL.md",
+      "source": "Jakubantalik/transitions.dev",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

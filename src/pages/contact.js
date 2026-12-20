@@ -51,21 +51,6 @@ export function render() {
           ${contactRowHTML({ iconName: "clock", label: "Working hours", value: SITE.hours, note: "Closed on Sunday" })}
         </div>
 
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          ${SITE.locations
-            .map(
-              (l) => `<div class="reveal flex flex-col gap-2 rounded-8 border-1 border-neutral-250 bg-neutral-50 p-5">
-                <div class="flex items-center gap-2">
-                  ${icon("map-pin", 16, "#0078F0")}
-                  <span class="font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-brand-700">${l.label}</span>
-                </div>
-                <p class="font-ivy-pesto text-[28px] leading-[1.1] text-neutral-900">${l.city}</p>
-                <p class="text-sm text-neutral-600">${l.address}</p>
-                <p class="text-xs leading-relaxed text-neutral-500">${l.note}</p>
-              </div>`,
-            )
-            .join("")}
-        </div>
       </div>
 
       <form id="enquiry-form" class="reveal flex flex-col gap-4 self-start rounded-8 border-1 border-neutral-250 bg-neutral-0 p-6 shadow-card md:p-8" novalidate>
@@ -102,6 +87,44 @@ export function render() {
         <p class="text-xs text-neutral-400">No online payment. We reply on WhatsApp to confirm the price and the delivery time.</p>
       </form>
     </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-[1200px] px-4 pb-16">
+    <div class="flex flex-col items-center gap-2 pb-8 text-center">
+      <p class="reveal font-sf-mono text-xs uppercase tracking-wider text-brand-600">Our locations</p>
+      <h2 class="reveal pb-0.5 text-center font-ivy-pesto text-h2 font-normal leading-[1.3] MeetInstructGradient">Find the lab</h2>
+      <p class="reveal text-sm text-neutral-500">Directions, parking and a map for each location.</p>
+    </div>
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      ${SITE.locations
+        .map(
+          (l) => `<div class="reveal flex flex-col gap-4 rounded-8 border-1 border-neutral-250 bg-neutral-0 p-5 shadow-card">
+            <div class="flex items-center gap-2">
+              ${icon("map-pin", 16, "#0078F0")}
+              <span class="font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-brand-700">${l.label}</span>
+            </div>
+            <p class="font-ivy-pesto text-[28px] leading-[1.1] text-neutral-900">${l.city}</p>
+            <p class="text-sm text-neutral-600">${l.address}</p>
+            <p class="text-xs leading-relaxed text-neutral-500">${l.note}</p>
+            <div class="overflow-hidden rounded-6 border border-neutral-200">
+              <iframe src="${l.mapEmbed}" title="Map of ${l.city}" width="100%" height="240" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="flex flex-col gap-2 text-sm text-neutral-600">
+              <p><span class="font-medium text-neutral-800">Directions:</span> ${l.directions}</p>
+              <p><span class="font-medium text-neutral-800">Parking:</span> ${l.parking}</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a href="${l.mapLink}" target="_blank" rel="noopener" class="lg-btn lg-btn--plain inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold">Open in Google Maps</a>
+            </div>
+          </div>`,
+        )
+        .join("")}
+    </div>
+    ${
+      SITE.googleBusinessProfile
+        ? `<div class="mt-6 flex justify-center"><a href="${SITE.googleBusinessProfile}" target="_blank" rel="noopener" class="lg-btn lg-btn--plain inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold">View our Google Business Profile</a></div>`
+        : ""
+    }
   </section>
 
   <section class="mx-auto w-full max-w-[800px] px-4 pb-20">

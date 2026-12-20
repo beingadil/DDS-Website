@@ -10,18 +10,27 @@ export const SITE = {
   phoneDisplay: "+92 330 7124377",
   email: "umar.irshad1042@gmail.com",
   hours: "24 hours",
+  googleBusinessProfile: "https://share.google/OvSAuPQbUCKii7fU6",
   locations: [
     {
       city: "Gujranwala",
       label: "Lab & production",
       address: "Street 1 Bukhari Road, Civil Lines, Gujranwala, 54000, Pakistan",
       note: "Aligner planning, CAD design and production.",
+      mapLink: "https://maps.app.goo.gl/3zATBpvPVawbTNqG7",
+      mapEmbed: "https://www.google.com/maps?q=Street+1+Bukhari+Road,+Civil+Lines,+Gujranwala,+54000,+Pakistan&output=embed",
+      directions: "From the main Civil Lines road, turn onto Bukhari Road and follow it to Street 1. The lab is on the left side of the street.",
+      parking: "Street parking is available outside the lab. Please park without blocking the gate or neighbouring driveways.",
     },
     {
       city: "Lahore",
       label: "Home intraoral scan",
       address: "4D Commercial Zone, Canal View Main Blvd, Canal View, Lahore, Pakistan",
       note: "Home and clinic visits by booking.",
+      mapLink: "https://maps.app.goo.gl/G7f52uu9iYPRoEwVA",
+      mapEmbed: "https://www.google.com/maps?q=4D+Commercial+Zone,+Canal+View+Main+Blvd,+Canal+View,+Lahore,+Pakistan&output=embed",
+      directions: "The meeting point is the 4D Commercial Zone on Canal View Main Boulevard. We come to your home or clinic from here.",
+      parking: "Parking is available in the commercial zone. We will meet you at the agreed spot on WhatsApp.",
     },
   ],
   socials: [
