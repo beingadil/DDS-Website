@@ -30,17 +30,17 @@ export function render() {
   <section class="mx-auto w-full max-w-[1200px] px-4 pb-16">
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.05fr]">
       <div class="flex flex-col gap-5">
-        <div class="reveal relative overflow-hidden rounded-8 bg-neutral-950 p-6 text-white">
-          <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-500/30 blur-3xl"></div>
+        <div class="reveal relative overflow-hidden rounded-8 border-1 border-neutral-250 bg-neutral-50 p-6 text-neutral-900">
+          <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-500/15 blur-3xl"></div>
           <div class="relative flex flex-col gap-3">
-            <div class="flex h-11 w-11 items-center justify-center rounded-3 bg-white/10 ring-1 ring-white/15">${icon("chat-bubble-oval-left", 20, "#ffffff")}</div>
+            <div class="flex h-11 w-11 items-center justify-center rounded-3 bg-brand-50 ring-1 ring-brand-100">${icon("chat-bubble-oval-left", 20, "#0078F0")}</div>
             <h2 class="font-ivy-pesto text-[32px] leading-[1.15]">WhatsApp is the fastest way</h2>
-            <p class="text-sm leading-relaxed text-neutral-400">Send scans, photos, prescriptions or a simple question. We reply during working hours and confirm every case before work starts.</p>
+            <p class="text-sm leading-relaxed text-neutral-600">Send scans, photos, prescriptions or a simple question. We reply during working hours and confirm every case before work starts.</p>
             <div class="flex flex-wrap items-center gap-3 pt-2">
               <a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-5 bg-brand-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-600">
                 ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>WhatsApp us</span>
               </a>
-              <span class="font-sf-mono text-xs text-neutral-400">${SITE.phoneDisplay}</span>
+              <span class="font-sf-mono text-xs text-neutral-500">${SITE.phoneDisplay}</span>
             </div>
           </div>
         </div>
