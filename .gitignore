@@ -3,3 +3,15 @@ dist/
 .env
 .env.*
 !.env.example
+.vercel
+.env*
+
+# Agent skill folders. Installed by the agent with "npx skills add -g".
+# They are tooling, not project files. Do not commit them.
+.agents/skills/
+.opencode/skills/
+.cursor/skills/
+.claude/skills/
+.hallmark/
+docs/skills-*
+.npx

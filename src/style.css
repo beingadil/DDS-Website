@@ -1,4 +1,18 @@
+/* Layer order shared by Tailwind and Astryx: Astryx's reset stays below the
+   Tailwind base, its component styles below our utilities, and every
+   unlayered rule in this file still wins over both. */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
 @import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+
+/* The site is light-only; Astryx's reset otherwise follows the OS scheme
+   until the header's Theme provider sets data-theme on <html>. */
+:where(html:not([data-theme])) {
+  color-scheme: light;
+}
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -99,21 +113,6 @@
   --blur-small: 2px;
   --blur-medium: 3px;
   --blur-large: 8px;
-
-  /* transitions-dev recipe tunables */
-  --dropdown-open-dur: var(--duration-fast);
-  --dropdown-close-dur: var(--duration-quick);
-  --dropdown-pre-scale: var(--scale-medium);
-  --dropdown-closing-scale: var(--scale-tiny);
-  --dropdown-ease: var(--ease-smooth-out);
-  --icon-swap-dur: var(--duration-fast);
-  --icon-swap-blur: var(--blur-small);
-  --icon-swap-start-scale: 0.25;
-  --icon-swap-ease: var(--ease-in-out);
-  --acc-expand: var(--duration-fast);
-  --acc-collapse: var(--duration-fast);
-  --acc-chevron: var(--duration-fast);
-  --acc-ease: var(--ease-smooth-out);
 }
 
 /* -- Fonts ---------------------------------------------------------------- */
@@ -290,121 +289,7 @@
   animation: fade-opacity-in-with-delay 1s ease-in-out;
 }
 
-/* Menu dropdown (transitions.dev recipe 05-menu-dropdown) */
-.t-dropdown {
-  transform-origin: top left;
-  transform: scale(var(--dropdown-pre-scale));
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    transform var(--dropdown-open-dur) var(--dropdown-ease),
-    opacity var(--dropdown-open-dur) var(--dropdown-ease);
-  will-change: transform, opacity;
-}
-.t-dropdown[data-origin="top-right"] {
-  transform-origin: top right;
-}
-.t-dropdown[data-origin="top-center"] {
-  transform-origin: top center;
-}
-.t-dropdown[data-origin="bottom-left"] {
-  transform-origin: bottom left;
-}
-.t-dropdown[data-origin="bottom-center"] {
-  transform-origin: bottom center;
-}
-.t-dropdown[data-origin="bottom-right"] {
-  transform-origin: bottom right;
-}
-.t-dropdown.is-open {
-  transform: scale(1);
-  opacity: 1;
-  pointer-events: auto;
-}
-.t-dropdown.is-closing {
-  transform: scale(var(--dropdown-closing-scale));
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    transform var(--dropdown-close-dur) var(--dropdown-ease),
-    opacity var(--dropdown-close-dur) var(--dropdown-ease);
-}
-
-/* Accordion expand (transitions.dev recipe 21-accordion) */
-.t-acc-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--acc-collapse) var(--acc-ease);
-}
-.t-acc[data-open="true"] .t-acc-panel {
-  grid-template-rows: 1fr;
-  transition: grid-template-rows var(--acc-expand) var(--acc-ease);
-}
-.t-acc-panel-inner {
-  overflow: hidden;
-  opacity: 0;
-  filter: blur(2px);
-  transition:
-    opacity var(--acc-collapse) var(--acc-ease),
-    filter var(--acc-collapse) var(--acc-ease);
-}
-.t-acc[data-open="true"] .t-acc-panel-inner {
-  opacity: 1;
-  filter: blur(0);
-  transition:
-    opacity var(--acc-expand) var(--acc-ease),
-    filter var(--acc-expand) var(--acc-ease);
-}
-.t-acc-chevron {
-  display: inline-flex;
-  transform: scaleY(1);
-  transform-origin: center;
-  transition: transform var(--acc-chevron) var(--acc-ease);
-}
-.t-acc-chevron path {
-  vector-effect: non-scaling-stroke;
-}
-.t-acc[data-open="true"] .t-acc-chevron {
-  transform: scaleY(-1);
-}
-
-/* Icon swap (transitions.dev recipe 09-icon-swap) */
-.t-icon-swap {
-  position: relative;
-  display: inline-grid;
-}
-.t-icon-swap .t-icon {
-  grid-area: 1 / 1;
-  transition:
-    opacity var(--icon-swap-dur) var(--icon-swap-ease),
-    filter var(--icon-swap-dur) var(--icon-swap-ease),
-    transform var(--icon-swap-dur) var(--icon-swap-ease);
-}
-.t-icon-swap[data-state="a"] .t-icon[data-icon="a"],
-.t-icon-swap[data-state="b"] .t-icon[data-icon="b"] {
-  opacity: 1;
-  filter: blur(0);
-  transform: scale(1);
-}
-.t-icon-swap[data-state="a"] .t-icon[data-icon="b"],
-.t-icon-swap[data-state="b"] .t-icon[data-icon="a"] {
-  opacity: 0;
-  filter: blur(var(--icon-swap-blur));
-  transform: scale(var(--icon-swap-start-scale));
-}
-
 /* Mobile menu / cookie banner */
-@keyframes mobile-menu-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-.mobile-menu {
-  animation: mobile-menu-in var(--duration-fast) var(--ease-smooth-out) both;
-}
 @keyframes cookie-in {
   from {
     opacity: 0;
@@ -479,12 +364,20 @@
   margin-top: 10px;
   background: transparent;
   box-shadow: none;
+  /* Astryx controls inside the bar speak the site's typeface. The Theme
+     wrapper repeats the theme's font tokens, so override it there too. */
+  --font-family-body: var(--font-satoshi);
+  --font-family-heading: var(--font-satoshi);
   transition:
     max-width var(--duration-slow) var(--ease-smooth-out),
     margin-top var(--duration-slow) var(--ease-smooth-out),
     border-radius var(--duration-slow) var(--ease-smooth-out),
     background-color var(--duration-slow) var(--ease-smooth-out),
     box-shadow var(--duration-slow) var(--ease-smooth-out);
+}
+#site-header [data-astryx-theme] {
+  --font-family-body: var(--font-satoshi);
+  --font-family-heading: var(--font-satoshi);
 }
 #site-header .header-row {
   padding-top: 14px;
@@ -519,94 +412,6 @@
   background: rgba(9, 10, 12, 0.04);
   box-shadow: inset 0 0 0 1px rgba(9, 10, 12, 0.05);
 }
-.nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  border: 0;
-  border-radius: 9999px;
-  padding: 7px 14px;
-  font-size: 13.5px;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.005em;
-  white-space: nowrap;
-  color: var(--color-neutral-600);
-  background: none;
-  cursor: pointer;
-  transition:
-    color var(--duration-fast) var(--ease-smooth-out),
-    background-color var(--duration-fast) var(--ease-smooth-out),
-    box-shadow var(--duration-fast) var(--ease-smooth-out);
-}
-.nav-link:hover {
-  color: var(--color-neutral-950);
-  background: rgba(255, 255, 255, 0.6);
-}
-.nav-link[aria-current="page"],
-.nav-link[aria-expanded="true"] {
-  color: var(--color-neutral-950);
-  background: var(--color-neutral-0);
-  box-shadow:
-    0 1px 2px rgba(12, 46, 97, 0.1),
-    0 6px 14px -8px rgba(12, 46, 97, 0.22);
-}
-.nav-caret {
-  display: inline-flex;
-  transition: transform var(--duration-fast) var(--ease-smooth-out);
-}
-.nav-link[aria-expanded="true"] .nav-caret {
-  transform: rotate(180deg);
-}
-
-/* Header call to action */
-.header-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: 9999px;
-  padding: 8px 14px 8px 12px;
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.2;
-  color: #ffffff;
-  background: var(--color-brand-500);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 10px 22px -10px rgba(0, 120, 240, 0.7);
-  transition:
-    background-color var(--duration-quick) var(--ease-smooth-out),
-    transform var(--duration-quick) var(--ease-smooth-out),
-    box-shadow var(--duration-quick) var(--ease-smooth-out);
-}
-.header-cta:hover {
-  background: var(--color-brand-600);
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 14px 26px -12px rgba(0, 120, 240, 0.75);
-}
-.header-cta:active {
-  transform: translateY(0) scale(0.98);
-}
-.header-cta-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.16);
-}
-.header-cta .cta-arrow {
-  display: inline-flex;
-  opacity: 0.85;
-  transition: transform var(--duration-quick) var(--ease-smooth-out);
-}
-.header-cta:hover .cta-arrow {
-  transform: translate(1px, -1px);
-  opacity: 1;
-}
 
 /* Mobile menu button */
 .header-burger {
@@ -623,15 +428,13 @@
 .header-burger:hover {
   background: rgba(9, 10, 12, 0.05);
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .header-burger {
     display: none;
   }
 }
 
 /* Keyboard focus */
-.nav-link:focus-visible,
-.header-cta:focus-visible,
 .header-burger:focus-visible,
 .header-logo:focus-visible {
   outline: 2px solid var(--color-brand-500);
@@ -666,6 +469,13 @@
   width: var(--mark-size, 36px);
   height: var(--mark-size, 36px);
 }
+@media (max-width: 1023px) {
+  /* The capsule keeps its own unlayered display, so hide it here rather than
+     relying on Tailwind's `hidden` utility. */
+  .nav-capsule {
+    display: none;
+  }
+}
 @media (max-width: 767px) {
   #site-header .header-row {
     padding-top: 10px;
@@ -685,16 +495,45 @@
   }
 }
 
-/* Centre the wide Services dropdown under the header on tablet / small desktop */
-@media (max-width: 1199px) {
-  #services-menu .t-dropdown {
-    position: fixed;
-    top: 74px;
-    left: 50%;
-    margin-left: -320px;
-    width: 640px;
-    max-width: calc(100vw - 24px);
-  }
+/* -- Astryx header island ------------------------------------------------------ */
+/* The mega-menu panel is a top-layer Astryx popover anchored to the nav bar.
+   Astryx sets its own inline `place-self`, so centring it takes !important;
+   everything else here is ordinary layout. */
+#site-header [popover] {
+  justify-self: center !important;
+  margin-block-start: 10px;
+  max-block-size: calc(100dvh - 120px);
+}
+#site-header [role="group"] {
+  max-block-size: calc(100dvh - 120px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.header-nav-icon,
+.header-service-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.header-service-icon {
+  width: 100%;
+  height: 100%;
+}
+/* Astryx's neutral theme uses its own accent; the bar keeps the brand blue. */
+.header-wa {
+  border-radius: 9999px;
+}
+.header-wa-icon {
+  display: inline-flex;
+}
+.header-logo--drawer {
+  --mark-size: 34px;
+}
+.header-logo--drawer .brand-word {
+  font-size: 15px;
+}
+.header-logo--drawer .brand-sub {
+  margin-top: 0.18rem;
 }
 
 /* -- 3D canvas card ------------------------------------------------------------ */
@@ -774,18 +613,23 @@
 .hero-continue{background:transparent}
 
 /* -- Brand intro (intro.js) ----------------------------------------------- */
-.site-intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#f4f9ff;cursor:pointer;animation:intro-fade .45s ease both}
+/* Keep the intro (a fixed overlay) free of any ancestor clipping while it plays. */
+html.intro-open,
+html.intro-open body,
+html.intro-opening,
+html.intro-opening body { overflow: visible !important; }
+.site-intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#f4f9ff;cursor:pointer;animation:intro-fade .45s ease both;overflow:visible}
 .site-intro.is-out{pointer-events:none;background-color:transparent;transition:background-color .5s ease .3s}
 .site-intro.is-out .site-intro-lockup{animation:intro-exit .95s cubic-bezier(.6,0,.3,1) both}
-.site-intro-lockup{display:flex;align-items:center;gap:16px;transform-origin:50% 50%;animation:intro-grow 1.15s cubic-bezier(.22,.68,.18,1) 1.05s both}
+.site-intro-lockup{display:flex;align-items:center;gap:16px;transform-origin:50% 50%;animation:intro-grow 1.15s cubic-bezier(.22,.68,.18,1) 1.05s both;will-change:transform}
 .site-intro-mark{width:58px;height:58px;object-fit:contain;animation:intro-mark .9s cubic-bezier(.22,.68,.18,1) both}
-.site-intro-word{display:flex;flex-direction:column;line-height:1;text-align:left}
-.site-intro-line{display:block;overflow:hidden;font-family:var(--font-satoshi),sans-serif;font-size:24px;font-weight:600;letter-spacing:-.01em;color:#111418}
-.site-intro-line>span{display:inline-block;transform:translateY(115%);animation:intro-mask .8s cubic-bezier(.22,.68,.18,1) .2s forwards}
-.site-intro-sub{margin-top:8px;font-family:var(--font-sf-mono),monospace;font-size:10px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#6b7280}
-.site-intro-sub>span{animation-delay:.38s}
+.site-intro-word{display:flex;flex-direction:column;line-height:1;text-align:left;white-space:nowrap}
+.site-intro-line{display:block;overflow:hidden;font-family:var(--font-satoshi),sans-serif;font-size:24px;font-weight:600;letter-spacing:-.01em;color:#111418;line-height:1.1;white-space:nowrap}
+.site-intro-line>span{display:inline-block;transform:translateY(115%);animation:intro-mask .8s cubic-bezier(.22,.68,.18,1) .2s both}
+.site-intro-sub{margin-top:8px;font-family:var(--font-sf-mono),monospace;font-size:10px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#6b7280;line-height:1;white-space:nowrap}
+.site-intro-sub>span{animation:intro-mask .8s cubic-bezier(.22,.68,.18,1) .38s both}
 @keyframes intro-fade{from{opacity:0}to{opacity:1}}
-@keyframes intro-mask{to{transform:none}}
+@keyframes intro-mask{from{transform:translateY(115%)}to{transform:translateY(0)}}
 @keyframes intro-mark{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
 @keyframes intro-grow{from{transform:scale(1)}to{transform:scale(1.9)}}
 @keyframes intro-exit{from{transform:scale(1.9);opacity:1}to{transform:scale(3.2);opacity:0}}
@@ -797,19 +641,116 @@ html.intro-opening #instruct-main-container{clip-path:circle(150% at 50% 38%)}
 .header-logo.logo-pulse{animation:logo-pulse .8s cubic-bezier(.22,.68,.18,1)}
 @keyframes logo-pulse{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
 
-/* -- Hero entrance choreography + drag hint ------------------------------- */
-.hero-h-mask{overflow:hidden;padding-bottom:.08em}
-.hero-drag-hint::before{content:"";display:inline-block;width:18px;height:1px;margin-right:8px;vertical-align:middle;background:currentColor;opacity:.6}
-@media (prefers-reduced-motion:no-preference){
-  .hero-eyebrow,.hero-lede,.hero-cta-primary,.hero-cta-ghost,.hero-trust,.hero-drag-hint{animation:hero-rise .7s var(--ease-smooth-out) both}
-  .hero-h-mask h1{animation:hero-mask .9s var(--ease-smooth-out) .12s both}
-  .hero-eyebrow{animation-delay:.05s}
-  .hero-lede{animation-delay:.42s}
-  .hero-cta-primary{animation-delay:.5s}
-  .hero-cta-ghost{animation-delay:.56s}
-  .hero-trust{animation-delay:.62s}
-  .hero-drag-hint{animation-delay:1s}
-}
-@keyframes hero-mask{from{transform:translateY(110%)}to{transform:none}}
-@keyframes hero-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.site-intro{display:none}}
+
+/* Hallmark redesign: clip horizontal overflow at the root */
+html{overflow-x:clip}
+
+/* ---- Hero: full-bleed kinetic headline wall behind the centred 3D arch ---- */
+.hero-stage{
+  position:relative;
+  container-type:size;
+  height:calc(100vh - 70px);
+  height:calc(100svh - 70px);
+  min-height:640px;
+  background:#fff;
+}
+.hero-kinetic{
+  --hero-rows:6;
+  position:absolute;inset:0;z-index:1;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  font-size:clamp(48px,8.6vw,132px);
+  color:#0A2B4E;
+  user-select:none;
+  pointer-events:none;
+}
+@supports (font-size:1cqh){
+  .hero-kinetic{font-size:calc(84cqh / var(--hero-rows))}
+}
+.hero-row{
+  position:relative;
+  flex:1 1 0;min-height:0;
+  display:flex;align-items:center;
+  overflow:hidden;
+}
+.hero-row--extra{display:none}
+.hero-track{display:flex;align-items:center;width:max-content;will-change:transform}
+.hero-unit{display:flex;align-items:center;flex:none}
+.hero-item{
+  display:block;flex:none;white-space:nowrap;
+  line-height:1.02;letter-spacing:-.03em;padding-bottom:.06em;
+}
+.hero-row--solid .hero-item{color:#0A2B4E}
+.hero-row--outline .hero-item{color:transparent;-webkit-text-stroke:.018em rgba(10,43,78,.45)}
+.hero-dot{
+  flex:none;display:block;
+  width:.115em;height:.115em;margin:0 .34em;
+  border-radius:999px;background:#0078F0;
+}
+
+/* Centred real arch with a soft white halo so rows flow behind it cleanly */
+.hero-object-wrap{
+  position:absolute;left:0;right:0;top:12px;bottom:164px;z-index:2;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.hero-object{position:relative;z-index:1;width:min(68vw,960px);height:100%;max-height:720px;isolation:isolate}
+.hero-arch-halo{
+  position:absolute;inset:0;margin:auto;z-index:0;
+  width:150%;height:104%;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(closest-side,#fff 0%,#fff 48%,rgba(255,255,255,.88) 53%,rgba(255,255,255,.45) 59%,rgba(255,255,255,0) 66%);
+}
+.hero-object .hero-glass-canvas{position:absolute;inset:0;z-index:1;pointer-events:auto}
+#hero-fallback{z-index:1}
+
+/* Bottom rail: existing copy left, actions right, white scrim keeps it legible */
+.hero-front{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;
+  padding-top:20px;
+  background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.82) 16px,#fff 36px);
+  pointer-events:none;
+}
+.hero-front-inner{max-width:1600px;margin:0 auto;padding:0 20px}
+.hero-front-row{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:40px;
+  padding:14px 0 26px;
+  border-top:1px solid rgba(10,43,78,.14);
+}
+.hero-front-copy{display:flex;flex-direction:column;gap:6px;max-width:640px}
+.hero-front-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;pointer-events:auto}
+.hero-front a{pointer-events:auto}
+
+@media (min-width:640px){
+  .hero-front-inner{padding:0 32px}
+}
+@media (min-width:1024px){
+  .hero-front-inner{padding:0 40px}
+  .hero-front-actions{padding-right:52px}
+}
+@media (min-width:1280px){
+  .hero-front-inner{padding:0 64px}
+}
+@media (max-width:1023px){
+  .hero-object-wrap{top:12px;bottom:178px}
+  .hero-object{width:min(78vw,960px)}
+  .hero-arch-halo{width:172%;height:100%}
+  .hero-front-row{
+    flex-direction:column;align-items:flex-start;gap:16px;
+    padding:16px 0 28px;
+  }
+  .hero-front-copy{max-width:none}
+}
+@media (max-width:767px){
+  .hero-stage{height:calc(100vh - 58px);height:calc(100svh - 58px);min-height:640px}
+}
+@media (max-width:639px){
+  .hero-kinetic{--hero-rows:9}
+  .hero-row--extra{display:flex}
+  .hero-object-wrap{top:0;bottom:230px}
+  .hero-object{width:min(95vw,520px);max-height:560px}
+  .hero-arch-halo{width:200%;height:112%}
+  .hero-front-row{padding-bottom:84px}
+}

@@ -77,7 +77,7 @@ export function render() {
 }
 
 export function init({ container, lenis }) {
-  initHero();
+  initHero({ container });
   initMeet({ container });
   initFluent();
 }

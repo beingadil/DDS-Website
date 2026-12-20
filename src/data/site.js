@@ -377,7 +377,7 @@ export const HOME_GALLERY_IDS = [0, 2, 4, 7, 9, 11];
 export const STATS = [
   { value: "12–24h", label: "CAD turnaround" },
   { value: "~95%", label: "First-pass approval" },
-  { value: "2023", label: "Established" },
+  { value: "2018", label: "Established" },
   { value: "3", label: "Core CAD platforms" },
 ];
 

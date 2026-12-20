@@ -1,72 +1,17 @@
 import { icon } from "./icons.js";
 import { logoHTML } from "./brand.js";
 import { whatsappGlyph } from "./whatsapp.js";
-import {
-  SITE,
-  NAV_LINKS,
-  SERVICES,
-  SERVICE_GROUPS,
-  waLink,
-  WHATSAPP_DEFAULT_MESSAGE,
-} from "./data/site.js";
+import { SITE, SERVICES, waLink, WHATSAPP_DEFAULT_MESSAGE } from "./data/site.js";
 
 const HEADER_STATE_AT = 28;
-const MOBILE_BREAKPOINT = 768;
 
-const MOBILE_TOP_LINK =
-  "flex items-center py-4 px-4 border-b border-neutral-200 text-base font-medium text-neutral-800 hover:bg-neutral-50";
-
-function isActive(page, href) {
-  const map = { home: "/", services: "/services.html", gallery: "/gallery.html", workflow: "/workflow.html", contact: "/contact.html" };
-  return map[page] === href;
-}
-
-export function headerHTML(page = "home") {
-  const links = NAV_LINKS.map((l) => {
-    if (l.dropdown) {
-      const current = isActive(page, l.href) ? ' aria-current="page"' : "";
-      return `<div class="relative" id="services-menu">
-        <button id="services-button" aria-expanded="false" aria-haspopup="true" class="nav-link"${current}>
-          <span class="nav-ico" aria-hidden="true">${icon(l.icon, 15, "currentColor")}</span>
-          <span>${l.label}</span>
-          <span class="nav-caret" aria-hidden="true">${icon("chevron-down", 12, "currentColor")}</span>
-        </button>
-        <div id="services-dropdown" class="t-dropdown absolute left-0 top-full z-50 mt-3 w-[640px]" data-origin="top-left"></div>
-      </div>`;
-    }
-    const current = isActive(page, l.href) ? ' aria-current="page"' : "";
-    return `<a class="nav-link" href="${l.href}"${current}><span class="nav-ico" aria-hidden="true">${icon(l.icon, 15, "currentColor")}</span><span>${l.label}</span></a>`;
-  }).join("");
-
-  return `<nav aria-label="Main">
-    <a href="#page-main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Skip to content</a>
-    <div class="pointer-events-none fixed top-0 left-0 z-99 flex w-full justify-center px-5 sm:px-8 lg:px-10 xl:px-16 FadeOpacityIn">
-      <header id="site-header" data-state="top" data-refract class="pointer-events-auto">
-        <div class="header-row mx-auto flex w-full flex-row items-center justify-between gap-3 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-10 xl:px-16">
-          <a href="/" aria-label="${SITE.name} home" class="header-logo flex w-fit items-center lg:justify-self-start">${logoHTML({ size: 42 })}</a>
-          <div class="hidden items-center justify-center md:flex lg:justify-self-center">
-            <div class="nav-capsule">${links}</div>
-          </div>
-          <div class="flex flex-row items-center gap-2 lg:justify-self-end">
-            <div class="header-only-full mr-3 hidden flex-col items-end leading-none xl:flex">
-              <span class="font-sf-mono text-[9.5px] font-semibold uppercase tracking-[0.18em] text-neutral-400">Digital dental lab</span>
-              <span class="mt-1.5 text-[11.5px] font-medium text-neutral-600">Gujranwala · Lahore</span>
-            </div>
-            <a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" class="header-cta">
-              <span class="header-cta-icon">${whatsappGlyph(15)}</span>
-              <span>WhatsApp us</span>
-              <span class="cta-arrow">${icon("arrow-up-right", 12, "#ffffff")}</span>
-            </a>
-            <button id="menu-toggle" aria-label="Open menu" aria-expanded="false" class="header-burger">
-              <span class="t-icon-swap" data-state="a">
-                <span class="t-icon" data-icon="a">${icon("bars-3", 20, "#14181b")}</span>
-                <span class="t-icon" data-icon="b">${icon("x-mark", 20, "#14181b")}</span>
-              </span>
-            </button>
-          </div>
-        </div>
-      </header>
-    </div>
+export function headerHTML() {
+  // The bar itself is a React island (header.jsx) built from Astryx
+  // components; this keeps the skip link and the fixed nav shell. The <nav>
+  // wraps the header so Astryx's mega menu can anchor its panel to the bar.
+  return `<a href="#page-main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Skip to content</a>
+  <nav aria-label="Main" class="pointer-events-none fixed top-0 left-0 z-99 flex w-full justify-center px-5 sm:px-8 lg:px-10 xl:px-16 FadeOpacityIn">
+    <header id="site-header" data-state="top" data-refract class="pointer-events-auto"></header>
   </nav>`;
 }
 
@@ -179,8 +124,8 @@ export function pageHeroHTML({ eyebrow, title, subtitle }) {
   </section>`;
 }
 
-export function renderShell(page) {
-  return `${headerHTML(page)}
+export function renderShell() {
+  return `${headerHTML()}
     <main id="page-main" tabindex="-1" class="flex min-h-[90vh] flex-col pt-[58px] outline-none md:pt-[70px]"></main>
     ${footerHTML()}
     ${floatHTML()}`;
@@ -188,17 +133,8 @@ export function renderShell(page) {
 
 /* ------------------------------------------------------------------------- */
 
-function serviceIconBox(f) {
-  return `<div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-3 bg-brand-50">${icon(f.icon, 16, "#0078F0")}</div>`;
-}
-
-export function initShell({ container, lenis, page }) {
+export function initShell({ container, lenis }) {
   const header = document.getElementById("site-header");
-  const servicesMenu = document.getElementById("services-menu");
-  const servicesButton = document.getElementById("services-button");
-  const servicesDropdown = document.getElementById("services-dropdown");
-  const menuToggle = document.getElementById("menu-toggle");
-  const mobileRoot = document.getElementById("mobile-menu-root");
 
   /* ---------- Full-width header at the top, compact floating bar after scroll ---------- */
   let headerState = header.dataset.state || "top";
@@ -211,149 +147,6 @@ export function initShell({ container, lenis, page }) {
   container.addEventListener("scroll", updateHeader, { passive: true });
   window.addEventListener("resize", updateHeader);
   updateHeader();
-
-  /* ---------- Services dropdown (transitions.dev menu-dropdown) ---------- */
-  let dropdownOpen = false;
-  let dropdownCloseTimer = 0;
-  const dropdownCloseMs =
-    parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dropdown-close-dur")) || 150;
-  const groups = SERVICE_GROUPS.filter((g) => g.id !== "all");
-  const dropdownMarkup = `
-    <div class="overflow-hidden rounded-5 border-1 border-neutral-200 bg-neutral-0 shadow-lg">
-      <div class="columns-2 gap-x-3 p-3">
-        ${groups
-          .map(
-            (g) => `<div class="mb-2 flex break-inside-avoid flex-col gap-0.5">
-              <p class="px-3 pb-1 pt-2 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-neutral-400">${g.label}</p>
-              ${SERVICES.filter((s) => s.group === g.id)
-                .map(
-                  (s) => `<a href="/services.html#${s.id}" class="flex items-start gap-3 rounded-3 px-3 py-2.5 transition-colors hover:bg-neutral-100">
-                    ${serviceIconBox(s)}
-                    <div class="flex flex-col">
-                      <span class="text-sm font-medium text-neutral-800">${s.name}</span>
-                      <span class="line-clamp-1 text-xs text-neutral-500">${s.short}</span>
-                    </div>
-                  </a>`,
-                )
-                .join("")}
-            </div>`,
-          )
-          .join("")}
-      </div>
-      <a href="/services.html" class="flex items-center justify-between border-t border-neutral-200 bg-neutral-50 px-5 py-3 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-100">
-        <span>Explore all services</span>
-        ${icon("arrow-right", 16, "#4C5257")}
-      </a>
-    </div>`;
-
-  function setDropdown(open) {
-    if (open === dropdownOpen) return;
-    dropdownOpen = open;
-    servicesButton.setAttribute("aria-expanded", String(open));
-    window.clearTimeout(dropdownCloseTimer);
-    if (open) {
-      servicesDropdown.classList.remove("is-closing");
-      servicesDropdown.innerHTML = dropdownMarkup;
-      void servicesDropdown.offsetWidth; // start from the rest scale so the open transition plays
-      servicesDropdown.classList.add("is-open");
-    } else {
-      servicesDropdown.classList.remove("is-open");
-      servicesDropdown.classList.add("is-closing");
-      dropdownCloseTimer = window.setTimeout(() => {
-        servicesDropdown.classList.remove("is-closing");
-        servicesDropdown.innerHTML = "";
-      }, dropdownCloseMs);
-    }
-  }
-  servicesButton.addEventListener("click", (e) => {
-    e.stopPropagation();
-    setDropdown(!dropdownOpen);
-  });
-  document.addEventListener("click", (e) => {
-    if (dropdownOpen && !servicesMenu.contains(e.target)) setDropdown(false);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && dropdownOpen) setDropdown(false);
-  });
-
-  /* ---------- Mobile menu ---------- */
-  function mobileMenuMarkup() {
-    const accGroups = groups
-      .map(
-        (g) => `<div class="mb-4 last:mb-0">
-          <p class="mb-2 text-xs font-medium uppercase tracking-wider text-neutral-400">${g.label}</p>
-          <div class="flex flex-col gap-1">
-            ${SERVICES.filter((s) => s.group === g.id)
-              .map(
-                (s) => `<a href="/services.html#${s.id}" class="flex items-center gap-3 rounded-3 py-2.5 transition-colors hover:bg-neutral-50">
-                  ${serviceIconBox(s)}
-                  <div class="flex flex-col">
-                    <span class="text-sm font-medium text-neutral-800">${s.name}</span>
-                    <span class="text-xs text-neutral-500">${s.short}</span>
-                  </div>
-                </a>`,
-              )
-              .join("")}
-          </div>
-        </div>`,
-      )
-      .join("");
-
-    return `<div class="fixed inset-0 z-60 flex h-dvh max-w-full flex-col overflow-hidden bg-white mobile-menu md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-      <div class="flex flex-1 flex-col overflow-auto pb-8 pt-20" data-lenis-prevent>
-        <a href="/" class="${MOBILE_TOP_LINK}">Home</a>
-        <div class="t-acc" data-open="false">
-          <button type="button" class="t-acc-head ${MOBILE_TOP_LINK} w-full" aria-expanded="false">
-            <span>Services</span>
-            <span class="t-acc-chevron">${icon("chevron-down", 16, "#0078F0")}</span>
-          </button>
-          <div class="t-acc-panel"><div class="t-acc-panel-inner"><div class="px-4 py-4">${accGroups}</div></div></div>
-        </div>
-        <a href="/gallery.html" class="${MOBILE_TOP_LINK}">Gallery</a>
-        <a href="/workflow.html" class="${MOBILE_TOP_LINK}">Workflow</a>
-        <a href="/contact.html" class="${MOBILE_TOP_LINK}">Contact</a>
-        <div class="px-4 py-6">
-          <a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" class="inline-flex w-full items-center justify-center gap-2 rounded-5 bg-brand-500 px-5 py-3 text-sm font-semibold text-white">
-            ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>WhatsApp us</span>
-          </a>
-        </div>
-      </div>
-    </div>`;
-  }
-
-  let menuOpen = false;
-
-  function setToggleIcon(open) {
-    menuToggle.querySelector(".t-icon-swap").dataset.state = open ? "b" : "a";
-    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    menuToggle.setAttribute("aria-expanded", String(open));
-  }
-
-  function setMenu(open) {
-    menuOpen = open;
-    setToggleIcon(open);
-    if (open) {
-      mobileRoot.innerHTML = mobileMenuMarkup();
-      lenis.stop();
-      const accordion = mobileRoot.querySelector(".t-acc");
-      const accordionButton = accordion.querySelector(".t-acc-head");
-      accordionButton.addEventListener("click", () => {
-        const next = accordion.dataset.open !== "true";
-        accordion.dataset.open = String(next);
-        accordionButton.setAttribute("aria-expanded", String(next));
-      });
-      mobileRoot.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
-    } else {
-      mobileRoot.innerHTML = "";
-      lenis.start();
-    }
-  }
-
-  menuToggle.addEventListener("click", () => setMenu(!menuOpen));
-  window.addEventListener("resize", () => {
-    if (menuOpen && window.innerWidth >= MOBILE_BREAKPOINT) setMenu(false);
-  });
-  setToggleIcon(false);
 
   /* ---------- Highlight a service card when arriving with a #hash ---------- */
   if (location.hash) {

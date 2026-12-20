@@ -4,6 +4,14 @@ import { resolve } from "node:path";
 
 export default defineConfig({
   plugins: [tailwindcss()],
+  esbuild: {
+    jsx: "automatic",
+  },
+  resolve: {
+    alias: {
+      "@": resolve(import.meta.dirname, "src"),
+    },
+  },
   build: {
     rollupOptions: {
       input: {

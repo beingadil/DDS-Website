@@ -21,20 +21,26 @@ export function initIntro({ lenis } = {}) {
     return;
   }
 
-  const el = document.createElement("div");
-  el.id = "site-intro";
-  el.className = "site-intro";
-  el.setAttribute("aria-hidden", "true");
-  el.innerHTML = `<div class="site-intro-lockup">
+  let el;
+  try {
+    el = document.createElement("div");
+    el.id = "site-intro";
+    el.className = "site-intro";
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<div class="site-intro-lockup">
       <img class="site-intro-mark" src="${img("brand/logo.png")}" alt="" width="58" height="58">
       <div class="site-intro-word">
         <span class="site-intro-line"><span>Digital Dental</span></span>
         <span class="site-intro-line site-intro-sub"><span>Solution</span></span>
       </div>
     </div>`;
-  document.body.appendChild(el);
-  document.documentElement.classList.add("intro-open");
-  lenis?.stop();
+    document.body.appendChild(el);
+    document.documentElement.classList.add("intro-open");
+    lenis?.stop();
+  } catch (e) {
+    console.error("intro create failed", e);
+    return;
+  }
 
   let done = false;
   const finish = () => {
@@ -43,8 +49,6 @@ export function initIntro({ lenis } = {}) {
     try {
       sessionStorage.setItem(STORAGE_KEY, "1");
     } catch {}
-    // The website opens out of the logo: the page un-clips from the logo
-    // centre while the lockup grows and dissolves.
     document.documentElement.classList.add("intro-opening");
     el.classList.add("is-out");
     lenis?.start();
@@ -52,7 +56,6 @@ export function initIntro({ lenis } = {}) {
       el.remove();
       document.documentElement.classList.remove("intro-open", "intro-opening");
     }, LEAVE_MS);
-    // The opening logo lands in the header.
     window.setTimeout(() => {
       const logo = document.querySelector(".header-logo");
       if (!logo) return;

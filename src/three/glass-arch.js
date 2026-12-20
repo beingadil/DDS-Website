@@ -6,14 +6,19 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 // entry 3DPX-003002, public domain — the same mesh as the "Scan" step) shown in
 // blue glass. No AI-generated image or model is used.
 //
-// Drag horizontally to turn the arch. It turns slowly by itself, and turns
-// further as the hero scrolls out (getProgress from hero.js).
+// Drag horizontally to turn the arch. It rests on its front view and sways
+// gently by itself, and turns further as the hero scrolls out (getProgress
+// from hero.js).
 
 const FOV = 28;
 const BASE_TILT = 0.16;
-const BASE_YAW = 0.5;
+// The scan's anterior midline points toward (-0.455, -0.890) in its local XZ
+// plane after the Z-up -> Y-up turn, so this yaw brings the front of the arch
+// (incisors first) to face the camera. A small offset gives a 3/4 front view.
+const FRONT_YAW = 2.67;
+const BASE_YAW = FRONT_YAW + 0.34;
 const ROLL = -0.05;
-const AUTO_SPIN = 0.00016; // radians per ms
+const SWAY = 0.13; // gentle idle sway around the front view, radians
 const SCROLL_TURN = 0.9; // extra yaw across the hero's scroll-out
 
 function canvasTexture(width, height, draw) {
@@ -54,7 +59,7 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   } catch (error) {
     console.warn("WebGL is not available for the hero 3D tooth.", error);
     onError?.(error);
@@ -65,7 +70,7 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
   renderer.toneMappingExposure = 1.06;
 
   const scene = new THREE.Scene();
-  scene.background = backgroundTexture();
+  // Transparent canvas: the hero type sits behind the glass arch.
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -102,18 +107,18 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
 
   /* ---------- Glass material ---------- */
   const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xf4faff,
+    color: 0xffffff,
     transmission: 1,
-    thickness: 1.25,
-    roughness: 0.03,
+    thickness: 0.95,
+    roughness: 0.04,
     metalness: 0,
     ior: 1.5,
-    attenuationColor: new THREE.Color(0x1878ff),
-    attenuationDistance: 0.46,
+    attenuationColor: new THREE.Color(0x4489ff),
+    attenuationDistance: 1.3,
     clearcoat: 1,
-    clearcoatRoughness: 0.02,
+    clearcoatRoughness: 0.03,
     specularIntensity: 1,
-    envMapIntensity: 1.9,
+    envMapIntensity: 2.3,
     side: THREE.DoubleSide,
   });
 
@@ -150,14 +155,18 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
     const h = canvas.clientHeight || 1;
     renderer.setSize(w, h, false);
 
-    const aspect = w / h;
-    const fill = aspect >= 1.45 ? 0.52 : aspect >= 1.0 ? 0.62 : 0.74;
-    const dist = radius / (Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * aspect * fill);
-    camera.aspect = aspect;
-    camera.position.set(0, dist * 0.22, dist * 0.97);
+    // On-screen diameter of the mesh's bounding sphere, in CSS px. The arch
+    // is flat, so its bounding sphere can be a little taller than its canvas;
+    // phones are width-limited when held upright.
+    const target = w <= 640
+      ? Math.min(w * 1.0, h * 1.05)
+      : Math.min(w * 0.9, h * 1.08);
+    const dist = (radius * h) / (target * Math.tan(THREE.MathUtils.degToRad(FOV / 2)));
+    camera.aspect = w / h;
+    camera.position.set(0, dist * 0.16, dist * 0.98);
     camera.lookAt(0, -0.03, 0);
     camera.updateProjectionMatrix();
-    glow.scale.setScalar(dist * 0.62);
+    glow.scale.setScalar(dist * 0.5);
 
     if (!running) renderer.render(scene, camera);
   }
@@ -204,15 +213,17 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
     if (!dragging) {
       targetYaw += velocity;
       velocity *= 0.93;
-      if (!prefersReduced) targetYaw += AUTO_SPIN;
     }
     yaw += (targetYaw - yaw) * 0.08;
 
     const p = getProgress ? Math.min(Math.max(getProgress(), 0), 1) : 0;
     const px = prefersReduced ? 0 : pointerX;
     const py = prefersReduced ? 0 : pointerY;
+    // The arch rests on its front view and only sways; drag still turns it
+    // all the way around to inspect the back.
+    const sway = prefersReduced ? 0 : Math.sin(time * 0.0005) * SWAY;
     arch.position.y = (prefersReduced ? 0 : Math.sin(time * 0.0008) * 0.02) - p * 0.06;
-    arch.rotation.y = yaw + p * SCROLL_TURN + px * 0.12;
+    arch.rotation.y = yaw + sway + p * SCROLL_TURN + px * 0.12;
     arch.rotation.x = BASE_TILT + p * 0.1 + py * 0.06 + (prefersReduced ? 0 : Math.sin(time * 0.0004) * 0.015);
 
     renderer.render(scene, camera);

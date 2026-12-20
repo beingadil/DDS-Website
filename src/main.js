@@ -3,9 +3,9 @@ import "./liquid-glass.css";
 import "./gsap.js";
 import Lenis from "lenis";
 import { renderShell, initShell } from "./shell.js";
+import { mountHeader } from "./header.jsx";
 import { initCookie } from "./cookie.js";
 import { initIntro } from "./intro.js";
-import { initNavWater } from "./nav-water.js";
 import { initReveal } from "./reveal.js";
 import { initStringTune } from "./string-tune.js";
 import { initLightbox } from "./lightbox.js";
@@ -24,7 +24,7 @@ const container = document.getElementById("instruct-main-container");
 const app = document.getElementById("app");
 
 // 1. Shared shell: header, main slot, footer, floating WhatsApp button.
-app.innerHTML = renderShell(pageName);
+app.innerHTML = renderShell();
 
 // 2. Page content into the main slot.
 const mount = document.getElementById("page-main");
@@ -44,11 +44,11 @@ function raf(time) {
 }
 requestAnimationFrame(raf);
 
-// 4. Brand intro, then behaviours (scroll is held while the intro plays).
+// 4. Header island (Astryx), brand intro, then behaviours (scroll is held while the intro plays).
+mountHeader({ page: pageName, lenis });
 initIntro({ lenis });
 initStringTune({ container });
-initShell({ container, lenis, page: pageName });
-initNavWater();
+initShell({ container, lenis });
 page.init?.({ container, lenis });
 initReveal();
 initLightbox();
