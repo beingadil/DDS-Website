@@ -67,10 +67,12 @@ function whyHTML() {
 
 export function render() {
   return `${heroHTML()}
-    ${meetHTML()}
-    ${fluentHTML()}
-    ${casesStripHTML()}
-    ${whyHTML()}
+    <div class="hero-continue">
+      ${meetHTML()}
+      ${fluentHTML()}
+      ${casesStripHTML()}
+      ${whyHTML()}
+    </div>
     ${ctaBandHTML()}`;
 }
 

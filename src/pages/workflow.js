@@ -60,7 +60,7 @@ export function render() {
           <p class="font-sf-mono text-xs uppercase tracking-wider text-brand-300">Case checklist</p>
           <h2 class="mt-2 pb-0.5 font-ivy-pesto text-[32px] font-normal leading-[1.2]">What to send with a case</h2>
           <p class="mt-2 text-body text-neutral-400">A complete case comes back faster. Send these items on WhatsApp and we check them before design starts.</p>
-          <a href="${waLink("Hello Digital Dental Solution, I would like to send a case. Here are my scans and prescription:")}" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 rounded-5 bg-brand-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-600">
+          <a href="${waLink("Hello Digital Dental Solution, I would like to send a case. Here are my scans and prescription:")}" target="_blank" rel="noopener" class="lg-btn lg-btn--prominent mt-5 inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white">
             ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>Send a case on WhatsApp</span>
           </a>
         </div>

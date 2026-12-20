@@ -1,8 +1,13 @@
 import "./style.css";
+import "./liquid-glass.css";
+import "./gsap.js";
 import Lenis from "lenis";
 import { renderShell, initShell } from "./shell.js";
 import { initCookie } from "./cookie.js";
+import { initIntro } from "./intro.js";
+import { initNavWater } from "./nav-water.js";
 import { initReveal } from "./reveal.js";
+import { initStringTune } from "./string-tune.js";
 import { initLightbox } from "./lightbox.js";
 import * as home from "./pages/home.js";
 import * as services from "./pages/services.js";
@@ -39,9 +44,15 @@ function raf(time) {
 }
 requestAnimationFrame(raf);
 
-// 4. Behaviours.
+// 4. Brand intro, then behaviours (scroll is held while the intro plays).
+initIntro({ lenis });
+initStringTune({ container });
 initShell({ container, lenis, page: pageName });
+initNavWater();
 page.init?.({ container, lenis });
 initReveal();
 initLightbox();
 initCookie();
+
+// Liquid Glass refraction engine: progressive enhancement after the shell exists.
+import("./liquid-glass.js").catch(() => {});

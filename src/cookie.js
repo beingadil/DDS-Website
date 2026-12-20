@@ -1,13 +1,13 @@
 const STORAGE_KEY = "dds-cookie-consent";
 
 const BTN_REJECT =
-  "group button flex items-center justify-center text-center font-semibold transition-all duration-200 rounded-5 p-2 text-neutral-900 bg-none hover:bg-neutral-200 active:bg-neutral-200 active:text-neutral-950 dark:text-dark-neutral-200 dark:hover:bg-dark-neutral-700 dark:active:text-neutral-0 cursor-pointer w-full";
+  "lg-btn lg-btn--plain group flex w-full items-center justify-center p-2 text-xs font-medium cursor-pointer";
 const BTN_ACCEPT =
-  "group button flex items-center justify-center text-center font-semibold transition-all duration-200 rounded-5 p-2 bg-neutral-0 text-neutral-900 hover:bg-neutral-100 active:bg-neutral-200 cursor-pointer w-full";
+  "lg-btn lg-btn--prominent group flex w-full items-center justify-center p-2 text-xs font-medium cursor-pointer";
 
 function bannerMarkup() {
   return `<div class="fixed bottom-0 left-0 z-100 p-4">
-    <div class="dark flex flex-col justify-start items-start gap-4 p-4 rounded-5 shadow-lg max-w-[300px] w-full bg-neutral-950 cookie-banner">
+    <div class="dark flex flex-col justify-start items-start gap-4 p-4 rounded-5 shadow-lg max-w-[300px] w-full bg-neutral-950 cookie-banner" data-glass-scheme="dark">
       <div class="flex flex-col gap-1.5 text-neutral-0">
         <h3 class="text-sm font-semibold">Cookie Settings</h3>
         <p class="text-xs text-neutral-400">We use cookies to remember your choice and to help us understand how this site is used. You can change your choice at any time from the footer.</p>

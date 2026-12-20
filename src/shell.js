@@ -27,6 +27,7 @@ export function headerHTML(page = "home") {
       const current = isActive(page, l.href) ? ' aria-current="page"' : "";
       return `<div class="relative" id="services-menu">
         <button id="services-button" aria-expanded="false" aria-haspopup="true" class="nav-link"${current}>
+          <span class="nav-ico" aria-hidden="true">${icon(l.icon, 15, "currentColor")}</span>
           <span>${l.label}</span>
           <span class="nav-caret" aria-hidden="true">${icon("chevron-down", 12, "currentColor")}</span>
         </button>
@@ -34,13 +35,13 @@ export function headerHTML(page = "home") {
       </div>`;
     }
     const current = isActive(page, l.href) ? ' aria-current="page"' : "";
-    return `<a class="nav-link" href="${l.href}"${current}>${l.label}</a>`;
+    return `<a class="nav-link" href="${l.href}"${current}><span class="nav-ico" aria-hidden="true">${icon(l.icon, 15, "currentColor")}</span><span>${l.label}</span></a>`;
   }).join("");
 
   return `<nav aria-label="Main">
     <a href="#page-main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Skip to content</a>
-    <div class="pointer-events-none fixed top-0 left-0 z-99 flex w-full justify-center FadeOpacityIn">
-      <header id="site-header" data-state="top" class="pointer-events-auto">
+    <div class="pointer-events-none fixed top-0 left-0 z-99 flex w-full justify-center px-5 sm:px-8 lg:px-10 xl:px-16 FadeOpacityIn">
+      <header id="site-header" data-state="top" data-refract class="pointer-events-auto">
         <div class="header-row mx-auto flex w-full flex-row items-center justify-between gap-3 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-10 xl:px-16">
           <a href="/" aria-label="${SITE.name} home" class="header-logo flex w-fit items-center lg:justify-self-start">${logoHTML({ size: 42 })}</a>
           <div class="hidden items-center justify-center md:flex lg:justify-self-center">
@@ -82,7 +83,7 @@ export function footerHTML() {
     .filter(Boolean);
 
   return `<footer class="flex flex-col">
-    <div class="bg-neutral-800 text-white md:py-14 py-8">
+    <div class="bg-neutral-800 text-white md:py-14 py-8" data-glass-scheme="dark">
       <div class="max-w-6xl px-4 mx-auto flex flex-col gap-10">
         <div class="flex justify-between items-start md:items-center gap-8 max-md:flex-col">
           <div class="flex flex-col gap-4">
@@ -90,7 +91,7 @@ export function footerHTML() {
             <p class="text-sm text-neutral-400 max-w-md leading-relaxed">Digital dental lab for clear aligners, zirconia and E-max crowns, veneers, inlay/onlay, scan-based crowns and implant planning. Serving clinics and patients in Gujranwala, Lahore and across Pakistan.</p>
           </div>
           <div class="flex gap-2">
-            <a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-5 bg-white/10 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/15">
+            <a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" class="lg-btn lg-btn--plain inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white">
               ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>WhatsApp the lab</span>
             </a>
           </div>
@@ -128,14 +129,14 @@ export function footerHTML() {
 }
 
 export function floatHTML() {
-  return `<a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="float-wa fixed bottom-5 right-5 z-90 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform duration-200 hover:scale-105 max-md:bottom-4 max-md:right-4">
+  return `<a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="float-wa wa-glass fixed bottom-5 right-5 z-90 flex h-14 w-14 items-center justify-center rounded-full text-white max-md:bottom-4 max-md:right-4">
     ${whatsappGlyph(26)}
   </a>`;
 }
 
 export function ctaBandHTML() {
   return `<section class="w-full max-w-[1200px] mx-auto px-4 pb-20 reveal">
-    <div class="relative overflow-hidden rounded-8 bg-neutral-950 px-6 py-12 md:px-14 md:py-16 text-white">
+    <div class="relative overflow-hidden rounded-8 bg-neutral-950 px-6 py-12 md:px-14 md:py-16 text-white" data-glass-scheme="dark">
       <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-500/30 blur-3xl"></div>
       <div class="pointer-events-none absolute -bottom-28 -left-16 h-72 w-72 rounded-full bg-brand-400/15 blur-3xl"></div>
       <div class="relative flex flex-col md:flex-row md:items-end justify-between gap-8">
@@ -145,10 +146,10 @@ export function ctaBandHTML() {
           <p class="text-body text-neutral-400">Send the scans on WhatsApp. We confirm the price and the delivery time on WhatsApp — there is no online payment on this website.</p>
         </div>
         <div class="flex flex-wrap items-center gap-3">
-          <a href="${waLink("Hello Digital Dental Solution, I would like to start a case. Here are the details:")}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-5 bg-brand-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-600">
+          <a href="${waLink("Hello Digital Dental Solution, I would like to start a case. Here are the details:")}" target="_blank" rel="noopener" class="lg-btn lg-btn--prominent inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white">
             ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>WhatsApp us</span>
           </a>
-          <a href="/contact.html" class="inline-flex items-center gap-2 rounded-5 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-white/10">
+          <a href="/contact.html" class="lg-btn lg-btn--plain inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white">
             <span>Contact the lab</span>${icon("arrow-right", 16, "#ffffff")}
           </a>
         </div>

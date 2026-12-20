@@ -46,10 +46,10 @@ export const WHATSAPP_DEFAULT_MESSAGE =
 /* ------------------------------ Navigation ------------------------------ */
 
 export const NAV_LINKS = [
-  { label: "Services", href: "/services.html", dropdown: true },
-  { label: "Gallery", href: "/gallery.html" },
-  { label: "Workflow", href: "/workflow.html" },
-  { label: "Contact", href: "/contact.html" },
+  { label: "Services", href: "/services.html", dropdown: true, icon: "squares-2x2" },
+  { label: "Gallery", href: "/gallery.html", icon: "photo" },
+  { label: "Workflow", href: "/workflow.html", icon: "arrow-path-rounded-square" },
+  { label: "Contact", href: "/contact.html", icon: "chat-bubble-oval-left" },
 ];
 
 export const CHIP_LABELS = {

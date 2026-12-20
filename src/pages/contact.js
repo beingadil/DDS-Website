@@ -95,7 +95,7 @@ export function render() {
           <textarea id="enq-message" name="message" rows="4" required placeholder="Tooth numbers, shade, scan type, city for a home visit, and when you need the case." class="${FIELD} resize-y"></textarea>
         </div>
         <p id="enq-error" class="hidden text-sm text-red-600" role="alert">Please add your name, a service and the case details.</p>
-        <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-5 bg-brand-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-600 active:bg-brand-700">
+        <button type="submit" class="lg-btn lg-btn--prominent inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white">
           ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>Send on WhatsApp</span>
         </button>
         <p id="enq-status" class="hidden text-sm text-neutral-500" role="status"></p>

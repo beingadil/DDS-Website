@@ -6,13 +6,15 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 // entry 3DPX-003002, public domain — the same mesh as the "Scan" step) shown in
 // blue glass. No AI-generated image or model is used.
 //
-// Drag horizontally to turn the arch. It turns slowly by itself.
+// Drag horizontally to turn the arch. It turns slowly by itself, and turns
+// further as the hero scrolls out (getProgress from hero.js).
 
 const FOV = 28;
 const BASE_TILT = 0.16;
 const BASE_YAW = 0.5;
 const ROLL = -0.05;
 const AUTO_SPIN = 0.00016; // radians per ms
+const SCROLL_TURN = 0.9; // extra yaw across the hero's scroll-out
 
 function canvasTexture(width, height, draw) {
   const canvas = document.createElement("canvas");
@@ -29,7 +31,7 @@ function backgroundTexture() {
     const g = ctx.createLinearGradient(0, 0, 0, 256);
     g.addColorStop(0, "#fcfdff");
     g.addColorStop(0.55, "#f5f9ff");
-    g.addColorStop(1, "#e9f3ff");
+    g.addColorStop(1, "#ffffff");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 16, 256);
   });
@@ -47,7 +49,7 @@ function glowTexture() {
   });
 }
 
-export function initGlassArch(canvas, { url, onError } = {}) {
+export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
   if (!canvas || !url) return null;
 
   let renderer;
@@ -131,6 +133,18 @@ export function initGlassArch(canvas, { url, onError } = {}) {
   let radius = 0.56;
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Pointer parallax: the arch leans toward the cursor. */
+  let pointerX = 0;
+  let pointerY = 0;
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+      pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+    },
+    { passive: true },
+  );
+
   function resize() {
     const w = canvas.clientWidth || 1;
     const h = canvas.clientHeight || 1;
@@ -194,9 +208,12 @@ export function initGlassArch(canvas, { url, onError } = {}) {
     }
     yaw += (targetYaw - yaw) * 0.08;
 
-    arch.position.y = prefersReduced ? 0 : Math.sin(time * 0.0008) * 0.02;
-    arch.rotation.y = yaw;
-    arch.rotation.x = BASE_TILT + (prefersReduced ? 0 : Math.sin(time * 0.0004) * 0.015);
+    const p = getProgress ? Math.min(Math.max(getProgress(), 0), 1) : 0;
+    const px = prefersReduced ? 0 : pointerX;
+    const py = prefersReduced ? 0 : pointerY;
+    arch.position.y = (prefersReduced ? 0 : Math.sin(time * 0.0008) * 0.02) - p * 0.06;
+    arch.rotation.y = yaw + p * SCROLL_TURN + px * 0.12;
+    arch.rotation.x = BASE_TILT + p * 0.1 + py * 0.06 + (prefersReduced ? 0 : Math.sin(time * 0.0004) * 0.015);
 
     renderer.render(scene, camera);
   }

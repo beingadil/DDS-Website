@@ -177,7 +177,7 @@
   }
   body {
     font-family: var(--font-satoshi);
-    background-color: var(--color-neutral-0);
+    background-color: #ffffff;
     color: var(--color-neutral-900);
     -webkit-font-smoothing: antialiased;
   }
@@ -216,7 +216,7 @@
 
 /* -- Home hero (layout cloned from the Celestia Smiles hero screenshot) ------ */
 .hero-stage {
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 30%, #edf5ff 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 30%, #ffffff 100%);
 }
 .hero-blue-text {
   background: linear-gradient(180deg, #1565d8 0%, #0b49a8 55%, #072e72 100%);
@@ -471,11 +471,14 @@
   animation: fade-opacity-in var(--duration-fast) var(--ease-smooth-out) both;
 }
 
-/* -- Site header: transparent over the page at the top, compact frosted bar on scroll ---- */
+/* -- Site header: pill at rest and on scroll; tighter frosted pill after scrolling ---- */
 #site-header {
   position: relative;
   width: 100%;
+  max-width: 1600px;
+  margin-top: 10px;
   background: transparent;
+  box-shadow: none;
   transition:
     max-width var(--duration-slow) var(--ease-smooth-out),
     margin-top var(--duration-slow) var(--ease-smooth-out),
@@ -492,18 +495,10 @@
   max-width: 1600px;
 }
 /* Scrolled: compact frosted bar with an inner highlight and a blue-tinted shadow */
+/* Scrolled: the pill tightens; the outer wrapper stays transparent. */
 #site-header[data-state="scrolled"] {
   max-width: 1200px;
   margin-top: 10px;
-  border-radius: 1.5rem;
-  background: rgba(255, 255, 255, 0.8);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 0 0 1px rgba(15, 23, 42, 0.06),
-    0 18px 40px -18px rgba(12, 46, 97, 0.28),
-    0 2px 6px rgba(12, 46, 97, 0.05);
 }
 #site-header[data-state="scrolled"] .header-row {
   padding-top: 9px;
@@ -774,3 +769,47 @@
     animation: none;
   }
 }
+
+/* Continues the hero's closing tint so the page below doesn't start on a seam. */
+.hero-continue{background:transparent}
+
+/* -- Brand intro (intro.js) ----------------------------------------------- */
+.site-intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#f4f9ff;cursor:pointer;animation:intro-fade .45s ease both}
+.site-intro.is-out{pointer-events:none;background-color:transparent;transition:background-color .5s ease .3s}
+.site-intro.is-out .site-intro-lockup{animation:intro-exit .95s cubic-bezier(.6,0,.3,1) both}
+.site-intro-lockup{display:flex;align-items:center;gap:16px;transform-origin:50% 50%;animation:intro-grow 1.15s cubic-bezier(.22,.68,.18,1) 1.05s both}
+.site-intro-mark{width:58px;height:58px;object-fit:contain;animation:intro-mark .9s cubic-bezier(.22,.68,.18,1) both}
+.site-intro-word{display:flex;flex-direction:column;line-height:1;text-align:left}
+.site-intro-line{display:block;overflow:hidden;font-family:var(--font-satoshi),sans-serif;font-size:24px;font-weight:600;letter-spacing:-.01em;color:#111418}
+.site-intro-line>span{display:inline-block;transform:translateY(115%);animation:intro-mask .8s cubic-bezier(.22,.68,.18,1) .2s forwards}
+.site-intro-sub{margin-top:8px;font-family:var(--font-sf-mono),monospace;font-size:10px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#6b7280}
+.site-intro-sub>span{animation-delay:.38s}
+@keyframes intro-fade{from{opacity:0}to{opacity:1}}
+@keyframes intro-mask{to{transform:none}}
+@keyframes intro-mark{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes intro-grow{from{transform:scale(1)}to{transform:scale(1.9)}}
+@keyframes intro-exit{from{transform:scale(1.9);opacity:1}to{transform:scale(3.2);opacity:0}}
+/* The page un-clips outward from the logo while the intro leaves */
+#instruct-main-container{transition:clip-path 1s cubic-bezier(.65,0,.25,1)}
+html.intro-open #instruct-main-container{clip-path:circle(0% at 50% 38%)}
+html.intro-opening #instruct-main-container{clip-path:circle(150% at 50% 38%)}
+/* The opening logo lands in the header */
+.header-logo.logo-pulse{animation:logo-pulse .8s cubic-bezier(.22,.68,.18,1)}
+@keyframes logo-pulse{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* -- Hero entrance choreography + drag hint ------------------------------- */
+.hero-h-mask{overflow:hidden;padding-bottom:.08em}
+.hero-drag-hint::before{content:"";display:inline-block;width:18px;height:1px;margin-right:8px;vertical-align:middle;background:currentColor;opacity:.6}
+@media (prefers-reduced-motion:no-preference){
+  .hero-eyebrow,.hero-lede,.hero-cta-primary,.hero-cta-ghost,.hero-trust,.hero-drag-hint{animation:hero-rise .7s var(--ease-smooth-out) both}
+  .hero-h-mask h1{animation:hero-mask .9s var(--ease-smooth-out) .12s both}
+  .hero-eyebrow{animation-delay:.05s}
+  .hero-lede{animation-delay:.42s}
+  .hero-cta-primary{animation-delay:.5s}
+  .hero-cta-ghost{animation-delay:.56s}
+  .hero-trust{animation-delay:.62s}
+  .hero-drag-hint{animation-delay:1s}
+}
+@keyframes hero-mask{from{transform:translateY(110%)}to{transform:none}}
+@keyframes hero-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.site-intro{display:none}}
