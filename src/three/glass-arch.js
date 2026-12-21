@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { webglQuality } from "./quality.js";
 
 // Home hero centrepiece: the real upper-arch dental scan (NIH 3D Print Exchange
 // entry 3DPX-003002, public domain — the same mesh as the "Scan" step) shown in
@@ -67,18 +68,27 @@ function glowTexture() {
   });
 }
 
-export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
+export function initGlassArch(canvas, { url, onError, onReady, getProgress } = {}) {
   if (!canvas || !url) return null;
+
+  // Weak laptops: lower the render cost so the intro and the hero stay smooth.
+  // Software WebGL (no hardware acceleration) skips the scene and shows the
+  // static fallback image instead of blocking the page animation.
+  const { lowPower, software } = webglQuality();
+  if (software) {
+    onError?.(new Error("Software WebGL — using the static hero image."));
+    return null;
+  }
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, alpha: true, powerPreference: "high-performance" });
   } catch (error) {
     console.warn("WebGL is not available for the hero 3D tooth.", error);
     onError?.(error);
     return null;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.06;
 
@@ -162,6 +172,9 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
   let rafId = 0;
   let running = false;
   let visible = true;
+  let lastFrame = 0;
+  // hero.js loads this module only after the brand intro has finished, so the
+  // render loop starts at once (the handoff fades the live canvas in).
   let dragging = false;
   let lastX = 0;
   let velocity = 0;
@@ -287,6 +300,7 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
       const screenHeight = pairHeight * Math.cos(0.2) + archDepth * Math.sin(0.2);
       heightRatio = screenHeight / (2 * radius);
       resize();
+      onReady?.();
     },
     undefined,
     (error) => {
@@ -297,6 +311,9 @@ export function initGlassArch(canvas, { url, onError, getProgress } = {}) {
 
   function frame(time) {
     rafId = requestAnimationFrame(frame);
+    // Low-power devices render at about 32 fps instead of full speed.
+    if (lowPower && time - lastFrame < 31) return;
+    lastFrame = time;
 
     if (!dragging) {
       targetYaw += velocity;

@@ -1,0 +1,83 @@
+/* Brand cursor: blue dot + trailing ring (see cursor.js). */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+  /* Text fields keep the native I-beam; the custom cursor steps aside there. */
+  html.has-custom-cursor input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+.site-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 9999px;
+  will-change: transform;
+}
+html.cursor-visible .site-cursor {
+  opacity: 1;
+}
+
+.site-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--color-brand-500);
+}
+
+.site-cursor-ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1.5px solid rgb(0 120 240 / 0.45);
+  background: rgb(0 120 240 / 0);
+  transition:
+    width var(--duration-fast) var(--ease-smooth-out),
+    height var(--duration-fast) var(--ease-smooth-out),
+    margin var(--duration-fast) var(--ease-smooth-out),
+    background-color var(--duration-fast) var(--ease-smooth-out),
+    border-color var(--duration-fast) var(--ease-smooth-out),
+    opacity var(--duration-fast) var(--ease-smooth-out);
+}
+.site-cursor-ring[data-state="active"] {
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-color: rgb(0 120 240 / 0.32);
+  background: rgb(0 120 240 / 0.07);
+}
+.site-cursor-ring[data-state="text"] {
+  width: 3px;
+  height: 26px;
+  margin: -13px 0 0 -1.5px;
+  border-radius: 2px;
+  border-color: rgb(0 120 240 / 0.6);
+  background: rgb(0 120 240 / 0.25);
+  opacity: 0;
+}
+/* Over a text field the native I-beam takes over; hide the custom pair. */
+html.cursor-visible .site-cursor-ring[data-state="text"] {
+  opacity: 0;
+}
+html.cursor-visible .site-cursor-ring[data-state="text"] + .site-cursor-dot {
+  opacity: 0;
+}
+.site-cursor-ring[data-pressed="true"] {
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-cursor-ring {
+    transition: none;
+  }
+}

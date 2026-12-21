@@ -1,7 +1,6 @@
 import { icon } from "./icons.js";
 import { asset, img, waLink } from "./data/site.js";
 import { whatsappGlyph } from "./whatsapp.js";
-import { initGlassArch } from "./three/glass-arch.js";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -105,7 +104,7 @@ function rowHTML(row) {
 // image or model.
 export function heroHTML() {
   return `<section class="hero-stage relative isolate w-full overflow-hidden">
-    <h1 class="sr-only">Every smile starts with a design that fits.</h1>
+    <h1 class="sr-only">Digital Dental Solutions: clear aligners, crowns and implant planning in one dental lab.</h1>
 
     <!-- Full-bleed kinetic headline wall -->
     <div class="hero-kinetic" aria-hidden="true">${HERO_ROWS.map(rowHTML).join("")}</div>
@@ -113,9 +112,9 @@ export function heroHTML() {
     <!-- The real upper-arch scan, centred above the rows -->
     <div class="hero-object-wrap">
       <div class="hero-object">
-        <canvas id="hero-glass" class="hero-glass-canvas" role="img" aria-label="Real 3D scan of upper and lower dental arches in gold glass, a full set of teeth in a closed bite - drag to rotate"></canvas>
-        <div id="hero-fallback" hidden class="absolute inset-0 flex items-center justify-center">
-          <img src="${img("cad/crown-design.jpeg")}" alt="Zirconia crown CAD design" class="h-[80%] max-h-[340px] w-auto max-w-[70%] rounded-8 object-contain shadow-[0_30px_60px_-30px_rgba(9,10,12,0.45)] ring-1 ring-neutral-950/10">
+        <canvas id="hero-glass" class="hero-glass-canvas hidden" role="img" aria-label="Real 3D scan of upper and lower dental arches in gold glass, a full set of teeth in a closed bite - drag to rotate"></canvas>
+        <div id="hero-fallback" class="absolute inset-0 flex items-center justify-center">
+          <img src="${img("cad/crown-design.jpeg")}" alt="Zirconia crown CAD design" fetchpriority="high" decoding="async" class="h-[80%] max-h-[340px] w-auto max-w-[70%] rounded-8 object-contain shadow-[0_30px_60px_-30px_rgba(9,10,12,0.45)] ring-1 ring-neutral-950/10">
         </div>
       </div>
     </div>
@@ -161,6 +160,7 @@ export function heroHTML() {
 export function initHero({ container } = {}) {
   const canvas = document.getElementById("hero-glass");
   const fallback = document.getElementById("hero-fallback");
+  const heroObject = document.querySelector(".hero-object");
   if (!canvas) return;
 
   // Scroll progress of the hero section (0 at rest, 1 once it has scrolled
@@ -176,42 +176,79 @@ export function initHero({ container } = {}) {
   const showFallback = () => {
     canvas.classList.add("hidden");
     if (fallback) fallback.hidden = false;
+    if (heroObject) heroObject.dataset.fallbackOnly = "1";
+  };
+
+  // The 3D model is ready: swap the static image for the live canvas with a
+  // short fade so the change does not pop.
+  const show3D = () => {
+    if (fallback) fallback.hidden = true;
+    if (heroObject) delete heroObject.dataset.fallbackOnly;
+    canvas.classList.remove("hidden");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try {
+      canvas.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 420,
+        easing: "cubic-bezier(.16,1,.3,1)",
+        fill: "both",
+      });
+    } catch {}
   };
 
   let arch = null;
-  try {
-    arch = initGlassArch(canvas, { url: asset("models/upper-arch-scan.glb"), onError: showFallback, getProgress });
-  } catch (error) {
-    console.warn("Hero 3D preview could not start.", error);
-  }
-  if (!arch) showFallback();
 
   // Look switcher: gold glass, clear aligner, ivory scan. Hidden when the 3D
   // model cannot load, so the buttons never point at nothing.
   const lookButtons = [...document.querySelectorAll("[data-hero-look]")];
   const lookThumb = document.querySelector(".hero-looks-thumb");
+  const hideLooks = () => document.querySelector(".hero-looks")?.setAttribute("hidden", "");
   const moveThumb = (button) => {
     if (!lookThumb || !button) return;
     lookThumb.style.width = `${button.offsetWidth}px`;
     lookThumb.style.transform = `translateX(${button.offsetLeft}px)`;
   };
-  if (arch) {
-    const applyLook = (id) => {
-      arch.setLook(id);
-      lookButtons.forEach((b) => {
-        const on = b.dataset.heroLook === id;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-pressed", String(on));
-        if (on) moveThumb(b);
+
+  // Load the 3D engine in the background. The hero text and rows start at once
+  // and never wait for this chunk, so the animation keeps running on slow laptops.
+  // On a first visit the chunk waits for the brand intro to finish, so the big
+  // 3D library stays off the first-paint path. Without an intro it loads after
+  // the page load event.
+  const start3D = () => {
+    import("./three/glass-arch.js")
+      .then(({ initGlassArch }) => {
+        arch = initGlassArch(canvas, { url: asset("models/upper-arch-scan.glb"), onError: showFallback, onReady: show3D, getProgress });
+        if (!arch) {
+          showFallback();
+          hideLooks();
+          return;
+        }
+        const applyLook = (id) => {
+          arch.setLook(id);
+          lookButtons.forEach((b) => {
+            const on = b.dataset.heroLook === id;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", String(on));
+            if (on) moveThumb(b);
+          });
+        };
+        lookButtons.forEach((b) => b.addEventListener("click", () => applyLook(b.dataset.heroLook)));
+        applyLook(HERO_LOOKS[0].id);
+        // Widths settle once the webfonts are in, and change again on resize.
+        document.fonts?.ready.then(() => moveThumb(document.querySelector("[data-hero-look].is-active")));
+        window.addEventListener("resize", () => moveThumb(document.querySelector("[data-hero-look].is-active")));
+      })
+      .catch((error) => {
+        console.warn("Hero 3D preview could not start.", error);
+        showFallback();
+        hideLooks();
       });
-    };
-    lookButtons.forEach((b) => b.addEventListener("click", () => applyLook(b.dataset.heroLook)));
-    applyLook(HERO_LOOKS[0].id);
-    // Widths settle once the webfonts are in, and change again on resize.
-    document.fonts?.ready.then(() => moveThumb(document.querySelector("[data-hero-look].is-active")));
-    window.addEventListener("resize", () => moveThumb(document.querySelector("[data-hero-look].is-active")));
+  };
+  if (document.documentElement.classList.contains("intro-open")) {
+    window.addEventListener("dds:intro-finish", start3D, { once: true });
+  } else if (document.readyState === "complete") {
+    start3D();
   } else {
-    document.querySelector(".hero-looks")?.setAttribute("hidden", "");
+    window.addEventListener("load", start3D, { once: true });
   }
 
   // GSAP: entrance once, kinetic rows, then depth parallax tied to the Lenis

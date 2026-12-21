@@ -1,7 +1,6 @@
 import { icon } from "../icons.js";
 import { ctaBandHTML, pageHeroHTML } from "../shell.js";
 import { WORKFLOW_STEPS, WORKFLOW_CHECKLIST, FAQS, waLink, asset, img } from "../data/site.js";
-import { initToothArch } from "../three/tooth-arch.js";
 
 // Numbers come from WORKFLOW_STEPS so the two lists stay in sync.
 const VIEWER_STAGES = [
@@ -32,7 +31,7 @@ function viewerHTML() {
       <p data-wf-caption class="mt-4 text-sm text-neutral-500"></p>
     </div>
     <div class="relative h-[400px] overflow-hidden rounded-7 bg-gradient-to-b from-brand-50 to-brand-100 md:h-[520px]">
-      <canvas id="workflow-arch" class="arch-canvas absolute inset-0" aria-label="Interactive 3D scan of real upper and lower dental arches ΓÇö pick a step or drag to rotate"></canvas>
+      <canvas id="workflow-arch" class="arch-canvas absolute inset-0" aria-label="Interactive 3D scan of real upper and lower dental arches — pick a step or drag to rotate"></canvas>
       <img id="workflow-arch-fallback" alt="Digital dental arch model" class="absolute inset-0 h-full w-full object-cover" src="${img("cad/all-on-6-design.jpeg")}">
       <div class="pointer-events-none absolute left-5 top-5 flex items-center gap-2 rounded-6 bg-white/80 px-3 py-2 ring-1 ring-white/70 backdrop-blur">
         ${icon("cube-transparent", 16, "#0078F0")}<span class="font-sf-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-600">Real 3D scan</span>
@@ -53,17 +52,15 @@ function initWorkflow3D() {
     fallback.hidden = false;
   };
 
-  const arch = initToothArch(canvas, {
-    url: asset("models/upper-arch-scan.glb"),
-    onReady: () => {
-      fallback.hidden = true;
-    },
-    onError: showFallback,
-  });
-  if (!arch) showFallback();
+  // Show only the fallback image until the 3D model is ready.
+  canvas.style.display = "none";
+
+  let arch = null;
+  let stageId = VIEWER_STAGES[0].id;
 
   function setStage(id) {
     const stage = VIEWER_STAGES.find((s) => s.id === id) || VIEWER_STAGES[0];
+    stageId = stage.id;
     arch?.setStage(stage.id);
     caption.textContent = stage.caption;
     buttons.forEach((b) => {
@@ -75,6 +72,45 @@ function initWorkflow3D() {
 
   buttons.forEach((b) => b.addEventListener("click", () => setStage(b.dataset.wfStage)));
   setStage("intake");
+
+  // Load the 3D engine only when the viewer is near the screen. The fallback
+  // image shows meanwhile, so the big 3D library stays off the first-paint path.
+  let started = false;
+  const load3D = async () => {
+    if (started) return;
+    started = true;
+    try {
+      const { initToothArch } = await import("../three/tooth-arch.js");
+      arch = initToothArch(canvas, {
+        url: asset("models/upper-arch-scan.glb"),
+        onReady: () => {
+          fallback.hidden = true;
+          canvas.style.display = "";
+          arch?.resize?.();
+        },
+        onError: showFallback,
+      });
+      if (arch) arch.setStage(stageId);
+    } catch (error) {
+      console.warn("Workflow 3D preview could not start.", error);
+    }
+    if (!arch) showFallback();
+  };
+
+  const viewer = document.getElementById("workflow-3d");
+  if (viewer && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        load3D();
+      },
+      { rootMargin: "400px 0px" },
+    );
+    observer.observe(viewer);
+  } else {
+    load3D();
+  }
 }
 
 export function faqHTML(items) {
@@ -114,7 +150,7 @@ export function render() {
         ${WORKFLOW_STEPS.map(
           (s, i) => `<div class="workflow-step reveal flex gap-5 md:gap-8" data-workflow-step="${i}">
             <div class="flex flex-col items-center">
-              <div class="workflow-chip flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-500 font-sf-mono text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(0,120,240,0.7)]" data-step-chip>${s.n}</div>
+              <div class="workflow-chip flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-600 font-sf-mono text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(0,120,240,0.7)]" data-step-chip>${s.n}</div>
               ${i < WORKFLOW_STEPS.length - 1 ? `<div class="workflow-line mt-2 w-px flex-1" data-step-line></div>` : ""}
             </div>
             <div class="workflow-card mb-4 flex-1 rounded-8 border-1 border-neutral-250 bg-neutral-50 p-5 md:p-7">

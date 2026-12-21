@@ -225,7 +225,7 @@ export const SERVICES = [
     group: "scan",
     chips: ["iT", "TR", "ME", "PS"],
     bullets: ["Visit at your home or clinic", "Full upper and lower arch scan", "Bite registration and photos", "Files shared with your dentist"],
-    image: "home/workstation.png",
+    image: "home/workstation.webp",
   },
 ];
 
@@ -332,7 +332,7 @@ export const USE_CASES = [
     label: "Crown & Bridge",
     prompt:
       "Design a scan-based zirconia crown on tooth 46 with clean margins and contacts, and send the mill-ready STL with the design report.",
-    video: "crown-bridge.mp4",
+    video: "milling.mp4",
     image: "cad/crown-design.jpeg",
   },
   {
@@ -351,7 +351,7 @@ export const USE_CASES = [
     prompt:
       "Book a home intraoral scan in Lahore or Gujranwala. I will send my location on WhatsApp and pick a time slot.",
     video: "home-scan.mp4",
-    image: "home/workstation.png",
+    image: "home/workstation.webp",
   },
 ];
 
@@ -377,8 +377,8 @@ export const GALLERY_CASES = [
   { title: "Complete Denture Design", tag: "dentures", tagLabel: "Dentures & splints", image: "cad/complete-denture-design.jpeg", note: "Upper and lower complete denture design." },
   { title: "Partial Framework Design", tag: "dentures", tagLabel: "Dentures & splints", image: "cad/partial-framework-design.jpeg", note: "Removable partial framework design." },
   { title: "Occlusal Splint Design", tag: "dentures", tagLabel: "Dentures & splints", image: "cad/splint-design.jpeg", note: "Occlusal splint designed for a night guard case." },
-  { title: "Crossbite — Initial", tag: "aligners", tagLabel: "Aligner cases", image: "cad/crossbite-initial.png", note: "Starting position before aligner treatment." },
-  { title: "Crossbite — Final", tag: "aligners", tagLabel: "Aligner cases", image: "cad/crossbite-final.png", note: "Final position after the approved aligner setup." },
+  { title: "Crossbite — Initial", tag: "aligners", tagLabel: "Aligner cases", image: "cad/crossbite-initial.webp", note: "Starting position before aligner treatment." },
+  { title: "Crossbite — Final", tag: "aligners", tagLabel: "Aligner cases", image: "cad/crossbite-final.webp", note: "Final position after the approved aligner setup." },
 ];
 
 export const HOME_GALLERY_IDS = [0, 2, 4, 7, 9, 11];
@@ -394,7 +394,7 @@ export const BEFORE_AFTER_FILTERS = [
 export const BEFORE_AFTER_CASES = [
   {
     id: "veneers",
-    title: "Veneers ΓÇö smile makeover",
+    title: "Veneers — smile makeover",
     tag: "veneers",
     tagLabel: "Veneers",
     before: "gallery/veneers-before.jpg",
@@ -552,10 +552,10 @@ export const FAQ_SECTIONS = [
     items: [
       {
         q: "How fast is a CAD design returned?",
-        a: "Most CAD and aligner planning cases are sent back for approval within 12ΓÇô24 hours after we receive a complete case. Large or complex cases can take a little longer.",
+        a: "Most CAD and aligner planning cases are sent back for approval within 12–24 hours after we receive a complete case. Large or complex cases can take a little longer.",
       },
       {
-        q: "When does the 12ΓÇô24 hour clock start?",
+        q: "When does the 12–24 hour clock start?",
         a: "The clock starts when we have your scans, bite, prescription and any photos or CBCT files we need. If something is missing, we tell you on WhatsApp the same day.",
       },
       {

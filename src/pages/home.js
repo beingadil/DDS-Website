@@ -23,7 +23,7 @@ function casesStripHTML() {
         .map(
           (c) => `<a href="/gallery.html" class="case-card reveal group relative w-[280px] shrink-0 snap-start overflow-hidden rounded-7 border-1 border-neutral-250 bg-neutral-0">
             <div class="relative h-[210px] overflow-hidden bg-neutral-100">
-              <img src="${img(c.image)}" alt="${escapeHtml(c.title)}" loading="lazy" width="560" height="420" class="h-full w-full object-cover">
+              <img src="${img(c.image)}" alt="${escapeHtml(c.title)} - CAD dental lab case" loading="lazy" width="560" height="420" class="h-full w-full object-cover">
               <span class="absolute left-3 top-3 rounded-3 bg-white/90 px-2 py-1 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-brand-700">${escapeHtml(c.tagLabel)}</span>
             </div>
             <div class="flex flex-col gap-0.5 p-4">

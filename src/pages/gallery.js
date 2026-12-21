@@ -11,11 +11,11 @@ function baCardHTML(c) {
   return `<article class="ba-card reveal flex flex-col overflow-hidden rounded-7 border-1 border-neutral-250 bg-neutral-0" data-ba-tag="${c.tag}">
     <div class="grid grid-cols-2 gap-px bg-neutral-200">
       <figure class="relative aspect-[4/3] overflow-hidden bg-neutral-100">
-        <img src="${img(c.before)}" alt="${escapeHtml(c.title)} before" loading="lazy" width="640" height="480" class="h-full w-full object-cover">
+        <img src="${img(c.before)}" alt="${escapeHtml(c.title)} before treatment - dental case" loading="lazy" width="640" height="480" class="h-full w-full object-cover">
         <figcaption class="absolute left-2 top-2 rounded-3 bg-neutral-900/75 px-2 py-1 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-white">Before</figcaption>
       </figure>
       <figure class="relative aspect-[4/3] overflow-hidden bg-neutral-100">
-        <img src="${img(c.after)}" alt="${escapeHtml(c.title)} after" loading="lazy" width="640" height="480" class="h-full w-full object-cover">
+        <img src="${img(c.after)}" alt="${escapeHtml(c.title)} after treatment - dental case" loading="lazy" width="640" height="480" class="h-full w-full object-cover">
         <figcaption class="absolute left-2 top-2 rounded-3 bg-brand-600 px-2 py-1 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-white">After</figcaption>
       </figure>
     </div>
@@ -25,7 +25,7 @@ function baCardHTML(c) {
         <span class="shrink-0 rounded-3 bg-brand-50 px-2 py-1 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-brand-700">${escapeHtml(c.tagLabel)}</span>
       </div>
       <p class="text-xs text-neutral-500">${escapeHtml(c.note)}</p>
-      <a href="${c.source}" target="_blank" rel="noopener" class="mt-1 w-fit text-[10px] text-neutral-400 transition-colors hover:text-brand-600">${escapeHtml(c.credit)}</a>
+      <a href="${c.source}" target="_blank" rel="noopener" class="mt-1 w-fit text-[10px] text-neutral-600 transition-colors hover:text-brand-600">${escapeHtml(c.credit)}</a>
     </div>
   </article>`;
 }
@@ -33,7 +33,7 @@ function baCardHTML(c) {
 function caseCardHTML(c) {
   return `<button type="button" data-case-tag="${c.tag}" data-lightbox-src="${img(c.image)}" data-lightbox-title="${escapeHtml(c.title)}" data-lightbox-note="${escapeHtml(c.note)}" class="gallery-card case-card reveal group relative flex flex-col overflow-hidden rounded-7 border-1 border-neutral-250 bg-neutral-0 text-left">
     <div class="relative aspect-[4/3] overflow-hidden bg-neutral-100">
-      <img src="${img(c.image)}" alt="${escapeHtml(c.title)}" loading="lazy" width="720" height="540" class="h-full w-full object-cover">
+      <img src="${img(c.image)}" alt="${escapeHtml(c.title)} - CAD dental lab case" loading="lazy" width="720" height="540" class="h-full w-full object-cover">
       <span class="absolute right-3 top-3 rounded-3 bg-white/90 px-2 py-1 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-brand-700 opacity-0 transition-opacity duration-200 group-hover:opacity-100">Open</span>
     </div>
     <div class="flex flex-1 items-center justify-between gap-2 p-4">

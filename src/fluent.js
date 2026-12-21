@@ -7,8 +7,6 @@ const HOVER_DELAY_MS = 150;
 const SMALL_QUERY = "(max-width: 767px)";
 
 function cardHTML(u) {
-  const mq = window.matchMedia(SMALL_QUERY);
-  const mobile = mq.matches;
   return `<div class="usecase-card relative max-md:flex-none" data-usecase="${u.id}" style="flex:1 1 0%">
     <div data-inner class="relative h-[550px] max-md:h-[460px] overflow-hidden rounded-8 cursor-grabbing transition-colors duration-300 bg-gradient-to-br from-neutral-300 to-neutral-200">
       <div data-video-layer class="absolute inset-0 overflow-hidden transition-opacity duration-500" style="opacity:0">
@@ -34,7 +32,7 @@ function cardHTML(u) {
       </div>
       <div data-ring class="pointer-events-none absolute inset-0 z-10 rounded-8 opacity-3 ring-1 ring-neutral-950 inset-ring-1"></div>
     </div>
-    <span class="sr-only">${mobile ? "" : "Hover to see the case"}</span>
+    <span class="sr-only max-md:hidden">Hover to see the case</span>
   </div>`;
 }
 

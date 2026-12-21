@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { webglQuality } from "./quality.js";
 
 // Real-time 3D scan card.
 // The mesh is a REAL upper dental arch scan of a patient: NIH 3D Print Exchange
@@ -43,15 +44,22 @@ const STAGES = {
 export function initToothArch(canvas, { url, onReady, onError } = {}) {
   if (!canvas) return null;
 
+  // Software WebGL (no hardware acceleration) skips 3D and keeps the poster.
+  const { lowPower, software } = webglQuality();
+  if (software) {
+    onError?.(new Error("Software WebGL — using the poster image."));
+    return null;
+  }
+
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, alpha: true, powerPreference: "high-performance" });
   } catch (error) {
     console.warn("WebGL is not available for the 3D scan preview.", error);
     onError?.(error);
     return null;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
@@ -114,6 +122,7 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
   let rafId = 0;
   let running = false;
   let visible = true;
+  let lastFrame = 0;
   let dragging = false;
   let lastX = 0;
   let velocity = 0;
@@ -226,6 +235,9 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
   function frame(time) {
     if (!running) return;
     rafId = requestAnimationFrame(frame);
+    // Low-power devices render at about 32 fps instead of full speed.
+    if (lowPower && time - lastFrame < 31) return;
+    lastFrame = time;
 
     if (!dragging) {
       targetRot += velocity;

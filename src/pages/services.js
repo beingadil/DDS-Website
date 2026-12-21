@@ -24,7 +24,7 @@ function chipsHTML(codes) {
 function serviceCardHTML(s) {
   return `<article id="${s.id}" data-group="${s.group}" class="service-card reveal flex scroll-mt-28 flex-col overflow-hidden rounded-8 border-1 border-neutral-250 bg-neutral-0 transition-shadow duration-300 hover:shadow-card">
     <div class="relative h-52 overflow-hidden bg-neutral-100">
-      <img src="${img(s.image)}" alt="${escapeHtml(s.name)}" loading="lazy" width="800" height="420" class="h-full w-full object-cover">
+      <img src="${img(s.image)}" alt="${escapeHtml(s.name)} - digital dental lab service" loading="lazy" width="800" height="420" class="h-full w-full object-cover">
       <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/45 via-neutral-950/5 to-transparent"></div>
       <span class="absolute left-4 top-4 rounded-6 bg-white/90 px-3 py-1.5 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-brand-700 backdrop-blur">${groupLabel(s.group)}</span>
       <div class="absolute bottom-4 left-4 flex h-10 w-10 items-center justify-center rounded-3 bg-white/95 shadow-card">${icon(s.icon, 20, "#0078F0")}</div>

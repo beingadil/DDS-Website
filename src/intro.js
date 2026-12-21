@@ -7,8 +7,8 @@
 import { img } from "./data/site.js";
 
 const STORAGE_KEY = "dds-intro-seen";
-const HOLD_MS = 2700;
-const LEAVE_MS = 1100;
+const HOLD_MS = 1950;
+const LEAVE_MS = 900;
 
 const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -22,7 +22,7 @@ const rectStyle = (r) => ({
 export function initIntro({ lenis } = {}) {
   const force = new URLSearchParams(window.location.search).has("intro");
   try {
-    if (sessionStorage.getItem(STORAGE_KEY) === "1" && !force) return;
+    if (sessionStorage.getItem(STORAGE_KEY) === "1" && !force) return false;
   } catch {}
 
   let el;
@@ -46,13 +46,15 @@ export function initIntro({ lenis } = {}) {
     lenis?.stop();
   } catch (e) {
     console.error("intro create failed", e);
-    return;
+    return false;
   }
 
   let done = false;
   const finish = () => {
     if (done) return;
     done = true;
+    // Let heavy background work (the hero 3D scene) start now that the intro is leaving.
+    window.dispatchEvent(new Event("dds:intro-finish"));
     try {
       sessionStorage.setItem(STORAGE_KEY, "1");
     } catch {}
@@ -60,7 +62,7 @@ export function initIntro({ lenis } = {}) {
 
     const canvas = document.getElementById("hero-glass");
     const heroObject = document.querySelector(".hero-object");
-    const canHandoff = !!canvas && !!heroObject && !canvas.classList.contains("hidden");
+    const canHandoff = !!canvas && !!heroObject && !heroObject.dataset.fallbackOnly;
 
     if (canHandoff) {
       runHandoff({ el, canvas, heroObject });
@@ -73,16 +75,9 @@ export function initIntro({ lenis } = {}) {
         document.documentElement.classList.remove("intro-open", "intro-opening");
       }, LEAVE_MS);
     }
-
-    window.setTimeout(() => {
-      const logo = document.querySelector(".header-logo");
-      if (!logo) return;
-      logo.classList.add("logo-pulse");
-      window.setTimeout(() => logo.classList.remove("logo-pulse"), 900);
-    }, 550);
   };
 
-  const timer = window.setTimeout(finish, prefersReduced() ? 1600 : HOLD_MS);
+  const timer = window.setTimeout(finish, prefersReduced() ? 1100 : HOLD_MS);
   el.addEventListener("click", () => {
     window.clearTimeout(timer);
     finish();
@@ -97,6 +92,7 @@ export function initIntro({ lenis } = {}) {
     },
     { once: true },
   );
+  return true;
 }
 
 // The ring starts on the logo mark's circle, expands to the arch's on-screen
@@ -123,19 +119,26 @@ function runHandoff({ el, canvas, heroObject }) {
   Object.assign(ring.style, rectStyle(from));
   el.classList.add("is-handoff");
 
-  const ringMs = reduced ? 320 : 780;
+  const ringMs = reduced ? 280 : 680;
   const ease = "cubic-bezier(.22,.68,.18,1)";
+
+  // Move and scale the ring with transforms only (no layout animation), so it
+  // stays on the GPU and does not stutter on weak laptops.
+  const dx = target.left + target.width / 2 - (from.left + from.width / 2);
+  const dy = target.top + target.height / 2 - (from.top + from.height / 2);
+  const sx = target.width / from.width;
+  const sy = target.height / from.height;
 
   try {
     ring.animate(
       [
-        { ...rectStyle(from), opacity: 0 },
+        { transform: "translate(0px, 0px) scale(1, 1)", opacity: 0 },
         { opacity: 1, offset: 0.15 },
-        { ...rectStyle(target), opacity: 1 },
+        { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, opacity: 1 },
       ],
       { duration: ringMs, easing: ease, fill: "forwards" },
     );
-    const fadeMs = reduced ? 120 : 220;
+    const fadeMs = reduced ? 100 : 170;
     for (const node of [word, mark]) {
       node.animate([{ opacity: 1 }, { opacity: 0 }], { duration: fadeMs, easing: "ease", fill: "forwards" });
     }
@@ -145,8 +148,8 @@ function runHandoff({ el, canvas, heroObject }) {
         { opacity: 1, transform: "scale(1)" },
       ],
       {
-        duration: reduced ? 260 : 650,
-        delay: reduced ? 0 : 140,
+        duration: reduced ? 220 : 560,
+        delay: reduced ? 0 : 110,
         easing: "cubic-bezier(.16,1,.3,1)",
         fill: "both",
       },
@@ -159,10 +162,10 @@ function runHandoff({ el, canvas, heroObject }) {
     try {
       ring.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease", fill: "forwards" });
     } catch {}
-  }, ringMs - 140);
+  }, ringMs - 120);
 
   window.setTimeout(() => {
     el.remove();
     html.classList.remove("intro-open", "intro-handoff");
-  }, ringMs + 280);
+  }, ringMs + 240);
 }

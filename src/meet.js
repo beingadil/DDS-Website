@@ -1,7 +1,6 @@
 import { icon } from "./icons.js";
 import { asset, img, vid } from "./data/site.js";
 import { MEET_STEPS } from "./data/site.js";
-import { initToothArch } from "./three/tooth-arch.js";
 
 const SMALL_QUERY = "(max-width: 767px)";
 const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
@@ -86,7 +85,7 @@ function deliverCardHTML() {
   return `<div data-meet-card="deliver">
     <div class="relative flex h-[780px] w-[821px] max-w-full items-center justify-center overflow-hidden rounded-8 bg-neutral-100 max-md:h-[560px]">
       <video data-deliver-video class="absolute inset-0 h-full w-full object-cover opacity-80" muted loop playsinline preload="metadata" aria-label="Milling machine making a dental restoration">
-        <source src="${vid("milling.mp4")}" type="video/mp4">
+        <source src="${vid("dental-milling-lab.mp4")}" type="video/mp4">
       </video>
       <div class="absolute inset-0 bg-gradient-to-b from-white/80 via-white/15 to-white/85"></div>
       <div class="absolute left-5 top-5 z-20 flex items-center gap-2 rounded-6 bg-white/85 px-3 py-2 ring-1 ring-neutral-200 backdrop-blur">
@@ -156,21 +155,29 @@ export function initMeet({ container }) {
     poster?.classList.remove("hidden");
   }
   if (!isSmall && canvas) {
-    try {
-      arch = initToothArch(canvas, {
-        url: asset("models/upper-arch-scan.glb"),
-        onReady: () => {
-          poster?.classList.add("hidden");
-          canvas.classList.remove("hidden");
-          arch?.resize();
-        },
-        onError: showPoster,
+    // Load the 3D engine in the background so the steps and scroll effects
+    // start at once, without waiting for the chunk.
+    import("./three/tooth-arch.js")
+      .then(({ initToothArch }) => {
+        arch = initToothArch(canvas, {
+          url: asset("models/upper-arch-scan.glb"),
+          onReady: () => {
+            poster?.classList.add("hidden");
+            canvas.classList.remove("hidden");
+            arch?.resize();
+            applySteps();
+          },
+          onError: showPoster,
+        });
+        if (!arch) showPoster();
+      })
+      .catch((error) => {
+        console.warn("3D scan failed to start.", error);
+        showPoster();
       });
-    } catch (error) {
-      console.warn("3D scan failed to start.", error);
-    }
+  } else {
+    showPoster();
   }
-  if (!arch) showPoster();
 
   /* ---------- Which step is active (scroll spy) ---------- */
   function applySteps() {

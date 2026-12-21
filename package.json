@@ -6,9 +6,9 @@
   "packageManager": "npm@11.13.0",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "check": "vite build"
+    "check": "vite build && node scripts/prerender.mjs"
   },
   "devDependencies": {
     "heroicons": "^2.2.0",

@@ -1,3 +1,4 @@
+import "@astryxdesign/core/astryx.css";
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
