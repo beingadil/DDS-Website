@@ -82,13 +82,19 @@ export function initGlassArch(canvas, { url, onError, onReady, getProgress } = {
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, alpha: true, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
   } catch (error) {
     console.warn("WebGL is not available for the hero 3D tooth.", error);
     onError?.(error);
     return null;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1 : 2));
+  // The arches are soft, translucent glass: rendering below CSS resolution is
+  // invisible at this scale and is the biggest win on integrated GPUs.
+  const RENDER_SCALE = lowPower ? 0.42 : 0.46;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1 : 2) * RENDER_SCALE);
+  // Transmission re-renders the scene for refraction on every frame; a half
+  // resolution pass keeps the glass look at a quarter of the pixels.
+  renderer.transmissionResolutionScale = lowPower ? 0.25 : 0.3;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.06;
 
@@ -311,8 +317,10 @@ export function initGlassArch(canvas, { url, onError, onReady, getProgress } = {
 
   function frame(time) {
     rafId = requestAnimationFrame(frame);
-    // Low-power devices render at about 32 fps instead of full speed.
-    if (lowPower && time - lastFrame < 31) return;
+    // The pair only sways when idle, so 30 fps is enough; dragging and
+    // low-power devices keep the existing cadence.
+    const minFrameMs = dragging ? 0 : lowPower ? 31 : 1000 / 30;
+    if (time - lastFrame < minFrameMs) return;
     lastFrame = time;
 
     if (!dragging) {

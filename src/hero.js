@@ -114,7 +114,7 @@ export function heroHTML() {
       <div class="hero-object">
         <canvas id="hero-glass" class="hero-glass-canvas hidden" role="img" aria-label="Real 3D scan of upper and lower dental arches in gold glass, a full set of teeth in a closed bite - drag to rotate"></canvas>
         <div id="hero-fallback" class="absolute inset-0 flex items-center justify-center">
-          <img src="${img("cad/crown-design.jpeg")}" alt="Zirconia crown CAD design" fetchpriority="high" decoding="async" class="h-[80%] max-h-[340px] w-auto max-w-[70%] rounded-8 object-contain shadow-[0_30px_60px_-30px_rgba(9,10,12,0.45)] ring-1 ring-neutral-950/10">
+          <img src="${img("hero/arch-fallback.webp")}" alt="Gold glass 3D model of the upper and lower dental arches" fetchpriority="high" decoding="async" class="h-[80%] max-h-[460px] w-auto max-w-[80%] object-contain drop-shadow-[0_30px_50px_rgba(9,10,12,0.16)]">
         </div>
       </div>
     </div>
@@ -177,6 +177,8 @@ export function initHero({ container } = {}) {
     canvas.classList.add("hidden");
     if (fallback) fallback.hidden = false;
     if (heroObject) heroObject.dataset.fallbackOnly = "1";
+    // The look switcher changes a 3D model that is not running.
+    document.querySelector(".hero-looks")?.setAttribute("hidden", "");
   };
 
   // The 3D model is ready: swap the static image for the live canvas with a
