@@ -229,6 +229,73 @@ export const SERVICES = [
   },
 ];
 
+// Shown on each service card. Keep in line with the 12–24h CAD claim used site-wide.
+export const SERVICE_TURNAROUND = {
+  "clear-aligner-planning": "Setup in 12–24h",
+  "clear-aligner-manufacturing": "Date confirmed on WhatsApp",
+  "zirconia-crowns": "Design in 12–24h",
+  "emax-crowns": "Design in 12–24h",
+  "lithium-disilicate": "Design in 12–24h",
+  veneers: "Design in 12–24h",
+  "inlay-onlay": "Design in 12–24h",
+  "endo-crowns": "Design in 12–24h",
+  "scan-based-pfm": "Design in 12–24h",
+  "scan-based-zirconia": "Design in 12–24h",
+  "implant-planning": "Plan in 12–24h",
+  "home-intraoral-scan": "Visit by booking",
+};
+
+export const MATERIAL_GUIDE = [
+  {
+    material: "Full-contour zirconia",
+    bestFor: "Posterior crowns, bridges and implant crowns",
+    focus: "Margins, contacts and occlusion for a strong, mill-ready unit",
+    serviceId: "zirconia-crowns",
+  },
+  {
+    material: "E-max / lithium disilicate",
+    bestFor: "Anterior crowns, veneers and onlays",
+    focus: "Natural contour, shade space and connector size",
+    serviceId: "emax-crowns",
+  },
+  {
+    material: "PFM",
+    bestFor: "Crowns where a metal or zirconia core is preferred",
+    focus: "Coping design with even ceramic space",
+    serviceId: "scan-based-pfm",
+  },
+  {
+    material: "Composite or ceramic",
+    bestFor: "Inlays and onlays that save tooth structure",
+    focus: "Internal fit and proximal contacts",
+    serviceId: "inlay-onlay",
+  },
+  {
+    material: "Clear thermoplastic",
+    bestFor: "Aligner trays, refinements and retainers",
+    focus: "Trays made only from the approved setup",
+    serviceId: "clear-aligner-manufacturing",
+  },
+];
+
+export const SUPPORTED_INPUTS = [
+  {
+    title: "Intraoral scanners",
+    icon: "cube-transparent",
+    items: ["iTero", "TRIOS", "Medit", "CEREC", "Primescan", "Any open STL export"],
+  },
+  {
+    title: "Files we accept",
+    icon: "document-text",
+    items: ["STL and PLY scans", "Scanner share links", "CBCT / DICOM for implants", "Photos for smile design"],
+  },
+  {
+    title: "Design platforms",
+    icon: "cpu-chip",
+    items: ["exocad", "3Shape", "OnyxCeph for aligner staging", "Mill and print-ready output"],
+  },
+];
+
 /* ------------------------ Hero pills + card grid ------------------------ */
 
 export const HERO_CATEGORIES = [
