@@ -12,6 +12,7 @@ dist/
 .opencode/skills/
 .cursor/skills/
 .claude/skills/
+.claude/commands/
 .hallmark/
 docs/skills-*
 .npx

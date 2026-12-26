@@ -9,7 +9,7 @@ export const SITE = {
   whatsappNumber: "923307124377",
   phoneDisplay: "+92 330 7124377",
   email: "umar.irshad1042@gmail.com",
-  hours: "24 hours",
+  hours: "Mon–Sat · Closed Sunday",
   googleBusinessProfile: "https://share.google/OvSAuPQbUCKii7fU6",
   locations: [
     {
@@ -382,50 +382,6 @@ export const GALLERY_CASES = [
 ];
 
 export const HOME_GALLERY_IDS = [0, 2, 4, 7, 9, 11];
-
-/* --------------------------- Before & after cases --------------------------- */
-export const BEFORE_AFTER_FILTERS = [
-  { id: "all", label: "All cases" },
-  { id: "veneers", label: "Veneers" },
-  { id: "crowns", label: "Crowns" },
-  { id: "aligners", label: "Aligners" },
-];
-
-export const BEFORE_AFTER_CASES = [
-  {
-    id: "veneers",
-    title: "Veneers — smile makeover",
-    tag: "veneers",
-    tagLabel: "Veneers",
-    before: "gallery/veneers-before.jpg",
-    after: "gallery/veneers-after.jpg",
-    note: "Worn and discoloured front teeth before and after ceramic veneers.",
-    credit: "Photo: Yvul, CC BY-SA 4.0, via Wikimedia Commons",
-    source: "https://commons.wikimedia.org/wiki/File:Faccette_estetiche_confronto_prima_e_dopo.jpg",
-  },
-  {
-    id: "crowns",
-    title: "CAD-CAM crown",
-    tag: "crowns",
-    tagLabel: "Crowns",
-    before: "gallery/crown-before.jpg",
-    after: "gallery/crown-after.jpg",
-    note: "Prepared tooth before treatment and the final CAD-CAM crown in the mouth.",
-    credit: "Photo: AmirAttallah, CC BY-SA 4.0, via Wikimedia Commons",
-    source: "https://commons.wikimedia.org/wiki/File:CAD-CAM_Crown_Preparation_and_Final_Result.jpg",
-  },
-  {
-    id: "aligners",
-    title: "Orthodontic aligner case",
-    tag: "aligners",
-    tagLabel: "Aligners",
-    before: "gallery/ortho-before.jpg",
-    after: "gallery/ortho-after.jpg",
-    note: "Crowded and spaced teeth before treatment and the aligned result after.",
-    credit: "Photo: Jeffrey Dorfman, CC BY-SA 3.0, via Wikimedia Commons",
-    source: "https://commons.wikimedia.org/wiki/File:Before_and_After_Photos_following_Orthodontic_Treatment_-_Teeth_Braces.jpg",
-  },
-];
 
 /* ------------------------------- Why us ----------------------------------- */
 

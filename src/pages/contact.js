@@ -48,7 +48,7 @@ export function render() {
         <div class="reveal flex flex-col rounded-8 border-1 border-neutral-250 bg-neutral-0 p-3">
           ${contactRowHTML({ iconName: "phone", label: "Phone / WhatsApp", value: SITE.phoneDisplay, href: waLink(WHATSAPP_DEFAULT_MESSAGE), note: "Fastest way to send scans and case details" })}
           ${contactRowHTML({ iconName: "envelope", label: "Email", value: SITE.email, href: `mailto:${SITE.email}`, note: "For scan links and large files" })}
-          ${contactRowHTML({ iconName: "clock", label: "Working hours", value: SITE.hours, note: "Closed on Sunday" })}
+          ${contactRowHTML({ iconName: "clock", label: "Working hours", value: SITE.hours })}
         </div>
 
       </div>
@@ -61,7 +61,7 @@ export function render() {
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="flex flex-col gap-1.5">
             <label class="${LABEL}" for="enq-name">Your name <span class="text-brand-600">*</span></label>
-            <input id="enq-name" name="name" type="text" required autocomplete="name" placeholder="Dr. Ayesha Khan" class="${FIELD}">
+            <input id="enq-name" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Dr. Ayesha Khan" class="${FIELD}">
           </div>
           <div class="flex flex-col gap-1.5">
             <label class="${LABEL}" for="enq-clinic">Clinic or patient</label>
@@ -71,13 +71,14 @@ export function render() {
         <div class="flex flex-col gap-1.5">
           <label class="${LABEL}" for="enq-service">Service <span class="text-brand-600">*</span></label>
           <select id="enq-service" name="service" required class="${FIELD} appearance-none">
+            <option value="" disabled selected>Choose a service</option>
             ${SERVICES.map((s) => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join("")}
             <option value="Other / not sure yet">Other / not sure yet</option>
           </select>
         </div>
         <div class="flex flex-col gap-1.5">
           <label class="${LABEL}" for="enq-message">Case details <span class="text-brand-600">*</span></label>
-          <textarea id="enq-message" name="message" rows="4" required placeholder="Tooth numbers, shade, scan type, city for a home visit, and when you need the case." class="${FIELD} resize-y"></textarea>
+          <textarea id="enq-message" name="message" rows="4" required maxlength="1200" placeholder="Tooth numbers, shade, scan type, city for a home visit, and when you need the case." class="${FIELD} resize-y"></textarea>
         </div>
         <p id="enq-error" class="hidden text-sm text-red-600" role="alert">Please add your name, a service and the case details.</p>
         <button type="submit" class="lg-btn lg-btn--prominent inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white">
@@ -106,15 +107,19 @@ export function render() {
             <p class="font-ivy-pesto text-[28px] leading-[1.1] text-neutral-900">${l.city}</p>
             <p class="text-sm text-neutral-600">${l.address}</p>
             <p class="text-xs leading-relaxed text-neutral-500">${l.note}</p>
-            <div class="overflow-hidden rounded-6 border border-neutral-200">
-              <iframe src="${l.mapEmbed}" title="Map of ${l.city}" width="100%" height="240" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="overflow-hidden rounded-6 border border-neutral-200" data-map-facade>
+              <div class="flex h-[240px] flex-col items-center justify-center gap-3 bg-neutral-100 p-4 text-center">
+                <p class="text-sm font-medium text-neutral-800">Map of ${escapeHtml(l.city)}</p>
+                <p class="max-w-xs text-xs leading-relaxed text-neutral-500">The interactive map is loaded from Google Maps only when you ask for it — nothing is sent to Google before that.</p>
+                <button type="button" class="lg-btn lg-btn--plain inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold" data-map-load data-map-src="${escapeHtml(l.mapEmbed)}" data-map-title="Map of ${escapeHtml(l.city)}">Load map</button>
+              </div>
             </div>
             <div class="flex flex-col gap-2 text-sm text-neutral-600">
               <p><span class="font-medium text-neutral-800">Directions:</span> ${l.directions}</p>
               <p><span class="font-medium text-neutral-800">Parking:</span> ${l.parking}</p>
             </div>
             <div class="flex flex-wrap gap-3">
-              <a href="${l.mapLink}" target="_blank" rel="noopener" class="lg-btn lg-btn--plain inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold">Open in Google Maps</a>
+              <a href="${escapeHtml(l.mapLink)}" target="_blank" rel="noopener" class="lg-btn lg-btn--plain inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold">Open in Google Maps</a>
             </div>
           </div>`,
         )
@@ -137,6 +142,23 @@ export function render() {
 }
 
 export function init() {
+  // Map facades: swap the placeholder for the real Google embed on click.
+  document.querySelectorAll("[data-map-load]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const wrap = btn.closest("[data-map-facade]");
+      if (!wrap) return;
+      const iframe = document.createElement("iframe");
+      iframe.src = btn.dataset.mapSrc;
+      iframe.title = btn.dataset.mapTitle;
+      iframe.width = "100%";
+      iframe.height = "240";
+      iframe.loading = "lazy";
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      iframe.style.border = "0";
+      wrap.replaceChildren(iframe);
+    });
+  });
+
   const form = document.getElementById("enquiry-form");
   const error = document.getElementById("enq-error");
   const status = document.getElementById("enq-status");
@@ -150,10 +172,20 @@ export function init() {
     const details = String(data.get("message") || "").trim();
 
     if (!name || !service || !details) {
+      error.textContent = "Please add your name, a service and the case details.";
       error.classList.remove("hidden");
       status.classList.add("hidden");
       const firstEmpty = !name ? "#enq-name" : !details ? "#enq-message" : "#enq-service";
       form.querySelector(firstEmpty)?.focus();
+      return;
+    }
+    // Stay well inside practical wa.me URL limits; longer details can
+    // follow in a second WhatsApp message.
+    if (details.length > 1200) {
+      error.textContent = "Please shorten the case details (max 1200 characters), or send the rest as a follow-up WhatsApp message.";
+      error.classList.remove("hidden");
+      status.classList.add("hidden");
+      form.querySelector("#enq-message")?.focus();
       return;
     }
     error.classList.add("hidden");

@@ -626,6 +626,15 @@
 .arch-canvas:active {
   cursor: grabbing;
 }
+.arch-canvas:focus-visible,
+.hero-glass-canvas:focus-visible {
+  outline: 3px solid #0078F0;
+  outline-offset: -3px;
+}
+.usecase-card:focus-visible {
+  outline: 3px solid #0078F0;
+  outline-offset: 3px;
+}
 
 /* -- Floating WhatsApp button ------------------------------------------------ */
 .float-wa {
@@ -692,6 +701,12 @@
 .hero-continue{background:transparent}
 
 /* -- Brand intro (intro.js) ----------------------------------------------- */
+/* Pre-paint gate (public/intro-gate.js, loaded parser-blocking in <head>):
+   while flagged, the prerendered page stays hidden behind the intro's own
+   backdrop colour so the hero never flashes before the overlay mounts.
+   intro.js removes the class the moment the overlay is in the DOM. */
+html.intro-pending { background: #f4f9ff; }
+html.intro-pending #app { visibility: hidden; }
 /* Keep the intro (a fixed overlay) free of any ancestor clipping while it plays. */
 html.intro-open,
 html.intro-open body,

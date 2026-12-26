@@ -59,7 +59,7 @@ async function boot() {
   initCursor();
   page.init?.({ container, lenis });
   initReveal();
-  initLightbox();
+  initLightbox({ lenis });
   initCookie();
 
   // 4. Header island (Astryx) and the Liquid Glass engine load in their own

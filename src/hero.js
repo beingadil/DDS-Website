@@ -112,7 +112,7 @@ export function heroHTML() {
     <!-- The real upper-arch scan, centred above the rows -->
     <div class="hero-object-wrap">
       <div class="hero-object">
-        <canvas id="hero-glass" class="hero-glass-canvas hidden" role="img" aria-label="Real 3D scan of upper and lower dental arches in gold glass, a full set of teeth in a closed bite - drag to rotate"></canvas>
+        <canvas id="hero-glass" class="hero-glass-canvas hidden" tabindex="0" role="img" aria-label="Real 3D scan of upper and lower dental arches in gold glass, a full set of teeth in a closed bite - drag, or use the left and right arrow keys, to rotate"></canvas>
         <div id="hero-fallback" class="absolute inset-0 flex items-center justify-center">
           <img src="${img("hero/arch-fallback.webp")}" alt="Gold glass 3D model of the upper and lower dental arches" fetchpriority="high" decoding="async" class="h-[80%] max-h-[460px] w-auto max-w-[80%] object-contain drop-shadow-[0_30px_50px_rgba(9,10,12,0.16)]">
         </div>
@@ -198,6 +198,16 @@ export function initHero({ container } = {}) {
   };
 
   let arch = null;
+  // Free the WebGL renderer/context on real navigation away. Skipped when
+  // the page enters the back/forward cache (persisted), where the viewer
+  // must survive for the restore.
+  window.addEventListener(
+    "pagehide",
+    (e) => {
+      if (!e.persisted) arch?.dispose?.();
+    },
+    { once: true },
+  );
 
   // Look switcher: gold glass, clear aligner, ivory scan. Hidden when the 3D
   // model cannot load, so the buttons never point at nothing.

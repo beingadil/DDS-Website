@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadScanGeometry } from "./scan-geometry.js";
 import { webglQuality } from "./quality.js";
 
 // Real-time 3D scan card.
@@ -119,6 +119,7 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
   let wires = [];
   let halfHeight = 0.31;
   let ready = false;
+  let disposed = false;
   let rafId = 0;
   let running = false;
   let visible = true;
@@ -129,6 +130,7 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
   const baseRot = 0.12;
   let currentRot = baseRot;
   let targetRot = baseRot;
+  let stageRot = baseRot;
   let scrollRot = 0;
   let scanMode = false;
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -150,6 +152,7 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
     solidMat.needsUpdate = true;
     setWireframe(cfg.wire);
     velocity = 0;
+    stageRot = cfg.rot;
     targetRot = cfg.rot;
   }
 
@@ -160,69 +163,43 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
     scrollRot = (t - 0.5) * 0.7;
   }
 
-  /* ---------- Load the real scan mesh ---------- */
-  const loader = new GLTFLoader();
-  if (url) {
-    loader.load(
-      url,
-      (gltf) => {
-        let source = null;
-        gltf.scene.traverse((obj) => {
-          if (obj.isMesh && !source) source = obj;
-        });
-        if (!source) {
-          onError?.(new Error("The scan model has no mesh."));
-          return;
-        }
-        const geom = source.geometry.clone();
-        source.geometry.dispose();
-        // Keep the scan in its own frame (Z-up, occlusal +Z) and centre it.
-        geom.computeBoundingBox();
-        const box = geom.boundingBox;
-        const center = box.getCenter(new THREE.Vector3());
-        const size = box.getSize(new THREE.Vector3());
-        const scale = 1 / Math.max(size.x, size.y, size.z);
-        geom.translate(-center.x, -center.y, -center.z);
-        geom.scale(scale, scale, scale);
-        geom.computeVertexNormals();
+  /* ---------- Load the real scan mesh (shared + normalized; see scan-geometry.js) ---------- */
+  loadScanGeometry(url, {
+    onReady: (geom, { archWidth, archHeight }) => {
+      if (disposed) return;
+      const gap = archWidth * BITE_GAP;
+      const offset = archHeight / 2 + gap / 2;
+      halfHeight = offset + archHeight / 2;
 
-        const archWidth = size.x * scale;
-        const archHeight = size.z * scale; // crown height (occlusal axis)
-        const gap = archWidth * BITE_GAP;
-        const offset = archHeight / 2 + gap / 2;
-        halfHeight = offset + archHeight / 2;
-
-        // Two copies of the real scan share one geometry: upper on top (crowns
-        // down) and lower below (crowns up), front teeth facing the camera.
-        const poses = [
-          { rot: UPPER_ROT, y: offset, x: 0 },
-          { rot: LOWER_ROT, y: -offset, x: LOWER_SHIFT_X },
-        ];
-        for (const pose of poses) {
-          const solid = new THREE.Mesh(geom, solidMat);
-          solid.rotation.order = "YXZ";
-          solid.rotation.set(pose.rot.x, pose.rot.y, 0);
-          solid.position.set(pose.x, pose.y, 0);
-          const wire = new THREE.Mesh(geom, wireMat);
-          wire.rotation.order = "YXZ";
-          wire.rotation.set(pose.rot.x, pose.rot.y, 0);
-          wire.position.copy(solid.position);
-          wire.visible = scanMode;
-          arch.add(solid, wire);
-          solids.push(solid);
-          wires.push(wire);
-        }
-        ready = true;
-        resize();
-        onReady?.();
-      },
-      undefined,
-      (error) => {
-        console.warn("The 3D scan model could not be loaded.", error);
-        onError?.(error);
-      },
-    );
-  }
+      // Two copies of the real scan share one geometry: upper on top (crowns
+      // down) and lower below (crowns up), front teeth facing the camera.
+      const poses = [
+        { rot: UPPER_ROT, y: offset, x: 0 },
+        { rot: LOWER_ROT, y: -offset, x: LOWER_SHIFT_X },
+      ];
+      for (const pose of poses) {
+        const solid = new THREE.Mesh(geom, solidMat);
+        solid.rotation.order = "YXZ";
+        solid.rotation.set(pose.rot.x, pose.rot.y, 0);
+        solid.position.set(pose.x, pose.y, 0);
+        const wire = new THREE.Mesh(geom, wireMat);
+        wire.rotation.order = "YXZ";
+        wire.rotation.set(pose.rot.x, pose.rot.y, 0);
+        wire.position.copy(solid.position);
+        wire.visible = scanMode;
+        arch.add(solid, wire);
+        solids.push(solid);
+        wires.push(wire);
+      }
+      ready = true;
+      resize();
+      onReady?.();
+    },
+    onError: (error) => {
+      console.warn("The 3D scan model could not be loaded.", error);
+      onError?.(error);
+    },
+  });
 
   function resize() {
     const w = canvas.clientWidth || 1;
@@ -276,7 +253,7 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
     cancelAnimationFrame(rafId);
   }
 
-  canvas.addEventListener("pointerdown", (e) => {
+  const onPointerDown = (e) => {
     dragging = true;
     lastX = e.clientX;
     velocity = 0;
@@ -285,14 +262,16 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
     } catch {
       /* ignore */
     }
-  });
-  canvas.addEventListener("pointermove", (e) => {
+  };
+  const onPointerMove = (e) => {
     if (!dragging) return;
     const dx = e.clientX - lastX;
     lastX = e.clientX;
     targetRot += dx * 0.009;
     velocity = dx * 0.009;
-  });
+  };
+  canvas.addEventListener("pointerdown", onPointerDown);
+  canvas.addEventListener("pointermove", onPointerMove);
   const endDrag = (e) => {
     dragging = false;
     try {
@@ -303,18 +282,41 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
   };
   canvas.addEventListener("pointerup", endDrag);
   canvas.addEventListener("pointercancel", endDrag);
-  canvas.addEventListener("lostpointercapture", () => {
+  const onLostCapture = () => {
     dragging = false;
-  });
+  };
+  canvas.addEventListener("lostpointercapture", onLostCapture);
 
+  // Keyboard rotation where the canvas is focusable (tabindex="0"):
+  // arrows turn the pair, Home returns to the current stage's resting yaw.
+  const onKeyDown = (e) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      targetRot += 0.28;
+      velocity = 0.03;
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      targetRot -= 0.28;
+      velocity = -0.03;
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      targetRot = stageRot;
+      velocity = 0;
+    }
+  };
+  canvas.addEventListener("keydown", onKeyDown);
+
+  let resizeObserver = null;
   if ("ResizeObserver" in window) {
-    new ResizeObserver(resize).observe(canvas);
+    resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
   } else {
     window.addEventListener("resize", resize);
   }
 
+  let intersectionObserver = null;
   if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
+    intersectionObserver = new IntersectionObserver(
       (entries) => {
         visible = entries[0].isIntersecting;
         if (visible) start();
@@ -322,13 +324,14 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
       },
       { root: document.getElementById("instruct-main-container"), threshold: 0.05 },
     );
-    io.observe(canvas);
+    intersectionObserver.observe(canvas);
   }
 
-  document.addEventListener("visibilitychange", () => {
+  const onVisibility = () => {
     if (document.hidden) stop();
     else start();
-  });
+  };
+  document.addEventListener("visibilitychange", onVisibility);
 
   resize();
   start();
@@ -339,10 +342,23 @@ export function initToothArch(canvas, { url, onReady, onError } = {}) {
     setProgress,
     resize,
     dispose() {
+      if (disposed) return;
+      disposed = true;
       stop();
-      solids[0]?.geometry.dispose();
+      resizeObserver?.disconnect();
+      intersectionObserver?.disconnect();
+      window.removeEventListener("resize", resize);
+      canvas.removeEventListener("pointerdown", onPointerDown);
+      canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerup", endDrag);
+      canvas.removeEventListener("pointercancel", endDrag);
+      canvas.removeEventListener("lostpointercapture", onLostCapture);
+      canvas.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("visibilitychange", onVisibility);
       solidMat.dispose();
       wireMat.dispose();
+      // The geometry is shared via the scan-geometry cache and must outlive
+      // this viewer, so it is deliberately not disposed here.
       renderer.dispose();
     },
   };

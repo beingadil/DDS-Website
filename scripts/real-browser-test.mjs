@@ -6,19 +6,31 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { SERVICES, GALLERY_CASES } from "../src/data/site.js";
 
 const BASE = process.argv[2] || "http://127.0.0.1:4173";
 // Vite dev serves the HTML without the build-time prerender; production must have it.
 const EXPECT_PRERENDER = !/:(5173)\b/.test(BASE);
-const PORT = 9333;
-const EDGE_PATHS = [
+const PORT = Number(process.env.CDP_PORT || 9333);
+// Browser discovery: CHROME_PATH/CHROME_BIN win, then platform defaults
+// (Windows Edge/Chrome, Linux chromium/google-chrome, macOS apps) so the
+// suite runs unchanged on a developer machine and in CI.
+const BROWSER_CANDIDATES = [
+  process.env.CHROME_PATH,
+  process.env.CHROME_BIN,
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
   "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-];
-const browserPath = EDGE_PATHS.find((p) => existsSync(p));
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium",
+  "/usr/bin/chromium-browser",
+  "/opt/google/chrome/chrome",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+].filter(Boolean);
+const browserPath = BROWSER_CANDIDATES.find((p) => existsSync(p));
 if (!browserPath) {
-  console.error("No Edge or Chrome binary found.");
+  console.error("No Chrome/Chromium/Edge binary found. Install Chrome or set CHROME_PATH to its executable.");
   process.exit(1);
 }
 
@@ -275,7 +287,8 @@ await sleep(250);
 const svcVisible = await evaluate(
   `JSON.stringify([...document.querySelectorAll('.service-card')].filter(c => !c.classList.contains('hidden')).length)`,
 );
-check("services filter shows only aligner cards", Number(svcVisible) === 2, `visible=${svcVisible}`);
+const alignerCount = SERVICES.filter((s) => s.group === "aligners").length;
+check("services filter shows only aligner cards", Number(svcVisible) === alignerCount, `visible=${svcVisible} expected=${alignerCount}`);
 
 // 3. Gallery filters + lightbox.
 await goto("/gallery.html");
@@ -284,7 +297,8 @@ await sleep(250);
 const galVisible = await evaluate(
   `JSON.stringify([...document.querySelectorAll('.gallery-card')].filter(c => !c.classList.contains('hidden')).length)`,
 );
-check("gallery filter shows only crown cases", Number(galVisible) === 2, `visible=${galVisible}`);
+const crownCount = GALLERY_CASES.filter((c) => c.tag === "crowns").length;
+check("gallery filter shows only crown cases", Number(galVisible) === crownCount, `visible=${galVisible} expected=${crownCount}`);
 await evaluate("document.querySelector('.gallery-card:not(.hidden)').click()");
 await sleep(400);
 const lightbox = await evaluate(

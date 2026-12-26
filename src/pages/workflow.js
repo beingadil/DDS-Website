@@ -1,4 +1,5 @@
 import { icon } from "../icons.js";
+import { escapeHtml } from "../util.js";
 import { ctaBandHTML, pageHeroHTML } from "../shell.js";
 import { WORKFLOW_STEPS, WORKFLOW_CHECKLIST, FAQS, waLink, asset, img } from "../data/site.js";
 
@@ -31,7 +32,7 @@ function viewerHTML() {
       <p data-wf-caption class="mt-4 text-sm text-neutral-500"></p>
     </div>
     <div class="relative h-[400px] overflow-hidden rounded-7 bg-gradient-to-b from-brand-50 to-brand-100 md:h-[520px]">
-      <canvas id="workflow-arch" class="arch-canvas absolute inset-0" aria-label="Interactive 3D scan of real upper and lower dental arches — pick a step or drag to rotate"></canvas>
+      <canvas id="workflow-arch" class="arch-canvas absolute inset-0" tabindex="0" aria-label="Interactive 3D scan of real upper and lower dental arches — pick a step, drag, or use the left and right arrow keys to rotate"></canvas>
       <img id="workflow-arch-fallback" alt="Digital dental arch model" class="absolute inset-0 h-full w-full object-cover" src="${img("cad/all-on-6-design.jpeg")}">
       <div class="pointer-events-none absolute left-5 top-5 flex items-center gap-2 rounded-6 bg-white/80 px-3 py-2 ring-1 ring-white/70 backdrop-blur">
         ${icon("cube-transparent", 16, "#0078F0")}<span class="font-sf-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-600">Real 3D scan</span>
@@ -56,6 +57,16 @@ function initWorkflow3D() {
   canvas.style.display = "none";
 
   let arch = null;
+  // Free the WebGL renderer/context on real navigation away. Skipped when
+  // the page enters the back/forward cache (persisted), where the viewer
+  // must survive for the restore.
+  window.addEventListener(
+    "pagehide",
+    (e) => {
+      if (!e.persisted) arch?.dispose?.();
+    },
+    { once: true },
+  );
   let stageId = VIEWER_STAGES[0].id;
 
   function setStage(id) {
@@ -119,10 +130,10 @@ export function faqHTML(items) {
       .map(
         (f, i) => `<details class="faq-item reveal rounded-6 border-1 border-neutral-250 bg-neutral-0 px-5 py-4" ${i === 0 ? "open" : ""}>
           <summary class="flex items-center justify-between gap-4 text-base font-medium text-neutral-800">
-            <span>${f.q}</span>
+            <span>${escapeHtml(f.q)}</span>
             <span class="faq-plus flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50">${icon("plus", 16, "#0078F0")}</span>
           </summary>
-          <p class="pt-3 text-body text-neutral-500">${f.a}</p>
+          <p class="pt-3 text-body text-neutral-500">${escapeHtml(f.a)}</p>
         </details>`,
       )
       .join("")}

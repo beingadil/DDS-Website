@@ -38,7 +38,8 @@ export function initCookie() {
       button.addEventListener("click", () => {
         try {
           localStorage.setItem(STORAGE_KEY, button.dataset.cookieChoice);
-          document.cookie = `dds_cookie_consent=${button.dataset.cookieChoice}; path=/; max-age=31536000; samesite=lax`;
+          const secure = location.protocol === "https:" ? "; secure" : "";
+          document.cookie = `dds_cookie_consent=${button.dataset.cookieChoice}; path=/; max-age=31536000; SameSite=Lax${secure}`;
         } catch {
           /* storage can be blocked; the banner still closes */
         }
