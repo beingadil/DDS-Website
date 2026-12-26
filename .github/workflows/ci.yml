@@ -30,9 +30,6 @@ jobs:
     name: Real-browser test (informational)
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Informational until it has been verified green on a hosted runner;
-    # the script itself exits non-zero on failures and prints every check.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
