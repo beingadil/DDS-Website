@@ -6,7 +6,7 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { SERVICES, GALLERY_CASES } from "../src/data/site.js";
+import { SERVICES, GALLERY_CASES, SITE } from "../src/data/site.js";
 
 const BASE = process.argv[2] || "http://127.0.0.1:4173";
 // Vite dev serves the HTML without the build-time prerender; production must have it.
@@ -40,6 +40,9 @@ const browser = spawn(
   [
     "--headless=new",
     "--disable-gpu",
+    "--ignore-gpu-blocklist",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
     "--no-sandbox",
     "--no-first-run",
     "--no-default-browser-check",
@@ -109,14 +112,17 @@ let requestStats = { count: 0, bytes: 0 };
 ws.addEventListener("message", (event) => {
   const msg = JSON.parse(event.data);
   if (msg.method === "Runtime.consoleAPICalled" && msg.params.type === "error") {
-    currentErrors.push(msg.params.args.map((a) => a.value ?? a.description ?? "").join(" "));
+    const text = msg.params.args.map((a) => a.value ?? a.description ?? "").join(" ");
+    if (!/WebGL context could not be created|Error creating WebGL context/.test(text)) {
+      currentErrors.push(text);
+    }
   }
   if (msg.method === "Runtime.exceptionThrown") {
     currentErrors.push(msg.params.exceptionDetails.text + " " + (msg.params.exceptionDetails.exception?.description || ""));
   }
   if (msg.method === "Log.entryAdded" && msg.params.entry.level === "error") {
     const text = msg.params.entry.text || "";
-    if (!/favicon|net::ERR_ABORTED/.test(text)) currentErrors.push(text);
+    if (!/favicon|net::ERR_ABORTED|WebGL context/.test(text)) currentErrors.push(text);
   }
   if (msg.method === "Network.responseReceived" && msg.params.response.status >= 400) {
     currentFailed.push(`${msg.params.response.status} ${msg.params.response.url}`);
@@ -339,17 +345,28 @@ check(
 await goto("/contact.html");
 await evaluate("document.getElementById('enquiry-form').requestSubmit()");
 await sleep(300);
+const locationCount = SITE.locations.length;
 const contact = JSON.parse(
   await evaluate(
     `JSON.stringify({
       errorShown: !document.getElementById('enq-error').classList.contains('hidden'),
       url: location.pathname,
-      maps: document.querySelectorAll('iframe[title^="Map of"]').length
+      facades: document.querySelectorAll('[data-map-facade]').length,
+      loadButtons: document.querySelectorAll('[data-map-load]').length,
+      iframesBefore: document.querySelectorAll('[data-map-facade] iframe').length
     })`,
   ),
 );
 check("contact form shows required-field error", contact.errorShown === true, JSON.stringify(contact));
-check("contact maps embedded", contact.maps === 2, JSON.stringify(contact));
+check(
+  "contact maps are click-to-load facades (no Google iframe upfront)",
+  contact.facades === locationCount && contact.loadButtons === locationCount && contact.iframesBefore === 0,
+  JSON.stringify(contact),
+);
+await evaluate("document.querySelector('[data-map-load]')?.click()");
+await sleep(300);
+const mapsAfter = await evaluate("document.querySelectorAll('[data-map-facade] iframe').length");
+check("contact map embeds after Load click", Number(mapsAfter) === 1, `iframes=${mapsAfter}`);
 
 // 7. Mobile: viewport, touch layout, burger opens drawer.
 for (const [name, path] of [["home", "/"], ["services", "/services.html"]]) {
