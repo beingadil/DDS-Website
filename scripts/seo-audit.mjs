@@ -4,9 +4,11 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const BASE = "https://digital-dental-solution.vercel.app";
+import { PAGES as PAGE_MANIFEST, SITE_ORIGIN } from "./pages.mjs";
+
+const BASE = SITE_ORIGIN;
 const LIVE = process.argv[2] || "";
-const PAGES = ["index.html", "services.html", "gallery.html", "workflow.html", "faq.html", "contact.html"];
+const PAGES = PAGE_MANIFEST.map((p) => p.file);
 const failures = [];
 
 const attr = (html, re) => (html.match(re) || [])[1] || "";

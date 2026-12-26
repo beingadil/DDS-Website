@@ -17,7 +17,7 @@ function cardHTML(u) {
       <div data-label class="pointer-events-none absolute inset-0 z-20 flex flex-col justify-end pb-4" style="transform: translateY(0); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)">
         <p data-label-text class="px-5 text-[26px] font-ivy-pesto leading-[1.1] text-neutral-900">${escapeHtml(u.label)}</p>
       </div>
-      <div data-prompt class="pointer-events-none absolute bottom-2 left-2 right-2 z-30 mix-blend-luminosity" style="opacity:0; transform: translateY(10px); transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s">
+      <div data-prompt inert class="pointer-events-none absolute bottom-2 left-2 right-2 z-30 mix-blend-luminosity" style="opacity:0; transform: translateY(10px); transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s">
         <div class="pointer-events-auto flex flex-col gap-3 rounded-7 bg-neutral-0/70 p-3 backdrop-blur-xs">
           <p class="font-satoshi text-t3 font-medium text-neutral-600 max-md:text-base">${escapeHtml(u.prompt)}</p>
           <div class="flex items-center gap-2">
@@ -57,6 +57,7 @@ export function initFluent() {
   let autoTimer = null;
   let hoverTimer = null;
   let inView = false;
+  let videoIO = null;
 
   const parts = cards.map((card) => ({
     card,
@@ -101,11 +102,15 @@ export function initFluent() {
     label.classList.toggle("mix-blend-luminosity", active);
 
     if (active) {
+      prompt.inert = false;
       prompt.style.opacity = "1";
       prompt.style.transform = "translateY(0)";
       prompt.style.transitionDelay = isSmall ? "0s, 0s" : "0.4s, 0.4s";
       prompt.style.transitionDuration = isSmall ? "0s, 0s" : "0.3s, 0.3s";
     } else {
+      // Inert removes the hidden prompt links from tab order and AT,
+      // instead of leaving invisible-but-focusable controls behind.
+      prompt.inert = true;
       prompt.style.opacity = "0";
       prompt.style.transform = "translateY(10px)";
       prompt.style.transitionDelay = isSmall ? "0s, 0s" : "0.1s, 0.1s";
@@ -138,7 +143,24 @@ export function initFluent() {
       else stylePart(part, part.card.dataset.usecase === cards[current].dataset.usecase);
     });
     if (isSmall) {
-      parts.forEach((part) => ensureVideo(part, part.card.dataset.usecase));
+      // Phones used to download every case video up front. Load each video
+      // only as its card approaches the viewport (the first frame then
+      // acts as the poster), instead of all of them on section layout.
+      if (!videoIO && "IntersectionObserver" in window) {
+        videoIO = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              const part = parts.find((p) => p.card === e.target);
+              if (part) ensureVideo(part, part.card.dataset.usecase);
+              videoIO.unobserve(e.target);
+            }
+          },
+          { root: document.getElementById("instruct-main-container"), rootMargin: "600px 0px" },
+        );
+      }
+      if (videoIO) parts.forEach((part) => videoIO.observe(part.card));
+      else parts.forEach((part) => ensureVideo(part, part.card.dataset.usecase));
     } else {
       playOnly(cards[current].dataset.usecase);
     }
@@ -164,6 +186,11 @@ export function initFluent() {
 
   parts.forEach((part, idx) => {
     const id = part.card.dataset.usecase;
+    part.card.tabIndex = 0;
+    part.card.addEventListener("focusin", () => activate(id));
+    part.card.addEventListener("focusout", (e) => {
+      if (!part.card.contains(e.relatedTarget)) restartAuto();
+    });
     part.card.addEventListener("mouseenter", () => {
       if (isSmall) return;
       clearTimeout(hoverTimer);

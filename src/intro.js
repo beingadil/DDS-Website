@@ -2,7 +2,8 @@
 // away to reveal the site - or, on the home hero, the logo's ring expands onto
 // the 3D arch and hands the stage over to it (composite handoff).
 // - Once per session (sessionStorage); force with ?intro=1
-// - Click / Enter / Space / Escape skips
+// - Click / Escape skips (Enter/Space left alone so they can't also
+//   activate whatever sits behind the overlay)
 // - Reduced motion gets a short, non-moving variant
 import { img } from "./data/site.js";
 
@@ -20,9 +21,13 @@ const rectStyle = (r) => ({
 });
 
 export function initIntro({ lenis } = {}) {
+  const clearGate = () => document.documentElement.classList.remove("intro-pending");
   const force = new URLSearchParams(window.location.search).has("intro");
   try {
-    if (sessionStorage.getItem(STORAGE_KEY) === "1" && !force) return false;
+    if (sessionStorage.getItem(STORAGE_KEY) === "1" && !force) {
+      clearGate();
+      return false;
+    }
   } catch {}
 
   let el;
@@ -40,12 +45,14 @@ export function initIntro({ lenis } = {}) {
     </div>
     <span class="site-intro-ring" aria-hidden="true"></span>`;
     document.body.appendChild(el);
+    clearGate();
     document.documentElement.classList.add("intro-open");
     // The handoff opens the page behind the ring instead of un-clipping it.
     if (document.getElementById("hero-glass")) document.documentElement.classList.add("intro-handoff");
     lenis?.stop();
   } catch (e) {
     console.error("intro create failed", e);
+    clearGate();
     return false;
   }
 
@@ -54,6 +61,7 @@ export function initIntro({ lenis } = {}) {
     if (done) return;
     done = true;
     // Let heavy background work (the hero 3D scene) start now that the intro is leaving.
+    window.removeEventListener("keydown", onIntroKey);
     window.dispatchEvent(new Event("dds:intro-finish"));
     try {
       sessionStorage.setItem(STORAGE_KEY, "1");
@@ -82,16 +90,14 @@ export function initIntro({ lenis } = {}) {
     window.clearTimeout(timer);
     finish();
   });
-  window.addEventListener(
-    "keydown",
-    (e) => {
-      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
-        window.clearTimeout(timer);
-        finish();
-      }
-    },
-    { once: true },
-  );
+  const onIntroKey = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      window.clearTimeout(timer);
+      finish();
+    }
+  };
+  window.addEventListener("keydown", onIntroKey);
   return true;
 }
 

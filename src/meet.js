@@ -38,7 +38,7 @@ function scanCardHTML() {
     <div class="relative flex h-[780px] w-[821px] max-w-full items-center justify-center overflow-hidden rounded-8 bg-gradient-to-b from-brand-50 to-brand-100 max-md:h-[560px]">
       <div class="pointer-events-none absolute inset-x-0 top-0 z-10 h-44 bg-gradient-to-b from-white/80 to-transparent"></div>
       <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44 bg-gradient-to-t from-white/60 to-transparent"></div>
-      <canvas id="arch-canvas" class="arch-canvas absolute inset-0 z-[5] hidden" aria-label="Interactive 3D scan of real upper and lower dental arches — drag to rotate"></canvas>
+      <canvas id="arch-canvas" class="arch-canvas absolute inset-0 z-[5] hidden" tabindex="0" aria-label="Interactive 3D scan of real upper and lower dental arches — drag, or use the left and right arrow keys, to rotate"></canvas>
       <img id="arch-fallback" alt="Digital dental arch model" class="absolute inset-0 h-full w-full object-cover" src="${img("cad/all-on-6-design.jpeg")}">
       <div class="pointer-events-none absolute left-5 top-5 z-20 flex items-center gap-2 rounded-6 bg-white/80 px-3 py-2 ring-1 ring-white/70 backdrop-blur">
         ${icon("cube-transparent", 16, "#0078F0")}<span class="font-sf-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-600">Real-time 3D scan</span>
@@ -150,6 +150,16 @@ export function initMeet({ container }) {
   const canvas = document.getElementById("arch-canvas");
   const poster = document.getElementById("arch-fallback");
   let arch = null;
+  // Free the WebGL renderer/context on real navigation away. Skipped when
+  // the page enters the back/forward cache (persisted), where the viewer
+  // must survive for the restore.
+  window.addEventListener(
+    "pagehide",
+    (e) => {
+      if (!e.persisted) arch?.dispose?.();
+    },
+    { once: true },
+  );
   function showPoster() {
     canvas?.classList.add("hidden");
     poster?.classList.remove("hidden");

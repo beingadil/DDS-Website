@@ -1,7 +1,7 @@
 import { icon } from "./icons.js";
 import { logoHTML } from "./brand.js";
 import { whatsappGlyph } from "./whatsapp.js";
-import { SITE, SERVICES, waLink, WHATSAPP_DEFAULT_MESSAGE } from "./data/site.js";
+import { NAV_LINKS, SITE, SERVICES, waLink, WHATSAPP_DEFAULT_MESSAGE } from "./data/site.js";
 
 const HEADER_STATE_AT = 28;
 
@@ -11,14 +11,39 @@ function brandIcon(name) {
 }
 
 export function headerHTML() {
-  // The bar itself is a React island (header.jsx) built from Astryx
-  // components; this keeps the skip link and the fixed nav shell. The <nav>
-  // wraps the header so Astryx's mega menu can anchor its panel to the bar.
+  // Progressive enhancement: a complete static nav (logo, page links,
+  // WhatsApp CTA) is prerendered into #site-header so navigation works
+  // before — and even if — the React island (header.jsx, Astryx) never
+  // loads. When React mounts it replaces this fallback wholesale
+  // (createRoot.render). The <nav> wraps the header so Astryx's mega menu
+  // can anchor its panel to the bar.
+  const fallbackLinks = NAV_LINKS.map(
+    (l) =>
+      `<li><a class="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-neutral-800 transition-colors hover:bg-white/70 hover:text-neutral-950" href="${l.href}">${l.label}</a></li>`,
+  ).join("");
   return `<a href="#page-main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Skip to content</a>
   <nav aria-label="Main" class="pointer-events-none fixed top-0 left-0 z-99 flex w-full justify-center px-5 sm:px-8 lg:px-10 xl:px-16 FadeOpacityIn">
-    <header id="site-header" data-state="top" data-refract class="pointer-events-auto"></header>
+    <header id="site-header" data-state="top" data-refract class="pointer-events-auto">
+      <div class="header-row flex items-center justify-between gap-3" data-header-fallback>
+        <a href="/" class="header-logo shrink-0" aria-label="${SITE.name} home">${logoHTML({ size: 36 })}</a>
+        <ul class="nav-capsule flex min-w-0 items-center justify-center gap-1 overflow-x-auto" aria-label="Site pages">
+          ${fallbackLinks}
+        </ul>
+        <a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" class="lg-btn lg-btn--plain inline-flex shrink-0 items-center gap-2 px-4 py-2.5 text-sm font-medium" aria-label="Chat with us on WhatsApp">${whatsappGlyph(18)}<span class="hidden sm:inline">WhatsApp</span></a>
+      </div>
+    </header>
   </nav>`;
 }
+
+// Footer "Services" column: fixed shortlist resolved against SERVICES.
+export const QUICK_SERVICE_IDS = [
+  "clear-aligner-planning",
+  "clear-aligner-manufacturing",
+  "zirconia-crowns",
+  "veneers",
+  "implant-planning",
+  "home-intraoral-scan",
+];
 
 export function footerHTML() {
   const company = [
@@ -29,9 +54,7 @@ export function footerHTML() {
     { label: "FAQ", href: "/faq.html" },
     { label: "Contact", href: "/contact.html" },
   ];
-  const quickServices = ["clear-aligner-planning", "clear-aligner-manufacturing", "zirconia-crowns", "veneers", "implant-planning", "home-intraoral-scan"]
-    .map((id) => SERVICES.find((s) => s.id === id))
-    .filter(Boolean);
+  const quickServices = QUICK_SERVICE_IDS.map((id) => SERVICES.find((s) => s.id === id)).filter(Boolean);
 
   return `<footer class="flex flex-col border-t border-neutral-200 bg-neutral-50 text-neutral-900">
     <div class="md:py-14 py-8">
@@ -79,7 +102,7 @@ export function footerHTML() {
     </div>
     <div class="flex gap-6 border-t border-neutral-200 py-6">
       <div class="flex gap-6 w-full max-w-6xl mx-auto md:justify-between justify-center items-center px-4 max-md:flex-wrap">
-        <p class="text-sm text-neutral-500">© 2026 ${SITE.name}. All rights reserved.</p>
+        <p class="text-sm text-neutral-500">© ${new Date().getFullYear()} ${SITE.name}. All rights reserved.</p>
         <button id="cookie-settings-button" class="text-sm text-neutral-600 cursor-pointer hover:text-neutral-900 transition-colors">Cookie Settings</button>
       </div>
     </div>
@@ -145,16 +168,26 @@ export function pageHeroHTML({ eyebrow, title, subtitle }) {
 }
 
 export function renderShell() {
+  // The <noscript> style undoes the JS-driven reveal hiding (.reveal starts
+  // at opacity 0 in CSS) so the prerendered content stays readable with
+  // JavaScript disabled or failed.
   return `${headerHTML()}
     <main id="page-main" tabindex="-1" class="flex min-h-[90vh] flex-col pt-[58px] outline-none md:pt-[70px]"></main>
     ${footerHTML()}
-    ${floatHTML()}`;
+    ${floatHTML()}
+    <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>`;
 }
 
 /* ------------------------------------------------------------------------- */
 
 export function initShell({ container, lenis }) {
   const header = document.getElementById("site-header");
+
+  // Mark the current page in the static nav fallback (the React island
+  // sets its own current-page state when it mounts).
+  header?.querySelectorAll("[data-header-fallback] ul a[href]").forEach((a) => {
+    if (a.getAttribute("href") === location.pathname) a.setAttribute("aria-current", "page");
+  });
 
   /* ---------- Full-width header at the top, compact floating bar after scroll ---------- */
   let headerState = header.dataset.state || "top";
@@ -170,7 +203,15 @@ export function initShell({ container, lenis }) {
 
   /* ---------- Highlight a service card when arriving with a #hash ---------- */
   if (location.hash) {
-    const target = document.querySelector(location.hash);
+    // getElementById + try/catch: querySelector(location.hash) throws on
+    // hashes that are not valid CSS identifiers (e.g. "#123"), which used
+    // to abort the rest of boot. decodeURIComponent can also throw on "%".
+    let target = null;
+    try {
+      target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    } catch {
+      target = null;
+    }
     if (target) {
       setTimeout(() => {
         lenis.scrollTo(target, { offset: -90, duration: 1.2 });

@@ -1,8 +1,7 @@
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { webglQuality } from "./quality.js";
+import { loadScanGeometry } from "./scan-geometry.js";
 
 // Home hero centrepiece: the real upper-arch dental scan (NIH 3D Print Exchange
 // entry 3DPX-003002, public domain — the same mesh as the "Scan" step) shown in
@@ -194,6 +193,7 @@ export function initGlassArch(canvas, { url, onError, onReady, getProgress } = {
   let heightRatio = 0.4;
   // Interaction: hover lift/highlight, click-to-focus dolly, drag-to-turn.
   let hovering = false;
+  let disposed = false;
   let hoverT = 0;
   let focusT = 0;
   let focusTarget = 0;
@@ -205,20 +205,19 @@ export function initGlassArch(canvas, { url, onError, onReady, getProgress } = {
   /* Pointer parallax: the pair leans toward the cursor. */
   let pointerX = 0;
   let pointerY = 0;
-  window.addEventListener(
-    "pointermove",
-    (e) => {
-      pointerX = (e.clientX / window.innerWidth) * 2 - 1;
-      pointerY = (e.clientY / window.innerHeight) * 2 - 1;
-    },
-    { passive: true },
-  );
-  canvas.addEventListener("pointerenter", () => {
+  const onParallaxMove = (e) => {
+    pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+    pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+  };
+  window.addEventListener("pointermove", onParallaxMove, { passive: true });
+  const onHoverEnter = () => {
     hovering = true;
-  });
-  canvas.addEventListener("pointerleave", () => {
+  };
+  const onHoverLeave = () => {
     hovering = false;
-  });
+  };
+  canvas.addEventListener("pointerenter", onHoverEnter);
+  canvas.addEventListener("pointerleave", onHoverLeave);
 
   function resize() {
     const w = canvas.clientWidth || 1;
@@ -244,38 +243,10 @@ export function initGlassArch(canvas, { url, onError, onReady, getProgress } = {
     if (!running) renderer.render(scene, camera);
   }
 
-  /* ---------- Load the real scan mesh ---------- */
-  new GLTFLoader().load(
-    url,
-    (gltf) => {
-      let source = null;
-      gltf.scene.traverse((obj) => {
-        if (obj.isMesh && !source) source = obj;
-      });
-      if (!source) {
-        onError?.(new Error("The scan model has no mesh."));
-        return;
-      }
-      let geom = source.geometry;
-      geom.computeBoundingBox();
-      const box = geom.boundingBox;
-      const center = box.getCenter(new THREE.Vector3());
-      const size = box.getSize(new THREE.Vector3());
-      // Scans often export as triangle soup; weld split vertices so the
-      // shared normals shade the surface smoothly instead of faceted.
-      if (!geom.index) {
-        const tolerance = Math.max(size.x, size.y, size.z) * 1e-5;
-        geom = mergeVertices(geom, tolerance);
-      }
-      geom.computeVertexNormals();
-      const scale = 1 / Math.max(size.x, size.y, size.z);
-      geom.translate(-center.x, -center.y, -center.z);
-      geom.scale(scale, scale, scale);
-
-      const archWidth = size.x * scale; // left to right
-      const archDepth = size.y * scale; // front to back
-      const archHeight = size.z * scale; // crown height (occlusal axis)
-
+  /* ---------- Load the real scan mesh (shared + normalized; see scan-geometry.js) ---------- */
+  loadScanGeometry(url, {
+    onReady: (geom, { archWidth, archDepth, archHeight }) => {
+      if (disposed) return;
       // Stack the real scan twice, crowns facing each other:
       //  - upper arch above: occlusal surface turned down, front teeth
       //    toward the camera;
@@ -308,12 +279,11 @@ export function initGlassArch(canvas, { url, onError, onReady, getProgress } = {
       resize();
       onReady?.();
     },
-    undefined,
-    (error) => {
+    onError: (error) => {
       console.warn("The hero 3D scan could not be loaded.", error);
       onError?.(error);
     },
-  );
+  });
 
   function frame(time) {
     rafId = requestAnimationFrame(frame);
@@ -362,51 +332,101 @@ export function initGlassArch(canvas, { url, onError, onReady, getProgress } = {
     cancelAnimationFrame(rafId);
   }
 
-  canvas.addEventListener("pointerdown", (e) => {
+  const onCanvasPointerDown = (e) => {
     if (e.button !== 0) return;
     dragging = true;
     lastX = e.clientX;
     pressMoved = 0;
     velocity = 0;
-  });
-  window.addEventListener("pointermove", (e) => {
+  };
+  canvas.addEventListener("pointerdown", onCanvasPointerDown);
+  const onDragMove = (e) => {
     if (!dragging) return;
     const dx = e.clientX - lastX;
     lastX = e.clientX;
     pressMoved += Math.abs(dx);
     targetYaw += dx * 0.008;
     velocity = dx * 0.008;
-  });
-  window.addEventListener("pointerup", () => {
+  };
+  window.addEventListener("pointermove", onDragMove);
+  const onPointerUp = () => {
     // A press that barely moved is a click: toggle the focus presentation.
     if (dragging && pressMoved < 6) {
       focusTarget = focusTarget ? 0 : 1;
       document.querySelector(".hero-stage")?.classList.toggle("arch-focus", focusTarget === 1);
     }
     dragging = false;
-  });
-  window.addEventListener("pointercancel", () => {
+  };
+  window.addEventListener("pointerup", onPointerUp);
+  const onPointerCancel = () => {
     dragging = false;
-  });
+  };
+  window.addEventListener("pointercancel", onPointerCancel);
 
-  new ResizeObserver(resize).observe(canvas);
+  // Keyboard rotation (the hero canvas is tabindex="0"): arrows turn the
+  // arches, Home returns to the front view.
+  const onKeyDown = (e) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      targetYaw += 0.28;
+      velocity = 0.03;
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      targetYaw -= 0.28;
+      velocity = -0.03;
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      targetYaw = BASE_YAW;
+      velocity = 0;
+    }
+  };
+  canvas.addEventListener("keydown", onKeyDown);
 
-  new IntersectionObserver(
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(canvas);
+
+  const intersectionObserver = new IntersectionObserver(
     (entries) => {
       visible = entries[0].isIntersecting;
       if (visible) start();
       else stop();
     },
     { threshold: 0.04 },
-  ).observe(canvas);
+  );
+  intersectionObserver.observe(canvas);
 
-  document.addEventListener("visibilitychange", () => {
+  const onVisibility = () => {
     if (document.hidden) stop();
     else start();
-  });
+  };
+  document.addEventListener("visibilitychange", onVisibility);
 
   resize();
   start();
 
-  return { setLook };
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    stop();
+    resizeObserver.disconnect();
+    intersectionObserver.disconnect();
+    window.removeEventListener("pointermove", onParallaxMove);
+    window.removeEventListener("pointermove", onDragMove);
+    window.removeEventListener("pointerup", onPointerUp);
+    window.removeEventListener("pointercancel", onPointerCancel);
+    canvas.removeEventListener("pointerdown", onCanvasPointerDown);
+    canvas.removeEventListener("pointerenter", onHoverEnter);
+    canvas.removeEventListener("pointerleave", onHoverLeave);
+    canvas.removeEventListener("keydown", onKeyDown);
+    document.removeEventListener("visibilitychange", onVisibility);
+    scene.environment?.dispose();
+    glow.material.map?.dispose();
+    glow.material.dispose();
+    glassMat.dispose();
+    // The scan geometry is shared via the scan-geometry cache and must
+    // outlive this viewer, so it is deliberately not disposed here.
+    renderer.dispose();
+  }
+
+  return { setLook, dispose };
 }

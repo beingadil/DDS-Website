@@ -6,14 +6,7 @@ import { resolve } from "node:path";
 
 const root = process.cwd();
 
-const PAGES = [
-  ["index.html", "/src/pages/home.js"],
-  ["services.html", "/src/pages/services.js"],
-  ["gallery.html", "/src/pages/gallery.js"],
-  ["workflow.html", "/src/pages/workflow.js"],
-  ["faq.html", "/src/pages/faq.js"],
-  ["contact.html", "/src/pages/contact.js"],
-];
+import { PAGES } from "./pages.mjs";
 
 const APP_SLOT = /<div id="app" class="relative flex min-h-screen w-full flex-col"><\/div>/;
 
@@ -29,7 +22,7 @@ try {
   const { renderShell } = await server.ssrLoadModule("/src/shell.js");
   const shell = renderShell();
 
-  for (const [file, modulePath] of PAGES) {
+  for (const { file, module: modulePath } of PAGES) {
     const page = await server.ssrLoadModule(modulePath);
     const content = page.render();
     const full = shell.replace(/(<main id="page-main"[^>]*>)(<\/main>)/, (match, open, close) =>
