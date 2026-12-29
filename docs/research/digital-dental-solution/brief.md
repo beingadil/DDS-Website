@@ -1,3 +1,5 @@
+> **Superseded (2026-12-26):** this research brief predates the React header / three.js implementation. For the current site architecture and commands, see the root `README.md`.
+
 # Digital Dental Solution — website brief
 
 A multi-page website for **Digital Dental Solution**, a digital dental lab in Gujranwala, Pakistan.

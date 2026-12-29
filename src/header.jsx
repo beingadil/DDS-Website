@@ -1,3 +1,4 @@
+import "@astryxdesign/core/astryx.css";
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
@@ -29,6 +30,7 @@ const PAGE_HREF = {
   services: "/services.html",
   gallery: "/gallery.html",
   workflow: "/workflow.html",
+  faq: "/faq.html",
   contact: "/contact.html",
 };
 
@@ -37,7 +39,10 @@ const SERVICE_GROUPS_MENU = SERVICE_GROUPS.filter((group) => group.id !== "all")
 /** Astryx icon slots take nodes, so the site's inline SVG strings are wrapped
  * once here instead of duplicating the markup at every call site. */
 function Glyph({ markup, className }) {
-  return <span className={className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: markup }} />;
+  // Defence in depth: only our own generated <svg>/<img>/<span> markup may
+  // ever reach dangerouslySetInnerHTML; anything else renders nothing.
+  const safe = typeof markup === "string" && /^<(svg|img|span)[\s>]/.test(markup) ? markup : "";
+  return <span className={className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: safe }} />;
 }
 
 function ServiceGroup({ group }) {
@@ -175,6 +180,7 @@ function Header({ page, lenis }) {
             <SideNavItem label="Services" href="/services.html" isSelected={page === "services"} onClick={() => setMenuOpen(false)} />
             <SideNavItem label="Gallery" href="/gallery.html" isSelected={page === "gallery"} onClick={() => setMenuOpen(false)} />
             <SideNavItem label="Workflow" href="/workflow.html" isSelected={page === "workflow"} onClick={() => setMenuOpen(false)} />
+            <SideNavItem label="FAQ" href="/faq.html" isSelected={page === "faq"} onClick={() => setMenuOpen(false)} />
             <SideNavItem label="Contact" href="/contact.html" isSelected={page === "contact"} onClick={() => setMenuOpen(false)} />
           </SideNavSection>
 

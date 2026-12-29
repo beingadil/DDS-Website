@@ -1,0 +1,12 @@
+Copyright (c) 2026 Digital Dental Solutions. All rights reserved.
+
+This codebase and its content (design, copy, images, 3D scan data and
+brand assets) are proprietary to Digital Dental Solutions, Gujranwala,
+Pakistan. No part of this repository may be copied, modified,
+distributed or used to create derivative works without prior written
+permission.
+
+Third-party components retain their own licenses — notably three.js,
+React, GSAP, Lenis and the Astryx design system — and the dental scan
+mesh derives from NIH 3D Print Exchange entry 3DPX-003002 (see
+src/three/glass-arch.js).
