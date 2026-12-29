@@ -4,6 +4,18 @@ import { faqHTML } from "./workflow.js";
 import { FAQ_SECTIONS } from "../data/site.js";
 
 export function render() {
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ_SECTIONS.flatMap((section) =>
+      section.items.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    ),
+  }).replace(/</g, "\\u003c");
+
   return `${pageHeroHTML({
     eyebrow: "FAQ",
     title: "Answers before you send a case.",
@@ -30,5 +42,6 @@ export function render() {
       ).join("")}
     </div>
   </section>
-  ${ctaBandHTML()}`;
+  ${ctaBandHTML()}
+  <script type="application/ld+json">${jsonLd}</script>`;
 }

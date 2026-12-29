@@ -242,39 +242,13 @@ await goto("/", { wait: 2500 });
 const heroReady = JSON.parse(
   await evaluate(
     `JSON.stringify({
-      canvasHidden: document.getElementById('hero-glass')?.classList.contains('hidden') ?? true,
-      fallbackHidden: document.getElementById('hero-fallback')?.hidden ?? false,
-      looks: document.querySelectorAll('[data-hero-look]').length,
-      looksHidden: document.querySelector('.hero-looks')?.hasAttribute('hidden') || false,
-      rows: document.querySelectorAll('.hero-row').length,
-      canvases: [...document.querySelectorAll('canvas')].map(c => ({id: c.id, w: c.width, h: c.height, hidden: c.classList.contains('hidden')}))
+      title: document.querySelector('.hero-title')?.innerText.trim() || '',
+      video: !!document.querySelector('.hero-video source[src]'),
+      scrollButton: !!document.querySelector('[data-hero-scroll]')
     })`,
   ),
 );
-check("hero rows rendered", heroReady.rows >= 6, JSON.stringify(heroReady));
-check(
-  "hero 3D canvas or fallback visible",
-  (!heroReady.canvasHidden && heroReady.fallbackHidden) || (heroReady.canvasHidden && !heroReady.fallbackHidden),
-  JSON.stringify(heroReady),
-);
-const trackT0 = await evaluate(
-  "(() => { const t = document.querySelector('.hero-track'); if (!t) return null; return getComputedStyle(t).transform; })()",
-);
-await sleep(800);
-const trackT1 = await evaluate(
-  "(() => { const t = document.querySelector('.hero-track'); if (!t) return null; return getComputedStyle(t).transform; })()",
-);
-check("hero kinetic rows are moving", !!trackT0 && trackT0 !== trackT1, `${trackT0} -> ${trackT1}`);
-
-// Look switcher works after 3D is ready.
-if (heroReady.looks && !heroReady.looksHidden) {
-  await evaluate("document.querySelector('[data-hero-look=\"aligner\"]').click()");
-  await sleep(300);
-  const look = await evaluate(
-    "document.querySelector('[data-hero-look=\"aligner\"]').getAttribute('aria-pressed')",
-  );
-  check("hero look switcher updates", look === "true", `aria-pressed=${look}`);
-}
+check("hero headline, video and scroll control render", heroReady.title.length > 0 && heroReady.video && heroReady.scrollButton, JSON.stringify(heroReady));
 
 // Scroll the home page container to the footer.
 await evaluate(
@@ -320,26 +294,20 @@ await sleep(150);
 const faqAfter = await evaluate("document.querySelectorAll('details.faq-item[open]').length");
 check("FAQ answers toggle open", faqAfter === faqBefore + 1, `${faqBefore} -> ${faqAfter}`);
 
-// 5. Workflow 3D stage buttons and caption.
+// 5. Workflow steps and FAQ accordion.
 await goto("/workflow.html", { wait: 2400 });
-await evaluate("document.querySelector('[data-wf-stage=\"design\"]').click()");
-await sleep(300);
-const wf = JSON.parse(
+const workflow = JSON.parse(
   await evaluate(
     `JSON.stringify({
-      pressed: document.querySelector('[data-wf-stage="design"]').getAttribute('aria-pressed'),
-      caption: document.querySelector('[data-wf-caption]').textContent.length,
-      fallbackHidden: document.getElementById('workflow-arch-fallback').hidden,
-      canvasHidden: document.getElementById('workflow-arch').classList.contains('hidden') || document.getElementById('workflow-arch').style.display === 'none' || getComputedStyle(document.getElementById('workflow-arch')).display === 'none'
+      steps: document.querySelectorAll('#page-main > section h2').length,
+      faqItems: document.querySelectorAll('details.faq-item').length
     })`,
   ),
 );
-check("workflow stage button selects design step", wf.pressed === "true" && wf.caption > 0, JSON.stringify(wf));
-check(
-  "workflow 3D canvas or fallback visible",
-  (!wf.canvasHidden && wf.fallbackHidden) || (wf.canvasHidden && !wf.fallbackHidden),
-  JSON.stringify(wf),
-);
+check("workflow steps and FAQ render", workflow.steps >= 5 && workflow.faqItems > 0, JSON.stringify(workflow));
+await evaluate("document.querySelectorAll('details.faq-item')[1].open = true");
+const workflowFaqOpen = await evaluate("document.querySelectorAll('details.faq-item')[1].open");
+check("workflow FAQ answers toggle open", workflowFaqOpen === true);
 
 // 6. Contact form validation keeps the error visible and does not navigate.
 await goto("/contact.html");

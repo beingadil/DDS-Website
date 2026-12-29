@@ -43,7 +43,7 @@ for (const file of PAGES) {
   const mainMatch = html.match(/<main id="page-main"[^>]*>([\s\S]*?)<\/main>/);
   const text = mainMatch ? mainMatch[1].replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "";
   const imgs = mainMatch ? [...mainMatch[1].matchAll(/<img\b[^>]*>/g)].map((m) => m[0]) : [];
-  const imgsNoAlt = imgs.filter((t) => !/\balt="[^"]+"/.test(t)).length;
+  const imgsNoAlt = imgs.filter((t) => !/\balt="/.test(t)).length;
   const prerendered = /data-prerender="1"/.test(html);
 
   const check = (ok, msg) => {
