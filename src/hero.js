@@ -1,260 +1,238 @@
-import { icon } from "./icons.js";
-import { asset, img, waLink } from "./data/site.js";
+// Home hero in the Aventura Dental Arts pattern:
+// Stage 1 — pale paper panel on the left, our milling film on the right, and a
+// three-line Instrument Serif headline ("Designed / in our lab. / Approved by
+// you.") centred over the split with a difference blend: ink on paper, light on
+// film. "Based in" sits bottom-left, a short note bottom-right, a round scroll
+// button top-right on the film.
+// Stage 2 — on scroll the headline lifts out, the panel slides away, the film
+// widens to full bleed and the second headline, copy, WhatsApp action and proof
+// rise in over a dark scrim.
+// On phones and under reduced motion the hero is a static stack.
+import { img, vid, waLink } from "./data/site.js";
 import { whatsappGlyph } from "./whatsapp.js";
-import { initGlassArch } from "./three/glass-arch.js";
+import { arrowNE, arrowR, scrollToY } from "./home/ui.js";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const START_CASE_MESSAGE =
   "Hello Digital Dental Solution, I would like to start a case. Here are the details:";
 
-// Full-bleed kinetic headline wall. Every phrase is existing site copy or a
-// real service of the lab, so the moving type stays factual. Rows alternate
-// direction; solid and outline rows alternate too. `speed` is px/s at desktop.
-const HERO_ROWS = [
-  {
-    dir: "left",
-    style: "solid",
-    speed: 96,
-    phrases: [
-      "Every smile starts with a design that fits.",
-      "Designed in one lab, approved by you.",
-      "Digital Dental Solution",
-    ],
-  },
-  {
-    dir: "right",
-    style: "outline",
-    speed: 88,
-    phrases: ["Clear Aligner Planning", "Implant Planning", "Clear Aligner Manufacturing"],
-  },
-  {
-    dir: "left",
-    style: "solid",
-    speed: 92,
-    phrases: ["Zirconia Crowns", "E-max Crowns", "Lithium Disilicate", "Veneers"],
-  },
-  {
-    dir: "right",
-    style: "outline",
-    speed: 86,
-    phrases: ["12-24h CAD turnaround", "~95% first-pass approval", "Gujranwala & Lahore"],
-  },
-  {
-    dir: "left",
-    style: "solid",
-    speed: 100,
-    phrases: ["Veneers", "Inlay / Onlay", "Endo Crowns", "Scan-based Zirconia Crowns"],
-  },
-  {
-    dir: "right",
-    style: "outline",
-    speed: 90,
-    phrases: ["Home Intraoral Scan", "Scan-based PFM Crowns", "Clear Aligner Planning"],
-  },
-  // Extra rows only shown on phones so nine shorter rows fill the stage.
-  {
-    dir: "left",
-    style: "solid",
-    speed: 94,
-    extra: true,
-    phrases: ["E-max Crowns", "Veneers", "Inlay / Onlay", "Endo Crowns"],
-  },
-  {
-    dir: "right",
-    style: "outline",
-    speed: 90,
-    extra: true,
-    phrases: ["Clear Aligner Manufacturing", "Implant Planning", "Clear Aligner Planning"],
-  },
-  {
-    dir: "left",
-    style: "solid",
-    speed: 98,
-    extra: true,
-    phrases: ["Every smile starts with a design that fits.", "12-24h CAD turnaround", "Gujranwala & Lahore"],
-  },
-];
-
-gsap.registerPlugin(ScrollTrigger);
-
-const escapeText = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-
-function rowHTML(row) {
-  // One "unit" is the phrase list with a blue dot after every phrase; the
-  // track holds two identical units, so sliding it by 50% loops seamlessly.
-  const unit = row.phrases
-    .map((phrase) => `<span class="hero-item">${escapeText(phrase)}</span><i class="hero-dot"></i>`)
-    .join("");
-  return `<div class="hero-row hero-row--${row.style}${row.extra ? " hero-row--extra" : ""}" data-dir="${row.dir}" data-speed="${row.speed}">
-    <div class="hero-track font-ivy-pesto"><div class="hero-unit">${unit}</div><div class="hero-unit">${unit}</div></div>
-  </div>`;
-}
-
-// Home hero: a full-bleed wall of headline type streaming left and right across
-// the whole stage, with the real upper-arch scan centred above it on a soft
-// white halo so the rows flow behind the object without colliding with it. The
-// mesh is the public-domain NIH scan already in the project - no AI-generated
-// image or model.
 export function heroHTML() {
-  return `<section class="hero-stage relative isolate w-full overflow-hidden">
-    <h1 class="sr-only">Every smile starts with a design that fits.</h1>
-
-    <!-- Full-bleed kinetic headline wall -->
-    <div class="hero-kinetic" aria-hidden="true">${HERO_ROWS.map(rowHTML).join("")}</div>
-
-    <!-- The real upper-arch scan, centred above the rows -->
-    <div class="hero-object-wrap">
-      <div class="hero-object">
-        <div class="hero-arch-halo" aria-hidden="true"></div>
-        <canvas id="hero-glass" class="hero-glass-canvas" role="img" aria-label="Real 3D scan of upper and lower dental arches in gold glass, a full set of teeth in a closed bite - drag to rotate"></canvas>
-        <div id="hero-fallback" hidden class="absolute inset-0 flex items-center justify-center">
-          <img src="${img("cad/crown-design.jpeg")}" alt="Zirconia crown CAD design" class="h-[80%] max-h-[340px] w-auto max-w-[70%] rounded-8 object-contain shadow-[0_30px_60px_-30px_rgba(9,10,12,0.45)] ring-1 ring-neutral-950/10">
+  return `<section class="hero" data-hero aria-labelledby="hero-title">
+    <div class="hero-pin">
+      <div class="hero-media" aria-hidden="true">
+        <div class="hero-media-inner">
+          <video class="hero-video" muted loop playsinline autoplay preload="metadata"
+            poster="${img("home/hero-mill-poster.jpg")}">
+            <source src="${vid("milling.mp4")}" type="video/mp4">
+          </video>
         </div>
       </div>
-    </div>
+      <div class="hero-panel" aria-hidden="true"></div>
+      <span class="hero-rule" aria-hidden="true"></span>
+      <span class="hero-scrim" aria-hidden="true"></span>
 
-    <!-- One bottom rail: existing copy on the left, actions on the right -->
-    <div class="hero-front">
-      <div class="hero-front-inner">
-        <div class="hero-front-row">
-          <div class="hero-front-copy">
-            <p class="hero-lede m-0 text-[13.5px] leading-relaxed text-neutral-600">
-              Digital Dental Solution is a digital dental lab for clear aligners, zirconia and E-max crowns, veneers and implant planning - designed in one lab, approved by you.
-            </p>
-            <p class="hero-trust m-0 text-[11px] tracking-[0.02em] text-neutral-500">12-24h CAD turnaround - ~95% first-pass approval - Gujranwala &amp; Lahore</p>
+      <h1 id="hero-title" class="hero-title">
+        <span class="hero-line"><span class="hero-line-inner">Designed</span></span>
+        <span class="hero-line"><span class="hero-line-inner">in our lab.</span></span>
+        <span class="hero-line hero-line--italic"><span class="hero-line-inner">Approved by you.</span></span>
+      </h1>
+
+      <div class="hero-content">
+        <div class="hero-stage1">
+          <div class="hero-where">
+            <p class="hero-label font-sf-mono">Based in</p>
+            <p class="hero-places">Gujranwala<br>Lahore</p>
           </div>
-          <div class="hero-front-actions">
-            <a href="${waLink(START_CASE_MESSAGE)}" target="_blank" rel="noopener" class="hero-cta-primary group inline-flex items-center gap-3 rounded-full bg-brand-500 py-1.5 pl-1.5 pr-6 text-white shadow-[0_18px_36px_-14px_rgba(0,120,240,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-600 active:translate-y-0">
-              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white">${whatsappGlyph(18)}</span>
-              <span class="text-[15px] font-semibold">Start a case</span>
-              <span class="transition-transform duration-200 group-hover:translate-x-0.5">${icon("arrow-right", 16, "#ffffff")}</span>
+          <p class="hero-note">A digital dental lab for clinics. Clear aligners, crowns, veneers and implant planning — designed, printed and finished in-house.</p>
+        </div>
+
+        <button type="button" class="hero-scroll" data-hero-scroll aria-label="Scroll to the next section">
+          <svg class="hero-scroll-ring" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><path id="hero-ring-path" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+            <text><textPath href="#hero-ring-path" startOffset="0">SCROLL TO EXPLORE · SCROLL TO EXPLORE · </textPath></text>
+          </svg>
+          <span class="hero-scroll-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg>
+          </span>
+        </button>
+
+        <div class="hero-stage2">
+          <p class="hero-eyebrow font-sf-mono"><i aria-hidden="true"></i>Deliver · Approve, then we produce</p>
+          <p class="hero-title2" aria-hidden="true">
+            <span class="hero-line"><span class="hero-line-inner">From your scan</span></span>
+            <span class="hero-line hero-line--italic"><span class="hero-line-inner">to a finished case.</span></span>
+          </p>
+          <p class="hero-lede">Download mill-ready files for your lab, or let us manufacture the clear aligners in-house and ship them to your clinic. No online payment: you confirm every case on WhatsApp first.</p>
+          <div class="hero-actions">
+            <a href="${waLink(START_CASE_MESSAGE)}" target="_blank" rel="noopener" class="hero-cta magnetic" data-cursor="Chat">
+              <span class="hero-cta-icon" aria-hidden="true">${whatsappGlyph(18)}</span>
+              <span class="hero-cta-label">Start a case on WhatsApp</span>
+              <span class="hero-cta-arrow" aria-hidden="true">${arrowNE(16)}</span>
             </a>
-            <a href="/services.html" class="hero-cta-ghost inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white/70 px-5 py-3 text-[14px] font-semibold text-neutral-800 transition-colors hover:border-brand-400 hover:text-brand-600">
-              See services${icon("arrow-right", 15, "#0078F0")}
-            </a>
+            <a href="#work" class="hero-ghost" data-hero-goto="#work"><span>See casework</span>${arrowR(15)}</a>
           </div>
+          <ul class="hero-proof font-sf-mono">
+            <li>12–24h CAD turnaround</li>
+            <li>~95% first-pass approval</li>
+            <li>exocad · 3Shape · OnyxCeph</li>
+          </ul>
         </div>
       </div>
+
+      <p class="hero-caption font-sf-mono" aria-hidden="true"><i></i><b>In the lab</b> Crown milling &amp; glazing</p>
     </div>
   </section>`;
 }
 
-export function initHero({ container } = {}) {
-  const canvas = document.getElementById("hero-glass");
-  const fallback = document.getElementById("hero-fallback");
-  if (!canvas) return;
+export function initHero({ container, lenis } = {}) {
+  const hero = document.querySelector("[data-hero]");
+  if (!hero) return;
 
-  // Scroll progress of the hero section (0 at rest, 1 once it has scrolled
-  // out). Lenis moves the real scroll position, so this stays smooth.
-  const hero = document.querySelector(".hero-stage");
-  const getProgress = () => {
-    if (!hero) return 0;
-    const rect = hero.getBoundingClientRect();
-    const height = rect.height || window.innerHeight || 1;
-    return Math.min(Math.max(-rect.top / height, 0), 1);
-  };
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scroller = container || document.getElementById("instruct-main-container");
 
-  const showFallback = () => {
-    canvas.classList.add("hidden");
-    if (fallback) fallback.hidden = false;
-  };
-
-  let arch = null;
-  try {
-    arch = initGlassArch(canvas, { url: asset("models/upper-arch-scan.glb"), onError: showFallback, getProgress });
-  } catch (error) {
-    console.warn("Hero 3D preview could not start.", error);
+  // ---- Hero film: play only while the hero is on screen --------------------
+  const video = hero.querySelector(".hero-video");
+  if (video) {
+    if (!reduce) {
+      const tryPlay = () => video.play().catch(() => {});
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) tryPlay();
+            else video.pause();
+          },
+          { threshold: 0.02 },
+        ).observe(hero);
+      } else {
+        tryPlay();
+      }
+    } else {
+      video.autoplay = false;
+      video.pause();
+    }
   }
-  if (!arch) showFallback();
 
-  // GSAP: entrance once, kinetic rows, then depth parallax tied to the Lenis
-  // scroll position. Reduced motion gets the static wall, arch and rail.
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  // ---- Kinetic rows ------------------------------------------------------
-  // Each track holds two identical units. Sliding xPercent 0 -> -50 loops
-  // seamlessly for rows going left; -50 -> 0 for rows going right. Tracks are
-  // rebuilt per breakpoint with gsap.matchMedia so hidden phone-only rows
-  // measure correctly when they appear.
-  let marqueeTweens = [];
-  let heroVisible = true;
-
-  const buildMarquees = () => {
-    marqueeTweens = [];
-    gsap.utils.toArray(".hero-track").forEach((track) => {
-      if (!track.offsetParent) return;
-      const row = track.parentElement;
-      const goesLeft = row.dataset.dir !== "right";
-      const speed = Number(row.dataset.speed) || 90;
-      const distance = track.scrollWidth / 2;
-      if (!distance) return;
-      const tween = gsap.fromTo(
-        track,
-        { xPercent: goesLeft ? 0 : -50 },
-        {
-          xPercent: goesLeft ? -50 : 0,
-          duration: Math.max(distance / speed, 8),
-          ease: "none",
-          repeat: -1,
-        },
-      );
-      if (!heroVisible) tween.pause();
-      marqueeTweens.push(tween);
+  // ---- Round scroll button and the in-page links ---------------------------
+  hero.querySelector("[data-hero-scroll]")?.addEventListener("click", () => {
+    scrollToY(lenis, document.getElementById("goal"));
+  });
+  hero.querySelectorAll("[data-hero-goto]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const target = document.querySelector(link.dataset.heroGoto);
+      if (!target) return;
+      e.preventDefault();
+      scrollToY(lenis, target);
     });
+  });
+
+  if (reduce) return;
+
+  // ---- Stage 1 entrance (after the intro loader starts to lift) -----------
+  const title1 = hero.querySelectorAll(".hero-title .hero-line-inner");
+  const stage1 = hero.querySelector(".hero-stage1");
+  const where = hero.querySelector(".hero-where");
+  const note = hero.querySelector(".hero-note");
+  const scrollBtn = hero.querySelector(".hero-scroll");
+  const caption = hero.querySelector(".hero-caption");
+  const media = hero.querySelector(".hero-media");
+  const mediaInner = hero.querySelector(".hero-media-inner");
+  const panel = hero.querySelector(".hero-panel");
+  const rule = hero.querySelector(".hero-rule");
+  const scrim = hero.querySelector(".hero-scrim");
+  const stage2 = hero.querySelector(".hero-stage2");
+  const stage2Lines = hero.querySelectorAll(".hero-title2 .hero-line-inner");
+  const eyebrow = hero.querySelector(".hero-stage2 .hero-eyebrow");
+  const lede = hero.querySelector(".hero-lede");
+  const actions = hero.querySelector(".hero-actions");
+  const proof = hero.querySelector(".hero-proof");
+  if (!title1.length || !media || !mediaInner || !stage2) return;
+
+  gsap.set(title1, { yPercent: 112 });
+  gsap.set(mediaInner, { scale: 1.1 });
+  gsap.set([scrollBtn, caption], { autoAlpha: 0, y: 10 });
+
+  let entrance = null;
+  const runEntrance = () => {
+    if (entrance) return;
+    entrance = gsap
+      .timeline({ defaults: { ease: "power4.out" } })
+      .to(title1, { yPercent: 0, duration: 1.25, stagger: 0.1 }, 0)
+      .to(mediaInner, { scale: 1, duration: 2.1, ease: "power3.out" }, 0)
+      .to(caption, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.55)
+      .to(scrollBtn, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.75);
   };
 
-  const mm = gsap.matchMedia();
-  mm.add("(min-width: 640px)", buildMarquees);
-  mm.add("(max-width: 639px)", buildMarquees);
-
-  // Pause the rows while the hero is off-screen.
-  if ("IntersectionObserver" in window && hero) {
-    new IntersectionObserver(
-      ([entry]) => {
-        heroVisible = entry.isIntersecting;
-        marqueeTweens.forEach((tween) => (heroVisible ? tween.resume() : tween.pause()));
-      },
-      { threshold: 0.02 },
-    ).observe(hero);
+  if (document.documentElement.classList.contains("intro-open")) {
+    const mo = new MutationObserver(() => {
+      if (document.documentElement.classList.contains("intro-opening")) {
+        mo.disconnect();
+        window.setTimeout(runEntrance, 300);
+      }
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    window.setTimeout(() => {
+      mo.disconnect();
+      runEntrance();
+    }, 7000);
+  } else {
+    window.setTimeout(runEntrance, 80);
   }
 
-  // ---- Entrance ----------------------------------------------------------
-  gsap.from(".hero-row", {
-    opacity: 0,
-    yPercent: 16,
-    duration: 1.05,
-    ease: "power3.out",
-    stagger: 0.055,
-    delay: 0.05,
-  });
-  gsap.from(".hero-arch-halo", { opacity: 0, scale: 0.86, duration: 1.3, ease: "power3.out", delay: 0.2 });
-  gsap.from(".hero-object", { opacity: 0, scale: 0.92, duration: 1.5, ease: "expo.out", delay: 0.18 });
-  // Rail copy and buttons slide up only; they never start from opacity 0, so
-  // they stay readable even if the animation is paused or interrupted.
-  gsap.from(".hero-front-copy > *, .hero-front-actions", {
-    y: 18,
-    duration: 0.8,
-    ease: "power3.out",
-    stagger: 0.08,
-    delay: 0.3,
-  });
+  // ---- Stage 1 → stage 2 pinned scroll (desktop, motion allowed) -----------
+  const mm = gsap.matchMedia();
+  mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+    gsap.set(stage2, { autoAlpha: 0 });
+    gsap.set(stage2Lines, { yPercent: 112 });
+    gsap.set([eyebrow, lede, actions, proof], { autoAlpha: 0, y: 18 });
 
-  // ---- Scroll parallax ---------------------------------------------------
-  if (!container) return;
-  ScrollTrigger.create({
-    trigger: ".hero-stage",
-    scroller: container,
-    start: "top top",
-    end: "bottom top",
-    scrub: true,
-    onUpdate: (self) => {
-      const p = self.progress;
-      gsap.set(".hero-kinetic", { y: -24 * p });
-      gsap.set(".hero-object", { y: 34 * p });
-      // Keep the white scrim in place and the rail copy fully readable;
-      // the rail only drifts a little as the hero scrolls out.
-      gsap.set(".hero-front-inner", { y: 14 * p });
-    },
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: hero,
+        scroller,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.5,
+        onUpdate: (self) => {
+          if (self.progress > 0.004 && entrance && entrance.isActive()) entrance.progress(1);
+        },
+      },
+    });
+
+    tl
+      // Stage 1 leaves: title lifts, side notes and caption fade.
+      .fromTo(title1, { yPercent: 0 }, { yPercent: -112, stagger: 0.03, duration: 0.24, immediateRender: false }, 0.01)
+      .fromTo([where, note], { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -16, duration: 0.16, stagger: 0.02, immediateRender: false }, 0)
+      .to(scrollBtn, { autoAlpha: 0, y: -10, duration: 0.1 }, 0)
+      .to(caption, { autoAlpha: 0, duration: 0.1 }, 0.02)
+      .to(rule, { autoAlpha: 0, duration: 0.1 }, 0.02)
+      // Paper panel slides off and the film widens to full bleed, pushing in.
+      .fromTo(panel, { xPercent: 0 }, { xPercent: -102, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 0.05)
+      .fromTo(media, { left: "40%", width: "60%" }, { left: "0%", width: "100%", duration: 0.62, ease: "power2.inOut", immediateRender: false }, 0.07)
+      .fromTo(mediaInner, { scale: 1 }, { scale: 1.1, duration: 1, ease: "none", immediateRender: false }, 0)
+      // Scrim darkens so the second headline reads on any frame.
+      .fromTo(scrim, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.26, immediateRender: false }, 0.48)
+      // Stage 2 enters.
+      .to(eyebrow, { autoAlpha: 1, y: 0, duration: 0.12 }, 0.64)
+      .to(stage2, { autoAlpha: 1, duration: 0.02 }, 0.64)
+      .to(stage2Lines, { yPercent: 0, stagger: 0.07, duration: 0.22, ease: "power2.out" }, 0.66)
+      .to(lede, { autoAlpha: 1, y: 0, duration: 0.16 }, 0.8)
+      .to(actions, { autoAlpha: 1, y: 0, duration: 0.16 }, 0.84)
+      .to(proof, { autoAlpha: 1, y: 0, duration: 0.14 }, 0.88);
+
+    if (import.meta.env.DEV) {
+      window.__hero = { tl, trigger: tl.scrollTrigger, scrollToStage: (p) => tl.scrollTrigger?.scroll(p * tl.scrollTrigger.end) };
+    }
+
+    return () => {
+      gsap.set([title1, where, note, scrollBtn, caption, rule, panel, media, mediaInner, scrim, stage2, stage2Lines, eyebrow, lede, actions, proof], {
+        clearProps: "all",
+      });
+      gsap.set(mediaInner, { clearProps: "transform" });
+    };
   });
 }

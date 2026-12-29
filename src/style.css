@@ -73,9 +73,9 @@
   --container-container: 740px;
   --container-workflow: 600px;
 
-  --font-satoshi: "satoshi", "satoshi Fallback", sans-serif;
+  --font-satoshi: "inter-tight", "Inter Tight", Arial, sans-serif;
   --font-sf-mono: "sfMono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-ivy: ivypresto-headline, serif;
+  --font-ivy: instrument-serif, Georgia, serif;
 
   --shadow-card: 0px 4px 25px 0px #37373712;
   --shadow-float: 0 12px 40px -12px rgba(0, 120, 240, 0.28);
@@ -167,6 +167,28 @@
   font-weight: 700;
   font-stretch: normal;
 }
+/* Redesign type: Instrument Serif display + Inter Tight UI (OFL, self-hosted). */
+@font-face {
+  font-family: "instrument-serif";
+  src: url("/sites/digital-dental-solution/fonts/instrument-serif-400.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "instrument-serif";
+  src: url("/sites/digital-dental-solution/fonts/instrument-serif-italic-400.woff2") format("woff2");
+  font-display: swap;
+  font-style: italic;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "inter-tight";
+  src: url("/sites/digital-dental-solution/fonts/inter-tight-variable.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+}
 
 /* -- Base ----------------------------------------------------------------- */
 @layer base {
@@ -201,7 +223,7 @@
 
 /* -- Custom utilities & component classes --------------------------------- */
 .font-ivy-pesto {
-  font-family: ivypresto-headline, serif;
+  font-family: "instrument-serif", Georgia, serif;
 }
 .font-regular {
   font-weight: 400;
@@ -213,48 +235,12 @@
   font-family: var(--font-sf-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* -- Home hero (layout cloned from the Celestia Smiles hero screenshot) ------ */
-.hero-stage {
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 30%, #ffffff 100%);
-}
-.hero-blue-text {
-  background: linear-gradient(180deg, #1565d8 0%, #0b49a8 55%, #072e72 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-.hero-glass-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: pan-y;
-  cursor: grab;
-}
-.hero-glass-canvas:active {
-  cursor: grabbing;
-}
-.hero-watermark {
-  font-family: ivypresto-headline, serif;
-  font-size: clamp(30px, 7.6vw, 112px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  color: rgba(10, 63, 150, 0.08);
-  user-select: none;
-}
-
-.MeetInstructGradient {
-  -webkit-text-fill-color: transparent;
-  background: linear-gradient(177deg, #56657c, #07090d);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
+/* Redesign: headings are solid ink, no gradient text. */
+.MeetInstructGradient,
 .StickyTitleGradient {
-  -webkit-text-fill-color: transparent;
-  background: linear-gradient(171deg, #56657c, #0b1626);
-  -webkit-background-clip: text;
-  background-clip: text;
+  -webkit-text-fill-color: currentColor;
+  background: none;
+  color: inherit;
 }
 .PixelatedVideo {
   image-rendering: pixelated;
@@ -355,7 +341,6 @@
 .lightbox {
   animation: fade-opacity-in var(--duration-fast) var(--ease-smooth-out) both;
 }
-
 /* -- Site header: pill at rest and on scroll; tighter frosted pill after scrolling ---- */
 #site-header {
   position: relative;
@@ -548,6 +533,7 @@
   cursor: grabbing;
 }
 
+
 /* -- Floating WhatsApp button ------------------------------------------------ */
 .float-wa {
   box-shadow:
@@ -612,145 +598,30 @@
 /* Continues the hero's closing tint so the page below doesn't start on a seam. */
 .hero-continue{background:transparent}
 
-/* -- Brand intro (intro.js) ----------------------------------------------- */
-/* Keep the intro (a fixed overlay) free of any ancestor clipping while it plays. */
+/* -- Intro loader: classic logo lockup in the Aventura pattern (src/intro.js) -- */
 html.intro-open,
-html.intro-open body,
-html.intro-opening,
-html.intro-opening body { overflow: visible !important; }
-.site-intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#f4f9ff;cursor:pointer;animation:intro-fade .45s ease both;overflow:visible}
-.site-intro.is-out{pointer-events:none;background-color:transparent;transition:background-color .5s ease .3s}
-.site-intro.is-out .site-intro-lockup{animation:intro-exit .95s cubic-bezier(.6,0,.3,1) both}
-.site-intro-lockup{display:flex;align-items:center;gap:16px;transform-origin:50% 50%;animation:intro-grow 1.15s cubic-bezier(.22,.68,.18,1) 1.05s both;will-change:transform}
-.site-intro-mark{width:58px;height:58px;object-fit:contain;animation:intro-mark .9s cubic-bezier(.22,.68,.18,1) both}
-.site-intro-word{display:flex;flex-direction:column;line-height:1;text-align:left;white-space:nowrap}
-.site-intro-line{display:block;overflow:hidden;font-family:var(--font-satoshi),sans-serif;font-size:24px;font-weight:600;letter-spacing:-.01em;color:#111418;line-height:1.1;white-space:nowrap}
-.site-intro-line>span{display:inline-block;transform:translateY(115%);animation:intro-mask .8s cubic-bezier(.22,.68,.18,1) .2s both}
-.site-intro-sub{margin-top:8px;font-family:var(--font-sf-mono),monospace;font-size:10px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#6b7280;line-height:1;white-space:nowrap}
-.site-intro-sub>span{animation:intro-mask .8s cubic-bezier(.22,.68,.18,1) .38s both}
-@keyframes intro-fade{from{opacity:0}to{opacity:1}}
-@keyframes intro-mask{from{transform:translateY(115%)}to{transform:translateY(0)}}
-@keyframes intro-mark{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
-@keyframes intro-grow{from{transform:scale(1)}to{transform:scale(1.9)}}
-@keyframes intro-exit{from{transform:scale(1.9);opacity:1}to{transform:scale(3.2);opacity:0}}
-/* The page un-clips outward from the logo while the intro leaves */
-#instruct-main-container{transition:clip-path 1s cubic-bezier(.65,0,.25,1)}
-html.intro-open #instruct-main-container{clip-path:circle(0% at 50% 38%)}
-html.intro-opening #instruct-main-container{clip-path:circle(150% at 50% 38%)}
-/* The opening logo lands in the header */
-.header-logo.logo-pulse{animation:logo-pulse .8s cubic-bezier(.22,.68,.18,1)}
-@keyframes logo-pulse{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
-
+html.intro-open body { overflow: hidden !important; }
+.site-intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#0d141c;color:#f2f0ea;cursor:pointer;overflow:hidden;will-change:transform}
+.site-intro::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(58% 70% at 50% 46%,rgba(0,120,240,.10),rgba(0,120,240,0) 70%)}
+.site-intro.is-out{pointer-events:none;transform:translateY(-101%);transition:transform 1.06s cubic-bezier(.76,0,.24,1)}
+.intro-ring{position:absolute;left:50%;top:50%;width:clamp(13rem,22vw,16.5rem);aspect-ratio:1;translate:-50% -50%;pointer-events:none;will-change:transform}
+.intro-ring svg{display:block;width:100%;height:100%;overflow:visible}
+.intro-lockup{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center;will-change:transform,opacity}
+.intro-mark{display:inline-flex;align-items:center;justify-content:center;width:clamp(52px,4.6vw,64px);aspect-ratio:1;margin-bottom:5px;border-radius:999px;background:#f2f0ea;box-shadow:0 0 0 1px rgba(242,240,234,.22)}
+.intro-mark img{display:block;width:76%;height:76%;object-fit:contain}
+.intro-line{display:block;overflow:hidden;padding-bottom:2px;font-family:var(--font-satoshi),"Inter Tight",sans-serif;font-size:clamp(19px,1.9vw,24px);font-weight:600;letter-spacing:-.01em;line-height:1.08;color:#f2f0ea}
+.intro-line > span{display:block;will-change:transform}
+.intro-line--sub{padding-bottom:0;font-family:var(--font-sf-mono),monospace;font-size:10px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#9fb0c0}
+.intro-texts{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(22px,3.6vh,36px);z-index:2;display:grid;grid-template-columns:repeat(3,1fr);margin:0;font-family:var(--font-satoshi),"Inter Tight",sans-serif;font-size:13px;font-weight:500;letter-spacing:.01em;color:#f2f0ea}
+.intro-texts .c1{display:block;margin:0;opacity:0;color:#f2f0ea}
+.intro-texts .c1:first-child{text-align:left}
+.intro-texts .c1:nth-child(2){text-align:center}
+.intro-texts .c1:nth-child(3){text-align:right}
+@media (max-width:1023px){
+  .intro-ring{width:10rem}
+  .intro-texts{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12px}
+}
 @media (prefers-reduced-motion:reduce){.site-intro{display:none}}
 
 /* Hallmark redesign: clip horizontal overflow at the root */
 html{overflow-x:clip}
-
-/* ---- Hero: full-bleed kinetic headline wall behind the centred 3D arch ---- */
-.hero-stage{
-  position:relative;
-  container-type:size;
-  height:calc(100vh - 70px);
-  height:calc(100svh - 70px);
-  min-height:640px;
-  background:#fff;
-}
-.hero-kinetic{
-  --hero-rows:6;
-  position:absolute;inset:0;z-index:1;
-  display:flex;flex-direction:column;
-  overflow:hidden;
-  font-size:clamp(48px,8.6vw,132px);
-  color:#0A2B4E;
-  user-select:none;
-  pointer-events:none;
-}
-@supports (font-size:1cqh){
-  .hero-kinetic{font-size:calc(84cqh / var(--hero-rows))}
-}
-.hero-row{
-  position:relative;
-  flex:1 1 0;min-height:0;
-  display:flex;align-items:center;
-  overflow:hidden;
-}
-.hero-row--extra{display:none}
-.hero-track{display:flex;align-items:center;width:max-content;will-change:transform}
-.hero-unit{display:flex;align-items:center;flex:none}
-.hero-item{
-  display:block;flex:none;white-space:nowrap;
-  line-height:1.02;letter-spacing:-.03em;padding-bottom:.06em;
-}
-.hero-row--solid .hero-item{color:#0A2B4E}
-.hero-row--outline .hero-item{color:transparent;-webkit-text-stroke:.018em rgba(10,43,78,.45)}
-.hero-dot{
-  flex:none;display:block;
-  width:.115em;height:.115em;margin:0 .34em;
-  border-radius:999px;background:#0078F0;
-}
-
-/* Centred real arch with a soft white halo so rows flow behind it cleanly */
-.hero-object-wrap{
-  position:absolute;left:0;right:0;top:12px;bottom:164px;z-index:2;
-  display:flex;align-items:center;justify-content:center;
-  pointer-events:none;
-}
-.hero-object{position:relative;z-index:1;width:min(68vw,960px);height:100%;max-height:720px;isolation:isolate}
-.hero-arch-halo{
-  position:absolute;inset:0;margin:auto;z-index:0;
-  width:150%;height:104%;
-  border-radius:50%;
-  pointer-events:none;
-  background:radial-gradient(closest-side,#fff 0%,#fff 48%,rgba(255,255,255,.88) 53%,rgba(255,255,255,.45) 59%,rgba(255,255,255,0) 66%);
-}
-.hero-object .hero-glass-canvas{position:absolute;inset:0;z-index:1;pointer-events:auto}
-#hero-fallback{z-index:1}
-
-/* Bottom rail: existing copy left, actions right, white scrim keeps it legible */
-.hero-front{
-  position:absolute;left:0;right:0;bottom:0;z-index:3;
-  padding-top:20px;
-  background:linear-gradient(to bottom,rgba(255,255,255,0) 0,rgba(255,255,255,.82) 16px,#fff 36px);
-  pointer-events:none;
-}
-.hero-front-inner{max-width:1600px;margin:0 auto;padding:0 20px}
-.hero-front-row{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:40px;
-  padding:14px 0 26px;
-  border-top:1px solid rgba(10,43,78,.14);
-}
-.hero-front-copy{display:flex;flex-direction:column;gap:6px;max-width:640px}
-.hero-front-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;pointer-events:auto}
-.hero-front a{pointer-events:auto}
-
-@media (min-width:640px){
-  .hero-front-inner{padding:0 32px}
-}
-@media (min-width:1024px){
-  .hero-front-inner{padding:0 40px}
-  .hero-front-actions{padding-right:52px}
-}
-@media (min-width:1280px){
-  .hero-front-inner{padding:0 64px}
-}
-@media (max-width:1023px){
-  .hero-object-wrap{top:12px;bottom:178px}
-  .hero-object{width:min(78vw,960px)}
-  .hero-arch-halo{width:172%;height:100%}
-  .hero-front-row{
-    flex-direction:column;align-items:flex-start;gap:16px;
-    padding:16px 0 28px;
-  }
-  .hero-front-copy{max-width:none}
-}
-@media (max-width:767px){
-  .hero-stage{height:calc(100vh - 58px);height:calc(100svh - 58px);min-height:640px}
-}
-@media (max-width:639px){
-  .hero-kinetic{--hero-rows:9}
-  .hero-row--extra{display:flex}
-  .hero-object-wrap{top:0;bottom:230px}
-  .hero-object{width:min(95vw,520px);max-height:560px}
-  .hero-arch-halo{width:200%;height:112%}
-  .hero-front-row{padding-bottom:84px}
-}

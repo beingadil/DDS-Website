@@ -59,6 +59,7 @@ export const NAV_LINKS = [
   { label: "Services", href: "/services.html", dropdown: true, icon: "squares-2x2" },
   { label: "Gallery", href: "/gallery.html", icon: "photo" },
   { label: "Workflow", href: "/workflow.html", icon: "arrow-path-rounded-square" },
+  { label: "FAQ", href: "/faq.html", icon: "chat-bubble-left-right" },
   { label: "Contact", href: "/contact.html", icon: "chat-bubble-oval-left" },
 ];
 
@@ -224,7 +225,7 @@ export const SERVICES = [
     group: "scan",
     chips: ["iT", "TR", "ME", "PS"],
     bullets: ["Visit at your home or clinic", "Full upper and lower arch scan", "Bite registration and photos", "Files shared with your dentist"],
-    image: "home/workstation.png",
+    image: "about/treatment-planning.png",
   },
 ];
 
@@ -260,7 +261,7 @@ export const HERO_TEMPLATES = {
     {
       title: "Home Intraoral Scan",
       description: "We scan at your home or clinic in Lahore & Gujranwala",
-      image: "home/clinicians-reviewing-plan.jpeg",
+      image: "about/treatment-planning.png",
       chips: ["iT", "TR", "ME", "PS"],
     },
   ],
@@ -350,7 +351,7 @@ export const USE_CASES = [
     prompt:
       "Book a home intraoral scan in Lahore or Gujranwala. I will send my location on WhatsApp and pick a time slot.",
     video: "home-scan.mp4",
-    image: "home/workstation.png",
+    image: "about/treatment-planning.png",
   },
 ];
 
@@ -381,6 +382,50 @@ export const GALLERY_CASES = [
 ];
 
 export const HOME_GALLERY_IDS = [0, 2, 4, 7, 9, 11];
+
+/* --------------------------- Before & after cases --------------------------- */
+export const BEFORE_AFTER_FILTERS = [
+  { id: "all", label: "All cases" },
+  { id: "veneers", label: "Veneers" },
+  { id: "crowns", label: "Crowns" },
+  { id: "aligners", label: "Aligners" },
+];
+
+export const BEFORE_AFTER_CASES = [
+  {
+    id: "veneers",
+    title: "Veneers — smile makeover",
+    tag: "veneers",
+    tagLabel: "Veneers",
+    before: "gallery/veneers-before.jpg",
+    after: "gallery/veneers-after.jpg",
+    note: "Worn and discoloured front teeth before and after ceramic veneers.",
+    credit: "Photo: Yvul, CC BY-SA 4.0, via Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/File:Faccette_estetiche_confronto_prima_e_dopo.jpg",
+  },
+  {
+    id: "crowns",
+    title: "CAD-CAM crown",
+    tag: "crowns",
+    tagLabel: "Crowns",
+    before: "gallery/crown-before.jpg",
+    after: "gallery/crown-after.jpg",
+    note: "Prepared tooth before treatment and the final CAD-CAM crown in the mouth.",
+    credit: "Photo: AmirAttallah, CC BY-SA 4.0, via Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/File:CAD-CAM_Crown_Preparation_and_Final_Result.jpg",
+  },
+  {
+    id: "aligners",
+    title: "Orthodontic aligner case",
+    tag: "aligners",
+    tagLabel: "Aligners",
+    before: "gallery/ortho-before.jpg",
+    after: "gallery/ortho-after.jpg",
+    note: "Crowded and spaced teeth before treatment and the aligned result after.",
+    credit: "Photo: Jeffrey Dorfman, CC BY-SA 3.0, via Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/File:Before_and_After_Photos_following_Orthodontic_Treatment_-_Teeth_Braces.jpg",
+  },
+];
 
 /* ------------------------------- Why us ----------------------------------- */
 
@@ -492,5 +537,100 @@ export const FAQS = [
   {
     q: "Do you make the aligners in-house?",
     a: "Yes. After you approve the digital setup, we manufacture the clear aligner trays and retainers in our lab and ship them to your clinic.",
+  },
+];
+
+export const FAQ_SECTIONS = [
+  {
+    id: "turnaround",
+    label: "Turnaround",
+    intro: "How fast we return designs and finish cases.",
+    items: [
+      {
+        q: "How fast is a CAD design returned?",
+        a: "Most CAD and aligner planning cases are sent back for approval within 12–24 hours after we receive a complete case. Large or complex cases can take a little longer.",
+      },
+      {
+        q: "When does the 12–24 hour clock start?",
+        a: "The clock starts when we have your scans, bite, prescription and any photos or CBCT files we need. If something is missing, we tell you on WhatsApp the same day.",
+      },
+      {
+        q: "How long does aligner manufacturing take?",
+        a: "Aligner production starts after you approve the digital setup. The exact time depends on the number of trays. We confirm the delivery date on WhatsApp before production starts.",
+      },
+      {
+        q: "Can you rush a case?",
+        a: "Tell us your deadline on WhatsApp when you send the case. We will confirm if we can meet it before we start.",
+      },
+    ],
+  },
+  {
+    id: "shipping",
+    label: "Shipping",
+    intro: "How finished cases and files reach you.",
+    items: [
+      {
+        q: "How are finished aligners shipped?",
+        a: "Finished trays and retainers are packed in labelled boxes and sent to your clinic by courier. Each box shows the patient name and tray number.",
+      },
+      {
+        q: "Do you ship outside Pakistan?",
+        a: "Yes. We can arrange international shipping for finished cases. Send your clinic address on WhatsApp and we will confirm the shipping details before we start.",
+      },
+      {
+        q: "How do I get my CAD files?",
+        a: "After you approve the design, we send the mill-ready STL and the design report on WhatsApp or by email. Large files can be shared by a download link.",
+      },
+      {
+        q: "Can I collect a case from the lab?",
+        a: "Yes. You can collect from our Gujranwala lab by appointment. Tell us on WhatsApp before you come so the case is ready.",
+      },
+    ],
+  },
+  {
+    id: "revisions",
+    label: "Revisions",
+    intro: "What happens if the design needs a change.",
+    items: [
+      {
+        q: "Are revisions included?",
+        a: "Yes. Revisions are included until you approve the design. Tell us what to change on WhatsApp and we update the case.",
+      },
+      {
+        q: "How do I request a revision?",
+        a: "Send the case name, the tooth numbers and a short note or marked screenshot on WhatsApp. We reply with the updated design for your approval.",
+      },
+      {
+        q: "When does production start?",
+        a: "Production starts only after you approve the final design. We do not mill or print a case before approval.",
+      },
+      {
+        q: "What if a finished case does not fit?",
+        a: "Contact us on WhatsApp with photos and the case details. We check the design, scan and production records and tell you the next step.",
+      },
+    ],
+  },
+  {
+    id: "materials",
+    label: "Materials",
+    intro: "Materials we design for and how we choose them.",
+    items: [
+      {
+        q: "Which crown materials do you design for?",
+        a: "We design for full-contour zirconia, E-max and other lithium disilicate, PFM, and composite or ceramic inlays and onlays. Tell us the material on your prescription.",
+      },
+      {
+        q: "What are clear aligners made from?",
+        a: "Clear aligner trays are made from medical-grade clear thermoplastic sheets. We confirm the sheet type on WhatsApp if your case needs a specific brand or thickness.",
+      },
+      {
+        q: "Can you design for my mill or printer?",
+        a: "Yes. We design mill-ready STL files and can prepare files for your printer. Tell us your system and nesting needs when you send the case.",
+      },
+      {
+        q: "Do you design implant crowns and guides?",
+        a: "Yes. We plan implant position and angle from CBCT and scans, design surgical guides, and design implant crowns after healing.",
+      },
+    ],
   },
 ];

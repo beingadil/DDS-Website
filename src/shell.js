@@ -1,9 +1,10 @@
-import { icon } from "./icons.js";
 import { logoHTML } from "./brand.js";
 import { whatsappGlyph } from "./whatsapp.js";
 import { SITE, SERVICES, waLink, WHATSAPP_DEFAULT_MESSAGE } from "./data/site.js";
+import { arrowNE } from "./home/ui.js";
 
 const HEADER_STATE_AT = 28;
+const WIPE_KEY = "dds-wipe";
 
 function brandIcon(name) {
   const size = name === "whatsapp" ? 26 : 24;
@@ -20,125 +21,118 @@ export function headerHTML() {
   </nav>`;
 }
 
-export function footerHTML() {
-  const company = [
-    { label: "Home", href: "/" },
-    { label: "Services", href: "/services.html" },
-    { label: "Gallery", href: "/gallery.html" },
-    { label: "Workflow", href: "/workflow.html" },
-    { label: "Contact", href: "/contact.html" },
-  ];
-  const quickServices = ["clear-aligner-planning", "clear-aligner-manufacturing", "zirconia-crowns", "veneers", "implant-planning", "home-intraoral-scan"]
-    .map((id) => SERVICES.find((s) => s.id === id))
-    .filter(Boolean);
-
-  return `<footer class="flex flex-col border-t border-neutral-200 bg-neutral-50 text-neutral-900">
-    <div class="md:py-14 py-8">
-      <div class="max-w-6xl px-4 mx-auto flex flex-col gap-10">
-        <div class="flex justify-between items-start md:items-center gap-8 max-md:flex-col">
-          <div class="flex flex-col gap-4">
-            <a href="/" aria-label="${SITE.name} home" class="w-fit">${logoHTML({ size: 46 })}</a>
-            <p class="text-sm text-neutral-600 max-w-md leading-relaxed">Digital dental lab for clear aligners, zirconia and E-max crowns, veneers, inlay/onlay, scan-based crowns and implant planning. Serving clinics and patients in Gujranwala, Lahore and across Pakistan.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            ${SITE.socials
-              .map(
-                (s) => `<a href="${s.href}" target="_blank" rel="noopener" aria-label="${s.name}" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-neutral-200 text-neutral-700 transition-colors hover:bg-neutral-300 hover:text-neutral-900">
-              ${brandIcon(s.icon)}
-            </a>`,
-              )
-              .join("")}
-            <a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" class="lg-btn lg-btn--plain inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium">
-              <img src="/icons/whatsapp.svg" alt="" width="16" height="16" style="display:block" /><span>WhatsApp the lab</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
-          <div class="flex flex-col gap-3">
-            <p class="font-sf-mono text-[11px] uppercase tracking-wider text-neutral-500">Company</p>
-            ${company.map((l) => `<a class="text-neutral-700 hover:text-brand-600 transition-colors w-fit" href="${l.href}">${l.label}</a>`).join("")}
-          </div>
-          <div class="flex flex-col gap-3">
-            <p class="font-sf-mono text-[11px] uppercase tracking-wider text-neutral-500">Services</p>
-            ${quickServices.map((s) => `<a class="text-neutral-700 hover:text-brand-600 transition-colors w-fit" href="/services.html#${s.id}">${s.name}</a>`).join("")}
-          </div>
-          <div class="flex flex-col gap-3">
-            <p class="font-sf-mono text-[11px] uppercase tracking-wider text-neutral-500">Contact</p>
-            <a class="text-neutral-700 hover:text-brand-600 transition-colors w-fit" href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener">WhatsApp: ${SITE.phoneDisplay}</a>
-            <a class="text-neutral-700 hover:text-brand-600 transition-colors w-fit" href="mailto:${SITE.email}">${SITE.email}</a>
-            <p class="text-neutral-500">${SITE.hours}</p>
-          </div>
-          <div class="flex flex-col gap-3">
-            <p class="font-sf-mono text-[11px] uppercase tracking-wider text-neutral-500">Where we work</p>
-            ${SITE.locations.map((l) => `<p class="text-neutral-700"><span class="font-medium text-neutral-900">${l.city}</span><br><span class="text-neutral-500">${l.label}</span></p>`).join("")}
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="flex gap-6 border-t border-neutral-200 py-6">
-      <div class="flex gap-6 w-full max-w-6xl mx-auto md:justify-between justify-center items-center px-4 max-md:flex-wrap">
-        <p class="text-sm text-neutral-500">© 2026 ${SITE.name}. All rights reserved.</p>
-        <button id="cookie-settings-button" class="text-sm text-neutral-600 cursor-pointer hover:text-neutral-900 transition-colors">Cookie Settings</button>
-      </div>
-    </div>
-  </footer>`;
-}
-
-export function floatHTML() {
-  const socialBtn = (s) => {
-    const bg = "bg-white hover:bg-neutral-100";
-    return `<a href="${s.href}" target="_blank" rel="noopener" aria-label="${s.name}" class="float-social ${bg} flex h-12 w-12 items-center justify-center rounded-full text-white shadow-lg transition-transform hover:scale-105">${brandIcon(s.icon)}</a>`;
-  };
-  return `<div class="float-stack fixed bottom-5 right-5 z-90 flex flex-col items-end gap-3 max-md:bottom-4 max-md:right-4">
-    ${SITE.socials.map(socialBtn).join("")}
-    <a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" style="position: relative;" class="float-wa flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-lg transition-transform hover:scale-105">
-      ${whatsappGlyph(26)}
-    </a>
-  </div>`;
-}
-
+/* Shared pre-footer CTA, used by inner pages (the home footer has its own). */
 export function ctaBandHTML() {
-  return `<section class="w-full max-w-[1200px] mx-auto px-4 pb-20 reveal">
-    <div class="relative overflow-hidden rounded-8 border border-neutral-200 bg-gradient-to-b from-brand-50 to-neutral-0 px-6 py-12 md:px-14 md:py-16 text-neutral-900">
-      <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-500/10 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-28 -left-16 h-72 w-72 rounded-full bg-brand-400/10 blur-3xl"></div>
-      <div class="relative flex flex-col md:flex-row md:items-end justify-between gap-8">
-        <div class="flex flex-col gap-3 max-w-xl">
-          <p class="font-sf-mono text-xs uppercase tracking-wider text-brand-600">Start a case</p>
-          <h2 class="text-h2 max-md:text-[32px] max-md:leading-[1.15] font-ivy-pesto font-normal leading-[1.2] MeetInstructGradient">Start your first case today.</h2>
-          <p class="text-body text-neutral-600">Send the scans on WhatsApp. We confirm the price and the delivery time on WhatsApp — there is no online payment on this website.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="${waLink("Hello Digital Dental Solution, I would like to start a case. Here are the details:")}" target="_blank" rel="noopener" class="lg-btn lg-btn--prominent inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white">
-            ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>WhatsApp us</span>
-          </a>
-          <a href="/contact.html" class="lg-btn lg-btn--plain inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold">
-            <span>Contact the lab</span>${icon("arrow-right", 16, "#1d1d1f")}
-          </a>
-        </div>
-      </div>
-      <div class="relative mt-10 grid grid-cols-2 gap-3 text-sm md:grid-cols-4">
-        ${["12–24h CAD turnaround", "~95% first-pass approval", "Gujranwala & Lahore", SITE.hours]
-          .map(
-            (t) => `<div class="flex items-center gap-2 rounded-5 bg-white px-3 py-2.5 ring-1 ring-neutral-200">
-              ${icon("check-circle", 16, "#0078F0")}<span class="text-neutral-700">${t}</span>
-            </div>`,
-          )
-          .join("")}
+  return `<section class="cta-band">
+    <div class="cta-band-in">
+      <p class="h-eyebrow h-eyebrow--light font-sf-mono"><i></i>Start a case</p>
+      <h2 class="cta-band-title">Send your first case.<br><em>We take it from there.</em></h2>
+      <div class="cta-band-actions">
+        <a href="${waLink("Hello Digital Dental Solution, I would like to start a case. Here are the details:")}" target="_blank" rel="noopener" class="pill pill--blue">
+          <span class="pill-ico">${whatsappGlyph(16)}</span><span>WhatsApp the lab</span>${arrowNE(15)}
+        </a>
+        <a href="/contact.html" class="pill pill--light">Contact the lab ${arrowNE(15)}</a>
       </div>
     </div>
   </section>`;
 }
 
+export function footerHTML() {
+  const explore = [
+    { label: "Home", href: "/" },
+    { label: "Services", href: "/services.html" },
+    { label: "Gallery", href: "/gallery.html" },
+    { label: "Workflow", href: "/workflow.html" },
+    { label: "FAQ", href: "/faq.html" },
+    { label: "Contact", href: "/contact.html" },
+  ];
+  const quickServices = ["clear-aligner-planning", "clear-aligner-manufacturing", "zirconia-crowns", "veneers", "implant-planning", "home-intraoral-scan"]
+    .map((id) => SERVICES.find((s) => s.id === id))
+    .filter(Boolean);
+  const marqueeItems = ["Digital Dental Solution", "Est. 2018", "Gujranwala · Lahore", "Clear aligners", "Crowns & veneers", "Implant planning"];
+  const marqueeUnit = (hidden) =>
+    `<div class="sf-marquee-unit"${hidden ? ' aria-hidden="true"' : ""}>${marqueeItems
+      .map((t) => `<span>${t}</span><i aria-hidden="true">✦</i>`)
+      .join("")}</div>`;
+
+  return `<footer class="sf" id="contact" data-header-dark>
+    <div class="sf-cta">
+      <p class="h-eyebrow h-eyebrow--light font-sf-mono"><i></i>Start a case</p>
+      <h2 class="sf-title">Send your first case.<br><em>We take it from there.</em></h2>
+      <div class="sf-cta-row">
+        <a href="${waLink("Hello Digital Dental Solution, I would like to start a case. Here are the details:")}" target="_blank" rel="noopener" class="pill pill--blue magnetic" data-cursor="Chat">
+          <span class="pill-ico">${whatsappGlyph(16)}</span><span class="hero-cta-label">Start a case on WhatsApp</span>${arrowNE(15)}
+        </a>
+        <p class="sf-cta-note">Send the scans and prescription on WhatsApp. We confirm the price and the delivery time there. No online payment on this website.</p>
+      </div>
+    </div>
+
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <a href="/" aria-label="${SITE.name} home" class="sf-logo">${logoHTML({ dark: true, size: 44 })}</a>
+        <p class="sf-brand-text">Digital dental lab for clinics: clear aligners, zirconia and E-max crowns, veneers, implant planning and home intraoral scans.</p>
+        <div class="sf-socials">
+          ${[{ name: "WhatsApp", icon: "whatsapp", href: waLink(WHATSAPP_DEFAULT_MESSAGE) }, ...[...SITE.socials].reverse()]
+            .map((s) => `<a href="${s.href}" target="_blank" rel="noopener" class="sf-social" aria-label="${s.name}" title="${s.name}">${brandIcon(s.icon)}</a>`)
+            .join("")}
+        </div>
+      </div>
+
+      <div class="sf-col">
+        <p class="sf-h font-sf-mono">Explore</p>
+        ${explore.map((l) => `<a class="sf-link" href="${l.href}">${l.label}</a>`).join("")}
+      </div>
+
+      <div class="sf-col">
+        <p class="sf-h font-sf-mono">Services</p>
+        ${quickServices.map((s) => `<a class="sf-link" href="/services.html#${s.id}">${s.name}</a>`).join("")}
+        <a class="sf-link sf-link--accent" href="/services.html">All 12 services ${arrowNE(13)}</a>
+      </div>
+
+      <div class="sf-col">
+        <p class="sf-h font-sf-mono">Contact</p>
+        <a class="sf-link" href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener">WhatsApp ${SITE.phoneDisplay}</a>
+        <a class="sf-link" href="mailto:${SITE.email}">${SITE.email}</a>
+        <p class="sf-plain">${SITE.hours}</p>
+        <p class="sf-plain">exocad · 3Shape · OnyxCeph</p>
+      </div>
+
+      <div class="sf-col sf-col--where">
+        <p class="sf-h font-sf-mono">Where we work</p>
+        ${SITE.locations
+          .map(
+            (l) =>
+              `<p class="sf-place"><span class="sf-city">${l.city}</span><span class="sf-place-label">${l.label}</span><span class="sf-address">${l.address}</span></p>`,
+          )
+          .join("")}
+      </div>
+    </div>
+
+    <div class="sf-marquee" aria-hidden="true">
+      <div class="sf-marquee-track">${marqueeUnit(false)}${marqueeUnit(true)}</div>
+    </div>
+
+    <div class="sf-bottom">
+      <p>© 2026 ${SITE.name}. All rights reserved.</p>
+      <p class="sf-credit">Lab photos: Formlabs Inc. (CC BY 2.0) and Tiia Monto (CC BY 4.0) · CAD screens and footage: the lab</p>
+      <button id="cookie-settings-button" type="button" class="sf-cookie">Cookie Settings</button>
+    </div>
+  </footer>`;
+}
+
+export function floatHTML() {
+  return `<a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="float-wa float-wa--solo">
+    ${whatsappGlyph(24)}
+  </a>`;
+}
+
+/* Inner-page compact CTA is no longer bundled with the route links? Kept simple. */
 export function pageHeroHTML({ eyebrow, title, subtitle }) {
-  return `<section class="relative w-full overflow-hidden">
-    <div class="pointer-events-none absolute inset-x-0 top-0 h-[70vh] bg-[radial-gradient(60%_60%_at_50%_0%,rgba(217,236,255,0.9),rgba(255,255,255,0)_70%)]"></div>
-    <div class="pointer-events-none absolute -top-24 right-[10%] h-64 w-64 rounded-full bg-brand-100/70 blur-3xl"></div>
-    <div class="relative mx-auto flex w-full max-w-[1200px] flex-col items-center gap-4 px-4 pb-10 pt-28 text-center md:pb-14 md:pt-36 FadeOpacityIn">
-      <p class="font-sf-mono text-xs uppercase tracking-wider text-brand-600">${eyebrow}</p>
-      <h1 class="max-w-4xl pb-0.5 text-center text-[44px] font-ivy-pesto font-normal leading-[1.15] tracking-[-0.02em] md:text-[58px] MeetInstructGradient">${title}</h1>
-      <p class="max-w-2xl text-center text-t3 max-md:text-body text-neutral-500 font-regular">${subtitle}</p>
+  return `<section class="phero">
+    <div class="phero-in">
+      <p class="h-eyebrow font-sf-mono"><i></i>${eyebrow}</p>
+      <h1 class="phero-title">${title}</h1>
+      <p class="phero-sub">${subtitle}</p>
     </div>
   </section>`;
 }
@@ -147,25 +141,118 @@ export function renderShell() {
   return `${headerHTML()}
     <main id="page-main" tabindex="-1" class="flex min-h-[90vh] flex-col pt-[58px] outline-none md:pt-[70px]"></main>
     ${footerHTML()}
-    ${floatHTML()}`;
+    ${floatHTML()}
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="page-wipe" id="page-wipe" aria-hidden="true"><span class="page-wipe-mark">Digital Dental Solution</span></div>`;
 }
 
 /* ------------------------------------------------------------------------- */
 
 export function initShell({ container, lenis }) {
   const header = document.getElementById("site-header");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Full-width header at the top, compact floating bar after scroll ---------- */
+  /* ---------- Header state + tone over dark sections ---------- */
   let headerState = header.dataset.state || "top";
+  let headerTone = header.dataset.tone || "light";
+  const darkSections = [...document.querySelectorAll("[data-header-dark]")];
   function updateHeader() {
     const next = container.scrollTop > HEADER_STATE_AT ? "scrolled" : "top";
-    if (next === headerState) return;
-    headerState = next;
-    header.dataset.state = next;
+    if (next !== headerState) {
+      headerState = next;
+      header.dataset.state = next;
+    }
+    let dark = false;
+    for (const s of darkSections) {
+      const r = s.getBoundingClientRect();
+      if (r.top <= 54 && r.bottom > 54) {
+        dark = true;
+        break;
+      }
+    }
+    // The hero film: full-bleed dark on desktop stage 2, top film on phones.
+    const hero = document.querySelector("[data-hero]");
+    if (!dark && hero) {
+      const media = hero.querySelector(".hero-media");
+      if (window.innerWidth < 1024) {
+        if (media && container.scrollTop < media.offsetHeight - 60) dark = true;
+      } else {
+        const hr = hero.getBoundingClientRect();
+        const range = hr.height - window.innerHeight;
+        if (hr.top <= 54 && hr.bottom > 54 && range > 0 && -hr.top / range > 0.42) dark = true;
+      }
+    }
+    const tone = dark ? "dark" : "light";
+    if (tone !== headerTone) {
+      headerTone = tone;
+      header.dataset.tone = tone;
+    }
   }
   container.addEventListener("scroll", updateHeader, { passive: true });
   window.addEventListener("resize", updateHeader);
   updateHeader();
+
+  /* ---------- Thin scroll progress bar (LAVA) ---------- */
+  const progress = document.getElementById("scroll-progress");
+  if (progress) {
+    const updateProgress = () => {
+      const max = container.scrollHeight - container.clientHeight;
+      const p = max > 0 ? Math.min(Math.max(container.scrollTop / max, 0), 1) : 0;
+      progress.style.transform = `scaleX(${p.toFixed(4)})`;
+      progress.classList.toggle("is-on", container.scrollTop > 24);
+    };
+    container.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    updateProgress();
+  }
+
+  /* ---------- Page transition wipe (Aventura between-pages overlay) ---------- */
+  const wipe = document.getElementById("page-wipe");
+  if (wipe) {
+    try {
+      if (sessionStorage.getItem(WIPE_KEY) === "1") {
+        sessionStorage.removeItem(WIPE_KEY);
+        wipe.classList.add("is-in");
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            wipe.classList.remove("is-in");
+            wipe.classList.add("is-out");
+            window.setTimeout(() => wipe.classList.remove("is-out"), 900);
+          });
+        });
+      }
+    } catch {}
+
+    if (!reduce) {
+      document.addEventListener("click", (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
+        if (!a || a.hasAttribute("download") || a.dataset.noWipe !== undefined) return;
+        const target = (a.getAttribute("target") || "").toLowerCase();
+        if (target && target !== "_self") return;
+        const href = a.getAttribute("href") || "";
+        if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+        let url;
+        try {
+          url = new URL(a.href, location.href);
+        } catch {
+          return;
+        }
+        if (url.origin !== location.origin) return;
+        if (url.href === location.href) return;
+        if (url.pathname === location.pathname && url.search === location.search) return;
+        e.preventDefault();
+        try {
+          sessionStorage.setItem(WIPE_KEY, "1");
+        } catch {}
+        wipe.classList.remove("is-out");
+        wipe.classList.add("is-in");
+        window.setTimeout(() => {
+          window.location.href = url.href;
+        }, 620);
+      });
+    }
+  }
 
   /* ---------- Highlight a service card when arriving with a #hash ---------- */
   if (location.hash) {

@@ -4,5 +4,6 @@
   <url><loc>https://digital-dental-solution.vercel.app/services.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://digital-dental-solution.vercel.app/gallery.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://digital-dental-solution.vercel.app/workflow.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://digital-dental-solution.vercel.app/faq.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://digital-dental-solution.vercel.app/contact.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

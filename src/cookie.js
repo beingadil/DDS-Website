@@ -1,20 +1,13 @@
 const STORAGE_KEY = "dds-cookie-consent";
 
-const BTN_REJECT =
-  "lg-btn lg-btn--plain group flex w-full items-center justify-center p-2 text-xs font-medium cursor-pointer";
-const BTN_ACCEPT =
-  "lg-btn lg-btn--prominent group flex w-full items-center justify-center p-2 text-xs font-medium cursor-pointer";
-
 function bannerMarkup() {
-  return `<div class="fixed bottom-0 left-0 z-100 p-4">
-    <div class="dark flex flex-col justify-start items-start gap-4 p-4 rounded-5 shadow-lg max-w-[300px] w-full bg-neutral-950 cookie-banner" data-glass-scheme="dark">
-      <div class="flex flex-col gap-1.5 text-neutral-0">
-        <h3 class="text-sm font-semibold">Cookie Settings</h3>
-        <p class="text-xs text-neutral-400">We use cookies to remember your choice and to help us understand how this site is used. You can change your choice at any time from the footer.</p>
-      </div>
-      <div class="flex items-center gap-2 w-full">
-        <button type="button" data-cookie-choice="reject" class="${BTN_REJECT}"><span class="text-xs font-medium">Reject</span></button>
-        <button type="button" data-cookie-choice="accept" class="${BTN_ACCEPT}"><span class="text-xs font-medium">Accept</span></button>
+  return `<div class="cookie-wrap">
+    <div class="cookie-card cookie-banner" role="dialog" aria-label="Cookie settings">
+      <p class="cookie-kicker font-sf-mono">Cookies</p>
+      <p class="cookie-text">We use cookies to remember your choice and to understand how this site is used. You can change your choice at any time from the footer.</p>
+      <div class="cookie-actions">
+        <button type="button" data-cookie-choice="reject" class="cookie-btn"><span>Reject</span></button>
+        <button type="button" data-cookie-choice="accept" class="cookie-btn cookie-btn--ink"><span>Accept</span></button>
       </div>
     </div>
   </div>`;

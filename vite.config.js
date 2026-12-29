@@ -20,6 +20,7 @@ export default defineConfig({
         gallery: resolve(import.meta.dirname, "gallery.html"),
         workflow: resolve(import.meta.dirname, "workflow.html"),
         contact: resolve(import.meta.dirname, "contact.html"),
+        faq: resolve(import.meta.dirname, "faq.html"),
       },
     },
   },

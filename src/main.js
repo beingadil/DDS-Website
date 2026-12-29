@@ -1,5 +1,9 @@
 import "./style.css";
 import "./liquid-glass.css";
+import "./home/base.css";
+import "./home/hero.css";
+import "./home/sections.css";
+import "./home/sections2.css";
 import "./gsap.js";
 import Lenis from "lenis";
 import { renderShell, initShell } from "./shell.js";
@@ -7,6 +11,7 @@ import { mountHeader } from "./header.jsx";
 import { initCookie } from "./cookie.js";
 import { initIntro } from "./intro.js";
 import { initReveal } from "./reveal.js";
+import { initCursor, initMagnetic } from "./cursor.js";
 import { initStringTune } from "./string-tune.js";
 import { initLightbox } from "./lightbox.js";
 import * as home from "./pages/home.js";
@@ -14,8 +19,9 @@ import * as services from "./pages/services.js";
 import * as gallery from "./pages/gallery.js";
 import * as workflow from "./pages/workflow.js";
 import * as contact from "./pages/contact.js";
+import * as faq from "./pages/faq.js";
 
-const PAGES = { home, services, gallery, workflow, contact };
+const PAGES = { home, services, gallery, workflow, contact, faq };
 const requested = document.body.dataset.page || "home";
 const pageName = PAGES[requested] ? requested : "home";
 const page = PAGES[pageName];
@@ -51,6 +57,8 @@ initStringTune({ container });
 initShell({ container, lenis });
 page.init?.({ container, lenis });
 initReveal();
+initCursor();
+initMagnetic();
 initLightbox();
 initCookie();
 
