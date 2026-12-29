@@ -9,7 +9,7 @@ export const SITE = {
   whatsappNumber: "923307124377",
   phoneDisplay: "+92 330 7124377",
   email: "umar.irshad1042@gmail.com",
-  hours: "24 hours",
+  hours: "Monday–Saturday, Closed Sunday",
   googleBusinessProfile: "https://share.google/OvSAuPQbUCKii7fU6",
   locations: [
     {
@@ -225,7 +225,7 @@ export const SERVICES = [
     group: "scan",
     chips: ["iT", "TR", "ME", "PS"],
     bullets: ["Visit at your home or clinic", "Full upper and lower arch scan", "Bite registration and photos", "Files shared with your dentist"],
-    image: "about/treatment-planning.png",
+    image: "about/lab-designer-exocad.jpeg",
   },
 ];
 
@@ -261,7 +261,7 @@ export const HERO_TEMPLATES = {
     {
       title: "Home Intraoral Scan",
       description: "We scan at your home or clinic in Lahore & Gujranwala",
-      image: "about/treatment-planning.png",
+      image: "about/lab-designer-exocad.jpeg",
       chips: ["iT", "TR", "ME", "PS"],
     },
   ],
@@ -351,7 +351,7 @@ export const USE_CASES = [
     prompt:
       "Book a home intraoral scan in Lahore or Gujranwala. I will send my location on WhatsApp and pick a time slot.",
     video: "home-scan.mp4",
-    image: "about/treatment-planning.png",
+    image: "about/lab-designer-exocad.jpeg",
   },
 ];
 
@@ -377,8 +377,8 @@ export const GALLERY_CASES = [
   { title: "Complete Denture Design", tag: "dentures", tagLabel: "Dentures & splints", image: "cad/complete-denture-design.jpeg", note: "Upper and lower complete denture design." },
   { title: "Partial Framework Design", tag: "dentures", tagLabel: "Dentures & splints", image: "cad/partial-framework-design.jpeg", note: "Removable partial framework design." },
   { title: "Occlusal Splint Design", tag: "dentures", tagLabel: "Dentures & splints", image: "cad/splint-design.jpeg", note: "Occlusal splint designed for a night guard case." },
-  { title: "Crossbite — Initial", tag: "aligners", tagLabel: "Aligner cases", image: "cad/crossbite-initial.png", note: "Starting position before aligner treatment." },
-  { title: "Crossbite — Final", tag: "aligners", tagLabel: "Aligner cases", image: "cad/crossbite-final.png", note: "Final position after the approved aligner setup." },
+  { title: "Crossbite — Initial", tag: "aligners", tagLabel: "Aligner cases", image: "cad/crossbite-initial.webp", note: "Starting position before aligner treatment." },
+  { title: "Crossbite — Final", tag: "aligners", tagLabel: "Aligner cases", image: "cad/crossbite-final.webp", note: "Final position after the approved aligner setup." },
 ];
 
 export const HOME_GALLERY_IDS = [0, 2, 4, 7, 9, 11];

@@ -242,8 +242,8 @@ await goto("/", { wait: 2500 });
 const heroReady = JSON.parse(
   await evaluate(
     `JSON.stringify({
-      canvasHidden: document.getElementById('hero-glass').classList.contains('hidden'),
-      fallbackHidden: document.getElementById('hero-fallback').hidden,
+      canvasHidden: document.getElementById('hero-glass')?.classList.contains('hidden') ?? true,
+      fallbackHidden: document.getElementById('hero-fallback')?.hidden ?? false,
       looks: document.querySelectorAll('[data-hero-look]').length,
       looksHidden: document.querySelector('.hero-looks')?.hasAttribute('hidden') || false,
       rows: document.querySelectorAll('.hero-row').length,

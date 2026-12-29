@@ -23,6 +23,7 @@ export function initIntro({ lenis } = {}) {
     try {
       sessionStorage.setItem(STORAGE_KEY, "1");
     } catch {}
+    document.documentElement.classList.remove("intro-pending");
     return;
   }
 
@@ -47,6 +48,7 @@ export function initIntro({ lenis } = {}) {
       </div>`;
     document.body.appendChild(el);
     document.documentElement.classList.add("intro-open");
+    document.documentElement.classList.remove("intro-pending");
     lenis?.stop();
   } catch (e) {
     console.error("intro create failed", e);

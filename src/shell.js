@@ -6,6 +6,15 @@ import { arrowNE } from "./home/ui.js";
 const HEADER_STATE_AT = 28;
 const WIPE_KEY = "dds-wipe";
 
+export const QUICK_SERVICE_IDS = [
+  "clear-aligner-planning",
+  "clear-aligner-manufacturing",
+  "zirconia-crowns",
+  "veneers",
+  "implant-planning",
+  "home-intraoral-scan",
+];
+
 function brandIcon(name) {
   const size = name === "whatsapp" ? 26 : 24;
   return `<img src="/icons/${name}.svg" alt="" width="${size}" height="${size}" style="display:block" />`;
@@ -46,7 +55,7 @@ export function footerHTML() {
     { label: "FAQ", href: "/faq.html" },
     { label: "Contact", href: "/contact.html" },
   ];
-  const quickServices = ["clear-aligner-planning", "clear-aligner-manufacturing", "zirconia-crowns", "veneers", "implant-planning", "home-intraoral-scan"]
+  const quickServices = QUICK_SERVICE_IDS
     .map((id) => SERVICES.find((s) => s.id === id))
     .filter(Boolean);
   const marqueeItems = ["Digital Dental Solution", "Est. 2018", "Gujranwala · Lahore", "Clear aligners", "Crowns & veneers", "Implant planning"];
