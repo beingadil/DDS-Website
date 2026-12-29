@@ -16,8 +16,8 @@ const words = (text) =>
 export function bannerHTML() {
   return `<section class="banner" data-banner aria-labelledby="banner-title">
     <div class="banner-pin">
-      <video class="banner-video" muted loop playsinline preload="metadata" poster="${img("home/hero-mill-poster.jpg")}" aria-hidden="true" tabindex="-1">
-        <source src="${vid("milling.mp4")}" type="video/mp4">
+      <video class="banner-video" muted loop playsinline preload="metadata" poster="${img("home/banner-mill-poster.jpg")}" aria-hidden="true" tabindex="-1">
+        <source src="${vid("dental-milling-lab.mp4")}" type="video/mp4">
       </video>
       <span class="banner-scrim" aria-hidden="true"></span>
       <div class="banner-in">
@@ -42,11 +42,7 @@ export function initBanner({ container } = {}) {
   const video = banner.querySelector(".banner-video");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Play the milling film a bit faster in this banner.
-  if (video) {
-    video.defaultPlaybackRate = 2;
-    video.playbackRate = 2;
-  }
+
   // Play the film only while the banner is on screen.
   if (video) {
     if (!reduce && "IntersectionObserver" in window) {
