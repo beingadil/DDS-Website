@@ -15,8 +15,8 @@ export function numbersHTML() {
 
       <div class="num-grid">
         <figure class="num-photo reveal">
-          <img src="${img("stock/lab-models.jpg")}" alt="Lab technician holding 3D printed dental models" width="1024" height="684" loading="lazy" decoding="async">
-          <figcaption class="font-sf-mono">Digital production · printed models</figcaption>
+          <img src="${img("home/aligner-manufacturing.webp")}" alt="Gloved hand holding a tray of finished clear aligners" width="1024" height="684" loading="lazy" decoding="async">
+          <figcaption class="font-sf-mono">Digital production · clear aligners</figcaption>
         </figure>
 
         <div class="num-right">

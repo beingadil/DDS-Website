@@ -1,6 +1,6 @@
-// Services — Aventura pinned dark block: one category at a time. Left: photo
-// with a huge italic serif category title. Right: copy, a real CAD screen and
-// the service links. The bottom rail jumps between categories.
+// Services ("Our solutions") — pinned dark block: one category at a time.
+// Calm motion: a category change is one short fade for the photo, the big
+// title and the copy. Scroll picks the category; the bottom rail jumps.
 import { img, SERVICES } from "../data/site.js";
 import { arrowNE } from "./ui.js";
 import { gsap } from "gsap";
@@ -17,10 +17,9 @@ const CATS = [
     n: "01",
     tab: "Aligners",
     big: ["Clear", "aligners"],
-    img: "stock/sla-printer-photon.jpg",
-    alt: "Anycubic Photon P1 MAX SLA resin 3D printer in the lab",
-    small: "cad/crossbite-final.webp",
-    smallAlt: "Aligner set-up in CAD, final position",
+    img: "home/aligner-manufacturing.webp",
+    alt: "Clear aligner tray held in a gloved hand in the lab",
+    fit: "cover",
     title: "Clear aligners, planned and made in-house.",
     copy: "Send the scan and the prescription. We stage the tooth movement, send the set-up for approval, then print and finish every tray in our lab.",
     links: [
@@ -35,10 +34,9 @@ const CATS = [
     n: "02",
     tab: "Crowns & veneers",
     big: ["Crowns &", "veneers"],
-    img: "stock/milling-frame.jpg",
-    alt: "CNC mill cutting a zirconia disc for a crown",
-    small: "cad/crown-design.jpeg",
-    smallAlt: "Anterior crown design with a checked margin line",
+    img: "cad/crown-design.jpeg",
+    alt: "Anterior crown design on a digital dental arch",
+    fit: "contain",
     title: "Crowns and veneers, designed for the mill.",
     copy: "Zirconia, E-max and veneers designed on exocad and 3Shape from your scan. Margins, contacts and occlusion are checked before the file is sent.",
     links: [
@@ -55,10 +53,9 @@ const CATS = [
     n: "03",
     tab: "Implant planning",
     big: ["Implant", "planning"],
-    img: "stock/dental-implants.jpg",
-    alt: "Dental implant models on a dark surface",
-    small: "cad/implant-crown-design.jpeg",
-    smallAlt: "Implant crown designed on a digital model",
+    img: "cad/implant-crown-design.jpeg",
+    alt: "Implant crown designed on a digital model",
+    fit: "contain",
     title: "Implant plans, ready for surgery.",
     copy: "We plan position, angle and depth from CBCT and scans, then send the plan, a surgical guide STL and the matching crown design.",
     links: [
@@ -73,10 +70,9 @@ const CATS = [
     n: "04",
     tab: "Scan service",
     big: ["Home", "scan service"],
-    img: "about/lab-designer-exocad.jpeg",
-    alt: "Digital dental scan overlay on a tablet at a clinic",
-    small: "",
-    smallAlt: "",
+    img: "home/why-clinics-choose-us.webp",
+    alt: "Intraoral scanner cart with a digital scan on screen",
+    fit: "cover",
     title: "Scans at your clinic or your patient's home.",
     copy: "No scanner at your clinic? In Lahore and Gujranwala we visit with an intraoral scanner, capture both arches and send the files straight to the lab.",
     spec: "iTero · TRIOS · Medit · Primescan · open STL",
@@ -96,12 +92,11 @@ function linksHTML(cat) {
 
 function slideHTML(c, i) {
   return `<article class="svc-slide${i === 0 ? " is-active" : ""}" data-svc-slide="${i}">
-    <figure class="svc-mimg"><img src="${img(c.img)}" alt="${c.alt}" loading="lazy" decoding="async"></figure>
+    <figure class="svc-mimg" data-fit="${c.fit}"><img src="${img(c.img)}" alt="${c.alt}" loading="lazy" decoding="async"></figure>
     <p class="svc-kicker font-sf-mono">Our solutions:</p>
     <h3 class="svc-h">${c.title}</h3>
     <div class="svc-top">
       <p class="svc-copy">${c.copy}</p>
-      ${c.small ? `<figure class="svc-small"><img src="${img(c.small)}" alt="${c.smallAlt}" loading="lazy" decoding="async"></figure>` : ""}
     </div>
     ${c.spec ? `<p class="svc-spec font-sf-mono">${c.spec}</p>` : ""}
     <ul class="svc-links">${linksHTML(c)}</ul>
@@ -115,11 +110,12 @@ export function servicesHTML() {
         <div class="svc-imgs">
           ${CATS.map(
             (c, i) =>
-              `<figure class="svc-img${i === 0 ? " is-active" : ""}" data-svc-img="${i}"><img src="${img(c.img)}" alt="${c.alt}" loading="lazy" decoding="async"></figure>`,
+              `<figure class="svc-img${i === 0 ? " is-active" : ""}" data-svc-img="${i}" data-fit="${c.fit}"><img src="${img(c.img)}" alt="${c.alt}" loading="lazy" decoding="async"></figure>`,
           ).join("")}
         </div>
         <span class="svc-shade" aria-hidden="true"></span>
         <p class="svc-tag font-sf-mono"><i></i>What we make</p>
+        <p class="svc-count font-sf-mono" aria-hidden="true"><span class="svc-count-cur">${CATS[0].n}</span><span class="svc-count-sep">/</span><span>${String(CATS.length).padStart(2, "0")}</span></p>
         <div class="svc-bigs" aria-hidden="true">
           ${CATS.map(
             (c, i) =>
@@ -156,6 +152,7 @@ export function initServices({ container, lenis } = {}) {
   const bigs = [...section.querySelectorAll("[data-svc-big]")];
   const tabs = [...section.querySelectorAll("[data-svc-jump]")];
   const bars = [...section.querySelectorAll("[data-svc-bar]")];
+  const count = section.querySelector(".svc-count-cur");
   const total = slides.length;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scroller = container || document.getElementById("instruct-main-container");
@@ -186,6 +183,7 @@ export function initServices({ container, lenis } = {}) {
         if (i === idx) el.setAttribute("aria-current", "true");
         else el.removeAttribute("aria-current");
       });
+      if (count) count.textContent = CATS[idx].n;
     }
     bars.forEach((bar, i) => {
       bar.style.transform = `scaleX(${i < idx ? 1 : i === idx ? u : 0})`;
@@ -202,7 +200,7 @@ export function initServices({ container, lenis } = {}) {
 
   tabs.forEach((tab) => tab.addEventListener("click", () => jumpTo(Number(tab.dataset.svcJump))));
 
-  if (reduce || !window.matchMedia("(min-width: 1024px)").matches) {
+  if (reduce) {
     section.classList.add("is-calm");
     paint(0);
     return;

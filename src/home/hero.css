@@ -6,7 +6,7 @@
 .hero-pin{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;background:#f2f0ea;isolation:isolate}
 .hero-media{position:absolute;left:40%;top:0;width:60%;height:100%;z-index:0;overflow:hidden;background:#070a0c;will-change:left,width}
 .hero-media-inner{position:absolute;inset:0;will-change:transform}
-.hero-video{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.66) contrast(1.1)}
+.hero-video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(1) brightness(.66) contrast(1.1)}
 .hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,11,14,.42) 0%,rgba(8,11,14,.08) 26%),linear-gradient(180deg,rgba(8,11,14,.28) 0%,rgba(8,11,14,.06) 40%,rgba(8,11,14,.34) 100%)}
 .hero-panel{position:absolute;left:0;top:0;bottom:0;width:46%;z-index:1;background:#f2f0ea;pointer-events:none;will-change:transform}
 .hero-panel::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:16vw;background:linear-gradient(90deg,#f2f0ea 0%,rgba(242,240,234,0) 100%)}
@@ -54,30 +54,30 @@
 .hero-proof li{display:inline-flex;align-items:center;gap:8px}
 .hero-proof li::before{content:"";width:4px;height:4px;border-radius:999px;background:#3b9bff}
 
-/* Phones: static stack */
+/* Phones: same split hero and pinned scroll as desktop, sized to fit */
 @media (max-width:1023px){
-  .hero{height:auto}
-  .hero-pin{position:relative;height:auto;min-height:0;display:flex;flex-direction:column}
-  .hero-media{position:relative;left:auto;top:auto;width:100%;height:58svh;min-height:360px;order:-1}
-  .hero-media::after{background:linear-gradient(0deg,rgba(8,11,14,.5) 0%,rgba(8,11,14,0) 40%)}
-  .hero-panel,.hero-rule,.hero-scrim,.hero-scroll,.hero-stage1 .hero-note{display:none}
-  .hero-content{position:relative;inset:auto;width:100%;padding:8px 20px 34px;align-items:flex-start;pointer-events:auto}
-  .hero-title{position:static;transform:none;padding:24px 20px 0;text-align:left;font-size:clamp(44px,11vw,76px);mix-blend-mode:normal;color:#101820}
-  .hero-title .hero-line--italic .hero-line-inner{color:#0064c8}
-  .hero-stage1{position:static;width:100%;margin-top:18px;justify-content:flex-start}
-  .hero-stage2{position:static;width:100%;margin:22px 0 0;text-align:left;align-items:flex-start;transform:none;pointer-events:auto}
-  .hero-eyebrow{border-color:rgba(16,24,32,.16);background:none;color:#48535f}
-  .hero-title2{display:none}
-  .hero-lede{color:#3c4652;max-width:none}
-  .hero-actions{justify-content:flex-start}
-  .hero-ghost{color:#101820;border-color:rgba(16,24,32,.3)}
-  .hero-proof{justify-content:flex-start;border-top-color:rgba(16,24,32,.14);color:#48535f}
-  .hero-proof li::before{background:#0078f0}
-  .hero-caption{left:auto;right:14px;top:14px;font-size:9.5px}
+  .hero-pin{min-height:560px}
+  .hero-title{padding:0 clamp(10px,3.2vw,56px);font-size:clamp(36px,12.4vw,160px)}
+  .hero-content{padding:clamp(76px,11vh,140px) clamp(14px,4vw,56px) clamp(18px,3vh,50px)}
+  .hero-stage1{left:clamp(14px,4vw,56px);right:clamp(14px,4vw,56px);bottom:clamp(18px,3.4vh,46px);gap:12px}
+  .hero-where{gap:4px}
+  .hero-label{font-size:9px}
+  .hero-places{font-size:clamp(15px,4.4vw,20px)}
+  .hero-note{margin:0;max-width:15em;font-size:11px;line-height:1.45}
+  .hero-scroll{right:14px;top:78px;width:62px;height:62px}
+  .hero-caption{left:calc(40% + 12px);top:80px;font-size:9px;padding:6px 10px}
+  .hero-stage2{width:90%}
+  .hero-eyebrow{font-size:9px;padding:6px 10px}
+  .hero-title2{margin-top:12px;font-size:clamp(34px,8.6vw,104px)}
+  .hero-lede{margin-top:12px;font-size:13.5px;line-height:1.5}
+  .hero-actions{gap:8px 16px;margin-top:14px}
+  .hero-cta{padding:7px 18px 7px 7px;font-size:14px}
+  .hero-cta-icon{width:34px;height:34px}
+  .hero-ghost{padding:8px 2px;font-size:14px}
+  .hero-proof{gap:6px 14px;margin-top:14px;padding-top:10px;font-size:9px}
 }
 @media (max-width:639px){
   .hero-caption{display:none}
-  .hero-proof{gap:6px 14px;font-size:10px}
 }
 
 /* Reduced motion: same static stack as phones (JS adds .is-static) */

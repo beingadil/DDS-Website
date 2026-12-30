@@ -12,8 +12,8 @@ const ITEMS = [
     n: "01",
     name: "Intraoral scan",
     desc: "We scan with Panda P3 and Shining 3D scanners. Send STL, PLY or a scanner link from your own scanner, or book our home scan in Lahore and Gujranwala. We check the data, trim the model and set the case up.",
-    img: "about/lab-designer-exocad.jpeg",
-    alt: "Digital dental scan overlay on a tablet at a clinic",
+    img: "home/why-clinics-choose-us.webp",
+    alt: "Intraoral scanner cart with a digital scan on screen",
     fit: "cover",
   },
   {
@@ -44,8 +44,8 @@ const ITEMS = [
     n: "05",
     name: "SLA 3D printing & milling",
     desc: "Models and aligner trays print on our SLA resin printers, including the Photon Cubic P1. Zirconia and E-max cases go to our mill. Mill-ready STL files for your lab, or we make the aligners in-house.",
-    img: "stock/sla-printer-photon.jpg",
-    alt: "Anycubic Photon P1 MAX SLA resin 3D printer in the lab",
+    img: "home/hero-print-poster.jpg",
+    alt: "Resin 3D printer building a dental model on the build plate",
     fit: "cover",
   },
   {
@@ -53,8 +53,8 @@ const ITEMS = [
     name: "Quality check & delivery",
     desc: "Every case is checked against the prescription before it is sent. Files arrive on WhatsApp or email; aligner cases ship to your clinic.",
     img: "stock/quality-check-glazing.jpg",
-    alt: "Crown being glazed and checked after milling",
-    fit: "contain",
+    alt: "Milling spindle cutting a zirconia crown",
+    fit: "cover",
   },
 ];
 
@@ -125,7 +125,7 @@ export function initTech({ container, lenis } = {}) {
   };
   items.forEach((item) => item.addEventListener("click", () => jumpTo(Number(item.dataset.techJump))));
 
-  if (reduce || !window.matchMedia("(min-width: 1024px)").matches) {
+  if (reduce) {
     section.classList.add("is-calm");
     paint(0);
     return;

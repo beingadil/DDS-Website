@@ -32,9 +32,18 @@
 .pill-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;background:rgba(255,255,255,.16);flex:none}
 .pill:focus-visible{outline:2px solid #0078f0;outline-offset:3px}
 
+/* ---- One shared frosted header on every page ------------------------------- */
+#site-header .header-row{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(18px) saturate(1.5)!important;backdrop-filter:blur(18px) saturate(1.5)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 16px 40px -22px rgba(6,10,14,.35)}
+@media (forced-colors:active){#site-header .header-row{background:Canvas;color:CanvasText;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none;outline:1px solid CanvasText}}
+/* Nav links sit flat inside the one header bar; no extra pills around them. */
+#site-header .nav-capsule{background:transparent;box-shadow:none;padding:0;gap:2px}
+#site-header .nav-capsule a,#site-header .nav-capsule button{background:transparent;box-shadow:none}
+#site-header .nav-capsule a[aria-current="page"],#site-header .nav-capsule button[aria-current="page"]{color:#0064c8!important}
 /* ---- Header over dark sections: keep the glass pill readable --------------- */
-#site-header[data-tone="dark"] .header-row{background:rgba(13,20,28,.8);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 40px -18px rgba(0,0,0,.6)}
-#site-header[data-tone="dark"] .nav-capsule{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#site-header[data-tone="dark"] .header-row{background:rgba(13,20,28,.8);-webkit-backdrop-filter:blur(18px) saturate(1.3)!important;backdrop-filter:blur(18px) saturate(1.3)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 40px -18px rgba(0,0,0,.6)}
+#site-header[data-tone="dark"] .nav-capsule{background:transparent;box-shadow:none}
+#site-header[data-tone="dark"] .nav-capsule a,#site-header[data-tone="dark"] .nav-capsule button{background:transparent;box-shadow:none}
+#site-header[data-tone="dark"] .nav-capsule a[aria-current="page"],#site-header[data-tone="dark"] .nav-capsule button[aria-current="page"]{color:#7fbfff!important}
 #site-header[data-tone="dark"] .header-row,
 #site-header[data-tone="dark"] .nav-capsule button,
 #site-header[data-tone="dark"] .nav-capsule a{color:#f2f0ea!important}

@@ -129,7 +129,10 @@ export function initHero({ container, lenis } = {}) {
     });
   });
 
-  if (reduce) return;
+  if (reduce) {
+    hero.classList.add("is-static");
+    return;
+  }
 
   // ---- Stage 1 entrance (after the intro loader starts to lift) -----------
   const title1 = hero.querySelectorAll(".hero-title .hero-line-inner");
@@ -182,9 +185,9 @@ export function initHero({ container, lenis } = {}) {
     window.setTimeout(runEntrance, 80);
   }
 
-  // ---- Stage 1 → stage 2 pinned scroll (desktop, motion allowed) -----------
+  // ---- Stage 1 → stage 2 pinned scroll (desktop and phone, motion allowed) --
   const mm = gsap.matchMedia();
-  mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
     gsap.set(stage2, { autoAlpha: 0 });
     gsap.set(stage2Lines, { yPercent: 112 });
     gsap.set([eyebrow, lede, actions, proof], { autoAlpha: 0, y: 18 });

@@ -22,7 +22,7 @@ export function goalHTML() {
       <div class="goal-side">
         <p class="h-eyebrow font-sf-mono"><i></i>Our goal</p>
         <figure class="goal-photo">
-          <img src="${img("stock/lab-team.jpg")}" alt="Dental lab team working at CAD workstations" width="1024" height="683" loading="lazy" decoding="async">
+          <img src="${img("about/lab-designer-exocad.jpeg")}" alt="Lab technician checking a dental CAD case on exocad" width="1024" height="683" loading="lazy" decoding="async">
         </figure>
         <a class="pill pill--ink" href="/workflow.html">How we work ${arrowNE(15)}</a>
       </div>
@@ -45,7 +45,7 @@ export function initGoal({ container } = {}) {
   const words = [...text.querySelectorAll(".goal-w")];
 
   const mm = gsap.matchMedia();
-  mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
     const tw = gsap.fromTo(
       words,
       { opacity: 0.16 },

@@ -16,8 +16,8 @@
 .tech-fig{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.05);transition:opacity .6s ease,transform 1.2s cubic-bezier(.22,1,.36,1)}
 .tech-fig.is-active{opacity:1;transform:scale(1)}
 .tech-fig img{width:100%;height:100%;display:block}
-.tech-fig[data-fit="cover"] img{object-fit:cover}
-.tech-fig[data-fit="contain"] img{object-fit:contain;padding:7%}
+.tech-fig[data-fit="cover"] img{object-fit:cover;object-position:center}
+.tech-fig[data-fit="contain"] img{object-fit:contain;object-position:center;padding:7%}
 .tech-list{display:flex;flex-direction:column;min-width:0;border-top:1px solid rgba(16,24,32,.16)}
 .tech-item{display:flex;flex-direction:column;width:100%;padding:clamp(8px,1.6vh,17px) 0;border:0;border-bottom:1px solid rgba(16,24,32,.16);background:none;text-align:left;cursor:pointer;color:inherit;font-family:inherit}
 .tech-item-row{display:flex;align-items:baseline;gap:14px}
@@ -28,7 +28,21 @@
 .tech-item:focus-visible{outline:2px solid #0078f0;outline-offset:3px;border-radius:4px}
 .tech-desc,.tech-thumb{display:none}
 
-/* Static fallback: phones and reduced motion (JS adds .is-calm) */
+/* Phones: same pinned tools scroll as desktop, one column */
+@media (max-width:1023px){
+  .tech:not(.is-calm) .tech-scroll{height:420svh}
+  .tech:not(.is-calm) .tech-pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden}
+  .tech:not(.is-calm) .tech-stage{grid-template-columns:minmax(0,1fr);gap:10px;padding:72px 16px 12px;align-content:center}
+  .tech:not(.is-calm) .tech-count b{font-size:44px}
+  .tech:not(.is-calm) .tech-count span{font-size:10px}
+  .tech:not(.is-calm) .tech-tile{width:100%;aspect-ratio:16/10;max-height:36svh;border-radius:18px}
+  .tech:not(.is-calm) .tech-list{border-top:1px solid rgba(16,24,32,.16)}
+  .tech:not(.is-calm) .tech-item{padding:7px 0}
+  .tech:not(.is-calm) .tech-item-n{font-size:9px}
+  .tech:not(.is-calm) .tech-item-name{font-size:clamp(18px,4.8vw,24px)}
+}
+
+/* Static fallback: reduced motion (JS adds .is-calm) */
 .tech.is-calm .tech-scroll{height:auto}
 .tech.is-calm .tech-pin{position:relative;height:auto;min-height:0;display:block;overflow:visible}
 .tech.is-calm .tech-stage{display:block;padding:10px 20px clamp(56px,9vh,84px)}
@@ -51,7 +65,7 @@
 .num-lede{margin:0;max-width:26em;font-size:clamp(15px,1.1vw,17px);line-height:1.62;color:#b9c4cf;text-align:right}
 .num-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
 .num-photo{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#0a1017}
-.num-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:grayscale(.35) contrast(1.04) brightness(.92)}
+.num-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;display:block;filter:grayscale(.35) contrast(1.04) brightness(.92)}
 .num-photo figcaption{position:absolute;left:18px;bottom:16px;padding:7px 12px;border-radius:999px;background:rgba(8,12,16,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:var(--font-sf-mono),monospace;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,240,234,.9)}
 .num-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0 0 clamp(22px,3.6vh,34px);border-bottom:1px solid rgba(242,240,234,.14)}
 .num-stat{display:flex;flex-direction:column-reverse;gap:8px}
@@ -87,7 +101,7 @@
 .work-rail:focus-visible{outline:2px solid #0078f0;outline-offset:-2px}
 .work-card{flex:none;width:clamp(250px,26vw,380px);display:flex;flex-direction:column;gap:14px;padding:0;border:0;background:none;text-align:left;color:inherit;cursor:pointer;font-family:inherit}
 .work-fig{position:relative;margin:0;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#e6e2d8}
-.work-fig img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.work-fig img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .8s cubic-bezier(.22,1,.36,1)}
 .work-card:hover .work-fig img{transform:scale(1.05)}
 .work-open{position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:rgba(242,240,234,.92);color:#101820;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .3s ease,transform .4s cubic-bezier(.22,1,.36,1)}
 .work-card:hover .work-open,.work-card:focus-visible .work-open{opacity:1;transform:none}

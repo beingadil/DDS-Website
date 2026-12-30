@@ -1,109 +1,97 @@
-// Full-width statement banner (Aventura banner + LAVA intro statement):
-// the lab's milling film behind a huge serif line that fills in word by word.
+// "Inside the lab" banner: a full-bleed film between Services and Digital
+// tools. Scroll drives the film frame by frame (milling, firing, finishing,
+// delivered); there is no overlay copy, no ad and no baked-in text.
+// On phones it is the same pinned full-screen film.
+// Under reduced motion it stays a still poster.
 import { img, vid } from "../data/site.js";
-import { arrowNE } from "./ui.js";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const words = (text) =>
-  text
-    .split(" ")
-    .map((w) => `<span class="bw">${w}</span>`)
-    .join(" ");
+const FALLBACK_DURATION = 9.79;
 
 export function bannerHTML() {
-  return `<section class="banner" data-banner aria-labelledby="banner-title">
-    <div class="banner-pin">
-      <video class="banner-video" muted loop playsinline preload="metadata" poster="${img("home/banner-mill-poster.jpg")}" aria-hidden="true" tabindex="-1">
-        <source src="${vid("dental-milling-lab.mp4")}" type="video/mp4">
-      </video>
-      <span class="banner-scrim" aria-hidden="true"></span>
-      <div class="banner-in">
-        <p class="banner-eyebrow font-sf-mono"><i></i>The lab behind the case</p>
-        <h2 id="banner-title" class="banner-title" data-banner-text>
-          <span class="banner-line">${words("Send the scan.")}</span>
-          <span class="banner-line banner-line--italic">${words("Get the case back.")}</span>
-        </h2>
-        <div class="banner-foot">
-          <p class="font-sf-mono">12–24h CAD turnaround · ~95% first-pass approval</p>
-          <a class="pill pill--light" href="/workflow.html">See the workflow ${arrowNE(15)}</a>
-          <p class="font-sf-mono">Gujranwala · Lahore</p>
-        </div>
+  return `<section class="banner" data-banner data-header-dark aria-label="Inside the lab: a crown goes from milling to delivery">
+    <div class="banner-scroll">
+      <div class="banner-pin">
+        <figure class="banner-media">
+          <video class="banner-video" muted playsinline preload="auto" poster="${img("home/lab-flythrough-poster.jpg")}" aria-hidden="true" tabindex="-1">
+            <source src="${vid("lab-flythrough.mp4")}" type="video/mp4">
+          </video>
+          <span class="banner-shade" aria-hidden="true"></span>
+        </figure>
       </div>
     </div>
   </section>`;
 }
 
-export function initBanner({ container } = {}) {
+export function initBanner({ container, lenis } = {}) {
   const banner = document.querySelector("[data-banner]");
   if (!banner) return;
   const video = banner.querySelector(".banner-video");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scroller = container || document.getElementById("instruct-main-container");
 
+  let duration = FALLBACK_DURATION;
+  let trigger = null;
+  let targetTime = 0;
 
-  // Play the film only while the banner is on screen.
+  const useRealDuration = () => {
+    if (video && Number.isFinite(video.duration) && video.duration > 0) duration = video.duration;
+    if (trigger) targetTime = trigger.progress * duration;
+  };
   if (video) {
-    if (!reduce && "IntersectionObserver" in window) {
-      new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) video.play().catch(() => {});
-          else video.pause();
-        },
-        { threshold: 0.12 },
-      ).observe(banner);
-    } else {
+    useRealDuration();
+    video.addEventListener("loadedmetadata", useRealDuration);
+    video.addEventListener("durationchange", useRealDuration);
+  }
+
+  if (reduce) {
+    banner.classList.add("is-calm");
+    if (video) {
       video.autoplay = false;
       video.pause();
     }
+    return;
   }
 
-  if (reduce) return;
-  const text = banner.querySelector("[data-banner-text]");
-  if (!text) return;
-
-  const mm = gsap.matchMedia();
-  mm.add("(min-width: 768px)", () => {
-    const tw = gsap.fromTo(
-      text.querySelectorAll(".bw"),
-      { opacity: 0.16 },
-      {
-        opacity: 1,
-        stagger: 0.14,
-        ease: "none",
-        scrollTrigger: {
-          trigger: banner,
-          scroller: container || undefined,
-          start: "top 78%",
-          end: "center 46%",
-          scrub: 0.5,
-        },
-      },
-    );
-    const pv = gsap.fromTo(
-      video,
-      { scale: 1.14, yPercent: -3 },
-      {
-        scale: 1.02,
-        yPercent: 2,
-        ease: "none",
-        scrollTrigger: {
-          trigger: banner,
-          scroller: container || undefined,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      },
-    );
-    return () => {
-      tw.scrollTrigger?.kill();
-      tw.kill();
-      pv.scrollTrigger?.kill();
-      pv.kill();
-      gsap.set(text.querySelectorAll(".bw"), { clearProps: "opacity" });
-      gsap.set(video, { clearProps: "transform" });
-    };
+  trigger = ScrollTrigger.create({
+    trigger: banner.querySelector(".banner-scroll"),
+    scroller,
+    start: "top top",
+    end: "bottom bottom",
+    scrub: true,
+    invalidateOnRefresh: true,
+    onUpdate: (self) => {
+      targetTime = self.progress * duration;
+    },
+    onRefresh: (self) => {
+      targetTime = self.progress * duration;
+    },
   });
+  targetTime = trigger.progress * duration;
+
+  // Ease the film towards the scroll position. The file is all keyframes, so
+  // every seek lands on the exact frame.
+  const tick = () => {
+    if (!video || video.seeking || video.readyState < 2) return;
+    const diff = targetTime - video.currentTime;
+    if (Math.abs(diff) < 0.02) return;
+    video.currentTime = Math.max(0, Math.min(duration - 0.04, video.currentTime + diff * 0.4));
+  };
+  gsap.ticker.add(tick);
+
+  if (import.meta.env.DEV) {
+    window.__banner = {
+      get time() {
+        return video ? video.currentTime : 0;
+      },
+      scrollToQ: (q) => {
+        const y = trigger.start + (trigger.end - trigger.start) * Math.min(Math.max(q, 0), 1);
+        if (lenis) lenis.scrollTo(y, { immediate: true });
+        else scroller.scrollTop = y;
+      },
+    };
+  }
 }
