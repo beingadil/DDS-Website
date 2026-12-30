@@ -49,16 +49,6 @@ export function heroHTML() {
           <p class="hero-note">A digital dental lab for clinics. Clear aligners, crowns, veneers and implant planning — designed, printed and finished in-house.</p>
         </div>
 
-        <button type="button" class="hero-scroll" data-hero-scroll aria-label="Scroll to the next section">
-          <svg class="hero-scroll-ring" viewBox="0 0 100 100" aria-hidden="true">
-            <defs><path id="hero-ring-path" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
-            <text><textPath href="#hero-ring-path" startOffset="0">SCROLL TO EXPLORE · SCROLL TO EXPLORE · </textPath></text>
-          </svg>
-          <span class="hero-scroll-arrow" aria-hidden="true">
-            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg>
-          </span>
-        </button>
-
         <div class="hero-stage2">
           <p class="hero-eyebrow font-sf-mono"><i aria-hidden="true"></i>Deliver · Approve, then we produce</p>
           <p class="hero-title2" aria-hidden="true">
@@ -82,7 +72,6 @@ export function heroHTML() {
         </div>
       </div>
 
-      <p class="hero-caption font-sf-mono" aria-hidden="true"><i></i><b>In the lab</b> Crown milling &amp; glazing</p>
     </div>
   </section>`;
 }
@@ -116,10 +105,7 @@ export function initHero({ container, lenis } = {}) {
     }
   }
 
-  // ---- Round scroll button and the in-page links ---------------------------
-  hero.querySelector("[data-hero-scroll]")?.addEventListener("click", () => {
-    scrollToY(lenis, document.getElementById("goal"));
-  });
+  // ---- In-page links --------------------------------------------------------
   hero.querySelectorAll("[data-hero-goto]").forEach((link) => {
     link.addEventListener("click", (e) => {
       const target = document.querySelector(link.dataset.heroGoto);
@@ -139,8 +125,6 @@ export function initHero({ container, lenis } = {}) {
   const stage1 = hero.querySelector(".hero-stage1");
   const where = hero.querySelector(".hero-where");
   const note = hero.querySelector(".hero-note");
-  const scrollBtn = hero.querySelector(".hero-scroll");
-  const caption = hero.querySelector(".hero-caption");
   const media = hero.querySelector(".hero-media");
   const mediaInner = hero.querySelector(".hero-media-inner");
   const panel = hero.querySelector(".hero-panel");
@@ -156,8 +140,6 @@ export function initHero({ container, lenis } = {}) {
 
   gsap.set(title1, { yPercent: 112 });
   gsap.set(mediaInner, { scale: 1.1 });
-  gsap.set([scrollBtn, caption], { autoAlpha: 0, y: 10 });
-
   let entrance = null;
   const runEntrance = () => {
     if (entrance) return;
@@ -165,8 +147,7 @@ export function initHero({ container, lenis } = {}) {
       .timeline({ defaults: { ease: "power4.out" } })
       .to(title1, { yPercent: 0, duration: 1.25, stagger: 0.1 }, 0)
       .to(mediaInner, { scale: 1, duration: 2.1, ease: "power3.out" }, 0)
-      .to(caption, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.55)
-      .to(scrollBtn, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.75);
+
   };
 
   if (document.documentElement.classList.contains("intro-open")) {
@@ -210,8 +191,6 @@ export function initHero({ container, lenis } = {}) {
       // Stage 1 leaves: title lifts, side notes and caption fade.
       .fromTo(title1, { yPercent: 0 }, { yPercent: -112, stagger: 0.03, duration: 0.24, immediateRender: false }, 0.01)
       .fromTo([where, note], { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -16, duration: 0.16, stagger: 0.02, immediateRender: false }, 0)
-      .to(scrollBtn, { autoAlpha: 0, y: -10, duration: 0.1 }, 0)
-      .to(caption, { autoAlpha: 0, duration: 0.1 }, 0.02)
       .to(rule, { autoAlpha: 0, duration: 0.1 }, 0.02)
       // Paper panel slides off and the film widens to full bleed, pushing in.
       .fromTo(panel, { xPercent: 0 }, { xPercent: -102, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 0.05)
@@ -232,7 +211,7 @@ export function initHero({ container, lenis } = {}) {
     }
 
     return () => {
-      gsap.set([title1, where, note, scrollBtn, caption, rule, panel, media, mediaInner, scrim, stage2, stage2Lines, eyebrow, lede, actions, proof], {
+      gsap.set([title1, where, note, rule, panel, media, mediaInner, scrim, stage2, stage2Lines, eyebrow, lede, actions, proof], {
         clearProps: "all",
       });
       gsap.set(mediaInner, { clearProps: "transform" });

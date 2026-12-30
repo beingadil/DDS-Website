@@ -44,9 +44,10 @@ const ITEMS = [
     n: "05",
     name: "SLA 3D printing & milling",
     desc: "Models and aligner trays print on our SLA resin printers, including the Photon Cubic P1. Zirconia and E-max cases go to our mill. Mill-ready STL files for your lab, or we make the aligners in-house.",
-    img: "home/hero-print-poster.jpg",
-    alt: "Resin 3D printer building a dental model on the build plate",
+    img: "stock/printer-models.jpg",
+    alt: "SLA resin printer beside 3D-printed dental models on the lab bench",
     fit: "cover",
+    pos: "30% 50%",
   },
   {
     n: "06",
@@ -71,7 +72,7 @@ export function techHTML() {
           <div class="tech-tile">
             ${ITEMS.map(
               (t, i) =>
-                `<figure class="tech-fig${i === 0 ? " is-active" : ""}" data-tech-fig="${i}" data-fit="${t.fit}"><img src="${img(t.img)}" alt="${t.alt}" loading="lazy" decoding="async"></figure>`,
+                `<figure class="tech-fig${i === 0 ? " is-active" : ""}" data-tech-fig="${i}" data-fit="${t.fit}"><img src="${img(t.img)}" alt="${t.alt}" loading="lazy" decoding="async"${t.pos ? ` style="object-position:${t.pos}"` : ""}></figure>`,
             ).join("")}
           </div>
           <div class="tech-list" role="list">

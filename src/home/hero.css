@@ -22,17 +22,6 @@
 .hero-label{margin:0;font-family:var(--font-sf-mono),monospace;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#48535f}
 .hero-places{margin:0;font-family:"instrument-serif",Georgia,serif;font-size:clamp(19px,1.6vw,24px);line-height:1.12;color:#101820}
 .hero-note{margin:0 72px 0 0;max-width:24em;font-size:14px;line-height:1.55;text-align:right;color:rgba(255,255,255,.9);text-shadow:0 1px 20px rgba(0,0,0,.45)}
-.hero-scroll{position:absolute;right:clamp(18px,2.6vw,40px);top:clamp(88px,12.5vh,118px);z-index:4;display:grid;place-items:center;width:78px;height:78px;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.34);background:rgba(8,12,16,.38);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;pointer-events:auto;transition:background-color .3s ease,border-color .3s ease}
-.hero-scroll:hover{background:rgba(0,120,240,.85);border-color:rgba(0,120,240,.9)}
-.hero-scroll:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.hero-scroll-ring{position:absolute;inset:0;width:100%;height:100%;animation:hero-ring-spin 16s linear infinite}
-.hero-scroll-ring text{font-family:var(--font-sf-mono),monospace;font-size:8.6px;font-weight:600;letter-spacing:.2em;fill:rgba(255,255,255,.86)}
-.hero-scroll-arrow{position:relative;z-index:1;display:inline-flex}
-@keyframes hero-ring-spin{to{transform:rotate(360deg)}}
-.hero-caption{position:absolute;left:calc(46% + clamp(18px,2vw,28px));top:clamp(92px,12.5vh,116px);z-index:4;display:inline-flex;align-items:center;gap:9px;margin:0;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(8,12,16,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-family:var(--font-sf-mono),monospace;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,240,234,.9);pointer-events:none}
-.hero-caption i{width:6px;height:6px;flex:none;border-radius:999px;background:#3b9bff;animation:hero-dot 2.4s ease-in-out infinite}
-.hero-caption b{margin-right:2px;font-weight:600;color:#fff}
-@keyframes hero-dot{0%,100%{box-shadow:0 0 0 0 rgba(59,155,255,.45)}50%{box-shadow:0 0 0 6px rgba(59,155,255,0)}}
 
 /* Stage 2 */
 .hero-stage2{position:absolute;left:50%;top:50%;z-index:4;display:flex;flex-direction:column;align-items:center;width:min(820px,88%);margin:0;text-align:center;transform:translate(-50%,-50%);pointer-events:none}
@@ -64,8 +53,6 @@
   .hero-label{font-size:9px}
   .hero-places{font-size:clamp(15px,4.4vw,20px)}
   .hero-note{margin:0;max-width:15em;font-size:11px;line-height:1.45}
-  .hero-scroll{right:14px;top:78px;width:62px;height:62px}
-  .hero-caption{left:calc(40% + 12px);top:80px;font-size:9px;padding:6px 10px}
   .hero-stage2{width:90%}
   .hero-eyebrow{font-size:9px;padding:6px 10px}
   .hero-title2{margin-top:12px;font-size:clamp(34px,8.6vw,104px)}
@@ -76,15 +63,11 @@
   .hero-ghost{padding:8px 2px;font-size:14px}
   .hero-proof{gap:6px 14px;margin-top:14px;padding-top:10px;font-size:9px}
 }
-@media (max-width:639px){
-  .hero-caption{display:none}
-}
-
 /* Reduced motion: same static stack as phones (JS adds .is-static) */
 .hero.is-static{height:auto}
 .hero.is-static .hero-pin{position:relative;height:auto;min-height:0;display:flex;flex-direction:column}
 .hero.is-static .hero-media{position:relative;left:auto;top:auto;width:100%;height:58svh;min-height:360px;order:-1}
-.hero.is-static .hero-panel,.hero.is-static .hero-rule,.hero.is-static .hero-scrim,.hero.is-static .hero-scroll,.hero.is-static .hero-stage1 .hero-note,.hero.is-static .hero-title2{display:none}
+.hero.is-static .hero-panel,.hero.is-static .hero-rule,.hero.is-static .hero-scrim,.hero.is-static .hero-stage1 .hero-note,.hero.is-static .hero-title2{display:none}
 .hero.is-static .hero-content{position:relative;inset:auto;width:100%;max-width:1100px;margin:0 auto;padding:28px clamp(20px,4vw,56px) 38px;align-items:flex-start;pointer-events:auto}
 .hero.is-static .hero-title{position:static;transform:none;padding:30px clamp(20px,4vw,56px) 0;text-align:left;font-size:clamp(46px,10vw,104px);mix-blend-mode:normal;color:#101820}
 .hero.is-static .hero-title .hero-line--italic .hero-line-inner{color:#0064c8}
@@ -97,5 +80,3 @@
 .hero.is-static .hero-ghost{color:#101820;border-color:rgba(16,24,32,.3)}
 .hero.is-static .hero-proof{justify-content:flex-start;border-top-color:rgba(16,24,32,.14);color:#48535f}
 .hero.is-static .hero-proof li::before{background:#0078f0}
-.hero.is-static .hero-scroll-ring{animation:none}
-.hero.is-static .hero-caption i{animation:none}
