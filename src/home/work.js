@@ -8,7 +8,7 @@ export function workHTML() {
   const cards = GALLERY_CASES.map(
     (c, i) => `<button type="button" class="work-card" data-lightbox-src="${img(c.image)}" data-lightbox-title="${escapeHtml(c.title)}" data-lightbox-note="${escapeHtml(c.note)}" data-cursor="Open">
       <figure class="work-fig">
-        <img src="${img(c.image)}" alt="${escapeHtml(c.title)}" width="720" height="720" loading="lazy" decoding="async">
+        <img src="${img(c.image)}" alt="${escapeHtml(c.title)}" width="1232" height="766" loading="${i < 4 ? "eager" : "lazy"}" decoding="async">
         <span class="work-open" aria-hidden="true">${arrowNE(16)}</span>
       </figure>
       <span class="work-meta">

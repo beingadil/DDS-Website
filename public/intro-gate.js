@@ -9,10 +9,19 @@
     var force = /[?&]intro\b/.test(window.location.search);
     if (force || window.sessionStorage.getItem("dds-intro-seen") !== "1") {
       document.documentElement.classList.add("intro-pending");
+      // Inline hide rule so the hero stays hidden even before the CSS bundle
+      // arrives (the dev bundle injects styles from JS).
+      var style = document.createElement("style");
+      style.id = "intro-gate-style";
+      style.textContent =
+        "html.intro-pending #app{visibility:hidden!important}html.intro-pending,html.intro-pending body{background:#0d141c}";
+      document.head.appendChild(style);
       // Self-heal: if the main bundle somehow never starts the intro,
       // reveal the page instead of hiding it forever.
       window.setTimeout(function () {
         document.documentElement.classList.remove("intro-pending");
+        var n = document.getElementById("intro-gate-style");
+        if (n) n.remove();
       }, 3000);
     }
   } catch (e) {

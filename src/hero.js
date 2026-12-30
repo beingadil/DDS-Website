@@ -50,7 +50,7 @@ export function heroHTML() {
         </div>
 
         <div class="hero-stage2">
-          <p class="hero-eyebrow font-sf-mono"><i aria-hidden="true"></i>Deliver · Approve, then we produce</p>
+          <p class="hero-eyebrow glass-dark font-sf-mono"><i aria-hidden="true"></i>Deliver · Approve, then we produce</p>
           <p class="hero-title2" aria-hidden="true">
             <span class="hero-line"><span class="hero-line-inner">From your scan</span></span>
             <span class="hero-line hero-line--italic"><span class="hero-line-inner">to a finished case.</span></span>

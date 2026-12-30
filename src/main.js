@@ -1,10 +1,14 @@
 import "./style.css";
 import "./liquid-glass.css";
+import "./home/tokens.css";
 import "./home/base.css";
 import "./home/hero.css";
 import "./home/sections.css";
 import "./home/sections2.css";
+import "./home/glass.css";
 import Lenis from "lenis";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { renderShell, initShell } from "./shell.js";
 import { mountHeader } from "./header.jsx";
 import { initCookie } from "./cookie.js";
@@ -58,6 +62,12 @@ initCursor();
 initMagnetic();
 initLightbox();
 initCookie();
+
+// Re-measure scroll triggers once images and fonts have settled (the home page
+// is image-heavy, so trigger start positions move after first paint).
+gsap.registerPlugin(ScrollTrigger);
+window.addEventListener("load", () => ScrollTrigger.refresh());
+if (document.fonts?.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
 
 // Liquid Glass refraction engine: progressive enhancement after the shell exists.
 import("./liquid-glass.js").catch(() => {});

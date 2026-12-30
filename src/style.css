@@ -599,6 +599,8 @@
 .hero-continue{background:transparent}
 
 /* -- Intro loader: classic logo lockup in the Aventura pattern (src/intro.js) -- */
+html.intro-pending #app{visibility:hidden!important}
+html.intro-pending,html.intro-pending body{background:#0d141c}
 html.intro-open,
 html.intro-open body { overflow: hidden !important; }
 .site-intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#0d141c;color:#f2f0ea;cursor:pointer;overflow:hidden;will-change:transform}

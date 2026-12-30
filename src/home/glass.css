@@ -1,0 +1,38 @@
+/* Phase 1 — layered glass utilities (docs/research/digital-dental-solution/home-design-system-plan.md §4).
+   Imported last, so a utility class wins over the section rule it is added to. */
+
+/* Double-bezel: outer shell (8 px pad + hairline ring) + inner core (concentric radius). */
+.bezel{position:relative;padding:8px;border-radius:var(--r-4);background:rgba(13,20,28,.04);box-shadow:inset 0 0 0 1px rgba(13,20,28,.06)}
+.bezel--sm{border-radius:var(--r-3)}
+.bezel>.core{border-radius:var(--r-3);overflow:hidden}
+
+/* Glass tiers: g1 film glass, g2 card glass, g3 control glass, gd dark glass over film. */
+.glass-1,.glass-2,.glass-3,.glass-dark{-webkit-backdrop-filter:blur(var(--gb)) saturate(var(--gs));backdrop-filter:blur(var(--gb)) saturate(var(--gs))}
+.glass-1{--gb:var(--g1-blur);--gs:var(--g1-sat);background:var(--g1-bg);border:1px solid var(--g1-border);box-shadow:var(--g1-shadow);color:var(--paper)}
+.glass-2{--gb:var(--g2-blur);--gs:var(--g2-sat);background:var(--g2-bg);border:1px solid var(--g2-border);box-shadow:0 0 0 1px var(--g2-ring),var(--g2-shadow)}
+.glass-3{--gb:var(--g3-blur);--gs:var(--g3-sat);background:var(--g3-bg);border:1px solid var(--g3-border);box-shadow:var(--g3-shadow)}
+.glass-dark{--gb:20px;--gs:150%;background:var(--gd-bg);border:1px solid var(--gd-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 32px -20px rgba(6,10,14,.5);color:var(--paper)}
+
+/* Plates that sit on the white canvas keep the fill, rim and shadow but skip the blur cost. */
+.glass-flat{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* Component skins for the glass elements */
+.svc-more svg{box-sizing:content-box;flex:none;padding:8px;width:15px;height:15px;border-radius:999px;background:rgba(255,255,255,.16)}
+.sf-social svg{display:block}
+.fd-facts-row li.glass-3,.svc-count.glass-3{font-family:var(--font-sf-mono),monospace}
+
+/* ---- Fallbacks ----------------------------------------------------------- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass-1{background:rgba(13,20,28,.64)}
+  .glass-2,.glass-3{background:#fff}
+  .glass-dark{background:rgba(13,20,28,.74)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .glass-1,.glass-2,.glass-3,.glass-dark{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .glass-1{background:rgba(13,20,28,.64)}
+  .glass-2,.glass-3{background:#fff}
+  .glass-dark{background:rgba(13,20,28,.74)}
+}
+@media (forced-colors:active){
+  .bezel,.glass-1,.glass-2,.glass-3,.glass-dark{background:Canvas;color:CanvasText;box-shadow:none;border:1px solid CanvasText;-webkit-backdrop-filter:none;backdrop-filter:none}
+}

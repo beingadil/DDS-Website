@@ -1,0 +1,69 @@
+/* Home design tokens — Phase 0 of docs/research/digital-dental-solution/home-design-system-plan.md
+   8 pt spacing, layout grid, radii, elevation, glass tiers, motion and scene values.
+   Layout spacing is always a multiple of 8 px; the 4 px half-step is for optical fixes only. */
+
+:root{
+  /* Spacing (8 pt) */
+  --sp-1:8px; --sp-2:16px; --sp-3:24px; --sp-4:32px; --sp-5:40px; --sp-6:48px;
+  --sp-8:64px; --sp-10:80px; --sp-12:96px; --sp-16:128px; --sp-20:160px;
+  --sp-24:192px; --sp-30:240px; --sp-40:320px; --sp-h:4px;
+
+  /* Layout grid */
+  --wrap:1392px;
+  --pad-x:clamp(24px,4vw,48px);
+  --pad-x-tablet:32px;
+  --pad-x-phone:24px;
+  --gutter:24px;
+  --gutter-phone:16px;
+
+  /* Radius */
+  --r-1:8px; --r-2:16px; --r-3:24px; --r-4:32px; --r-full:999px;
+
+  /* Elevation (soft ambient only) */
+  --e-1:0 8px 16px -8px rgba(13,20,28,.16);
+  --e-2:0 16px 32px -20px rgba(13,20,28,.22);
+  --e-3:0 32px 64px -40px rgba(13,20,28,.28);
+  --e-4:0 48px 96px -56px rgba(13,20,28,.36);
+
+  /* Glass tiers (applied from Phase 1) */
+  --g1-bg:rgba(255,255,255,.10); --g1-border:rgba(255,255,255,.30);
+  --g1-blur:24px; --g1-sat:160%;
+  --g1-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 24px 48px -28px rgba(13,20,28,.55);
+  --g2-bg:rgba(255,255,255,.62); --g2-border:rgba(255,255,255,.72);
+  --g2-ring:rgba(13,20,28,.08); --g2-blur:20px; --g2-sat:140%;
+  --g2-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 32px 64px -40px rgba(13,20,28,.28);
+  --g3-bg:rgba(255,255,255,.78); --g3-border:rgba(13,20,28,.10);
+  --g3-blur:12px; --g3-sat:130%;
+  --g3-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 16px -8px rgba(13,20,28,.18);
+  --gd-bg:rgba(13,20,28,.42); --gd-border:rgba(255,255,255,.16);
+
+  /* Type roles (display sizes snap to 8 pt multiples) */
+  --t-hero:clamp(64px,10.4vw,160px);
+  --t-h1:clamp(48px,6.4vw,104px);
+  --t-h2-xl:clamp(40px,8.8vw,128px);
+  --t-h2:clamp(40px,7.4vw,104px);
+  --t-h3:clamp(32px,4.4vw,56px);
+  --t-card:clamp(24px,1.8vw,28px);
+  --t-lede:clamp(16px,1.15vw,18px);
+  --t-body:16px;
+  --t-ui:14px;
+  --t-mono:10.5px;
+
+  /* Motion */
+  --dur-1:160ms; --dur-2:240ms; --dur-3:360ms; --dur-4:520ms;
+  --dur-5:760ms; --dur-6:1050ms; --dur-7:1250ms;
+  --e-out:cubic-bezier(.22,1,.36,1);
+  --e-lava:cubic-bezier(.33,0,.11,1);
+  --e-veil:cubic-bezier(.76,0,.24,1);
+  --e-press:cubic-bezier(.34,1.36,.64,1);
+
+  /* Scene: Z layers and camera (used from Phase 2) */
+  --z-back:-240px; --z-mid-back:-120px; --z-plane:0; --z-mid-front:80px;
+  --z-front:160px; --z-near:240px;
+  --persp:1400px;
+  --dof-max:6px;
+
+  /* Systemic z-index */
+  --zi-header:120; --zi-float:90; --zi-cookie:100; --zi-progress:150;
+  --zi-cursor:160; --zi-wipe:190;
+}

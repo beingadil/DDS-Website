@@ -14,7 +14,7 @@ export function faqHTML() {
       </div>
       <div class="hfaq-list" data-hfaq-list>
         ${FAQS.map(
-          (f, i) => `<div class="faq2-item${i === 0 ? " is-open" : ""}">
+          (f, i) => `<div class="faq2-item glass-2 glass-flat${i === 0 ? " is-open" : ""}">
             <button type="button" class="faq2-q" aria-expanded="${i === 0 ? "true" : "false"}" aria-controls="faq2-a-${i}">
               <span class="faq2-n font-sf-mono" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
               <span class="faq2-q-text">${f.q}</span>

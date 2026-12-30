@@ -2,6 +2,11 @@ import { logoHTML } from "./brand.js";
 import { whatsappGlyph } from "./whatsapp.js";
 import { SITE, SERVICES, waLink, WHATSAPP_DEFAULT_MESSAGE } from "./data/site.js";
 import { arrowNE } from "./home/ui.js";
+import { initLineReveal } from "./home/motion.js";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const HEADER_STATE_AT = 28;
 const WIPE_KEY = "dds-wipe";
@@ -58,73 +63,69 @@ export function footerHTML() {
   const quickServices = QUICK_SERVICE_IDS
     .map((id) => SERVICES.find((s) => s.id === id))
     .filter(Boolean);
-  const marqueeItems = ["Digital Dental Solution", "Est. 2018", "Gujranwala · Lahore", "Clear aligners", "Crowns & veneers", "Implant planning"];
-  const marqueeUnit = (hidden) =>
-    `<div class="sf-marquee-unit"${hidden ? ' aria-hidden="true"' : ""}>${marqueeItems
-      .map((t) => `<span>${t}</span><i aria-hidden="true">✦</i>`)
-      .join("")}</div>`;
-
-  return `<footer class="sf" id="contact" data-header-dark>
-    <div class="sf-cta">
-      <p class="h-eyebrow h-eyebrow--light font-sf-mono"><i></i>Start a case</p>
-      <h2 class="sf-title">Send your first case.<br><em>We take it from there.</em></h2>
-      <div class="sf-cta-row">
-        <a href="${waLink("Hello Digital Dental Solution, I would like to start a case. Here are the details:")}" target="_blank" rel="noopener" class="pill pill--blue magnetic" data-cursor="Chat">
-          <span class="pill-ico">${whatsappGlyph(16)}</span><span class="hero-cta-label">Start a case on WhatsApp</span>${arrowNE(15)}
-        </a>
-        <p class="sf-cta-note">Send the scans and prescription on WhatsApp. We confirm the price and the delivery time there. No online payment on this website.</p>
+  return `<footer class="sf" id="contact">
+    <div class="sf-peek">
+      <div class="wrap">
+        <p class="h-eyebrow font-sf-mono"><i></i>Start a case</p>
+        <p class="sf-peek-title" data-lines>
+          <span class="tline"><span class="tline-in">Designed in our lab.</span></span>
+          <span class="tline"><span class="tline-in"><em>Approved by you.</em></span></span>
+        </p>
       </div>
     </div>
 
-    <div class="sf-grid">
-      <div class="sf-brand">
-        <a href="/" aria-label="${SITE.name} home" class="sf-logo">${logoHTML({ dark: true, size: 44 })}</a>
-        <p class="sf-brand-text">Digital dental lab for clinics: clear aligners, zirconia and E-max crowns, veneers, implant planning and home intraoral scans.</p>
-        <div class="sf-socials">
-          ${[{ name: "WhatsApp", icon: "whatsapp", href: waLink(WHATSAPP_DEFAULT_MESSAGE) }, ...[...SITE.socials].reverse()]
-            .map((s) => `<a href="${s.href}" target="_blank" rel="noopener" class="sf-social" aria-label="${s.name}" title="${s.name}">${brandIcon(s.icon)}</a>`)
-            .join("")}
+    <div class="sf-shell">
+      <span class="sf-fill" aria-hidden="true"></span>
+      <span class="sf-circle" data-sf-circle aria-hidden="true"></span>
+      <div class="wrap sf-in">
+        <div class="sf-top">
+          <div class="sf-brandcol">
+            <a href="/" aria-label="${SITE.name} home" class="sf-logo">${logoHTML({ dark: false, size: 46 })}</a>
+            <h2 class="sf-title">Ready to send a case?<br><em>Start on WhatsApp.</em></h2>
+            <p class="sf-note">Send the scans and prescription on WhatsApp. We confirm the price and the delivery time there. No online payment on this website.</p>
+            <div class="sf-actions">
+              <a href="${waLink("Hello Digital Dental Solution, I would like to start a case. Here are the details:")}" target="_blank" rel="noopener" class="pill pill--blue pill--lg magnetic" data-cursor="Chat">
+                <span class="pill-ico">${whatsappGlyph(16)}</span><span class="hero-cta-label">Start a case on WhatsApp</span>${arrowNE(15)}
+              </a>
+              <a href="/contact.html" class="pill pill--ink">Contact the lab ${arrowNE(15)}</a>
+            </div>
+            <div class="sf-socials">
+              ${[{ name: "WhatsApp", icon: "whatsapp", href: waLink(WHATSAPP_DEFAULT_MESSAGE) }, ...[...SITE.socials].reverse()]
+                .map((s) => `<a href="${s.href}" target="_blank" rel="noopener" class="sf-social glass-3 glass-flat" aria-label="${s.name}" title="${s.name}">${brandIcon(s.icon)}</a>`)
+                .join("")}
+            </div>
+            <p class="sf-hours font-sf-mono">${SITE.hours} · ${SITE.phoneDisplay}</p>
+          </div>
+
+          <div class="sf-cols">
+            <div class="sf-col">
+              <p class="sf-h font-sf-mono">Explore</p>
+              ${explore.map((l) => `<a class="sf-link" href="${l.href}">${l.label}</a>`).join("")}
+            </div>
+            <div class="sf-col">
+              <p class="sf-h font-sf-mono">Services</p>
+              ${quickServices.map((s) => `<a class="sf-link" href="/services.html#${s.id}">${s.name}</a>`).join("")}
+              <a class="sf-link sf-link--accent" href="/services.html">All 12 services ${arrowNE(13)}</a>
+            </div>
+            <div class="sf-col sf-col--where">
+              <p class="sf-h font-sf-mono">Where we work</p>
+              ${SITE.locations
+                .map(
+                  (l) =>
+                    `<p class="sf-place"><span class="sf-city">${l.city}</span><span class="sf-place-label">${l.label}</span><span class="sf-address">${l.address}</span></p>`,
+                )
+                .join("")}
+              <a class="sf-link" href="mailto:${SITE.email}">${SITE.email}</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sf-bottom">
+          <p>© 2026 ${SITE.name}. All rights reserved.</p>
+          <p class="sf-credit">Lab photos: Formlabs Inc. (CC BY 2.0) and Tiia Monto (CC BY 4.0) · CAD screens and footage: the lab</p>
+          <button id="cookie-settings-button" type="button" class="sf-cookie">Cookie Settings</button>
         </div>
       </div>
-
-      <div class="sf-col">
-        <p class="sf-h font-sf-mono">Explore</p>
-        ${explore.map((l) => `<a class="sf-link" href="${l.href}">${l.label}</a>`).join("")}
-      </div>
-
-      <div class="sf-col">
-        <p class="sf-h font-sf-mono">Services</p>
-        ${quickServices.map((s) => `<a class="sf-link" href="/services.html#${s.id}">${s.name}</a>`).join("")}
-        <a class="sf-link sf-link--accent" href="/services.html">All 12 services ${arrowNE(13)}</a>
-      </div>
-
-      <div class="sf-col">
-        <p class="sf-h font-sf-mono">Contact</p>
-        <a class="sf-link" href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener">WhatsApp ${SITE.phoneDisplay}</a>
-        <a class="sf-link" href="mailto:${SITE.email}">${SITE.email}</a>
-        <p class="sf-plain">${SITE.hours}</p>
-        <p class="sf-plain">exocad · 3Shape · OnyxCeph</p>
-      </div>
-
-      <div class="sf-col sf-col--where">
-        <p class="sf-h font-sf-mono">Where we work</p>
-        ${SITE.locations
-          .map(
-            (l) =>
-              `<p class="sf-place"><span class="sf-city">${l.city}</span><span class="sf-place-label">${l.label}</span><span class="sf-address">${l.address}</span></p>`,
-          )
-          .join("")}
-      </div>
-    </div>
-
-    <div class="sf-marquee" aria-hidden="true">
-      <div class="sf-marquee-track">${marqueeUnit(false)}${marqueeUnit(true)}</div>
-    </div>
-
-    <div class="sf-bottom">
-      <p>© 2026 ${SITE.name}. All rights reserved.</p>
-      <p class="sf-credit">Lab photos: Formlabs Inc. (CC BY 2.0) and Tiia Monto (CC BY 4.0) · CAD screens and footage: the lab</p>
-      <button id="cookie-settings-button" type="button" class="sf-cookie">Cookie Settings</button>
     </div>
   </footer>`;
 }
@@ -268,6 +269,37 @@ export function initShell({ container, lenis }) {
         }, 620);
       });
     }
+  }
+
+  /* ---------- Curved footer: the ink circle rises as the footer enters ---------- */
+  const circle = document.querySelector("[data-sf-circle]");
+  if (circle) {
+    if (!reduce) {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tween = gsap.fromTo(
+          circle,
+          { scale: 0.84 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: circle.closest(".sf-shell"),
+              scroller: container || undefined,
+              start: "top bottom",
+              end: "top 40%",
+              scrub: 0.4,
+            },
+          },
+        );
+        return () => {
+          tween.scrollTrigger?.kill();
+          tween.kill();
+          gsap.set(circle, { clearProps: "transform" });
+        };
+      });
+    }
+    initLineReveal(document.querySelector(".sf-peek"), { scroller: container });
   }
 
   /* ---------- Highlight a service card when arriving with a #hash ---------- */

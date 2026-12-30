@@ -35,6 +35,24 @@ All files are stored locally in `public/sites/digital-dental-solution/images/sto
 
 Film frames cut from the lab's own videos: `images/home/hero-mill-poster.jpg` (from `videos/milling.mp4`, frame at 0.5 s), `images/stock/sla-printer-photon.jpg` (from the Photon P1 MAX video, frame at 6.0 s) and `images/stock/quality-check-glazing.jpg` (from the "Crown Milling and Glazing" video, frame at 12.5 s).
 
+## New home service and tools photos (Dec 2026)
+
+Downloaded from the free-licence sources below, stored locally (no hotlinks).
+
+| File | Shows | Source | Author / licence |
+|---|---|---|---|
+| `svc/aligners-1.jpg` | Hands holding clear dental aligners | https://www.pexels.com/photo/invisalign-28407749/ | lauravillela — Pexels License |
+| `svc/aligners-2.jpg` | Gloved hands holding a clear aligner tray | https://www.pexels.com/photo/a-clear-retainer-on-a-person-s-hands-wearing-gloves-10896051/ | Victor Castardo — Pexels License |
+| `svc/crowns-1.jpg` | Gloved hands holding a printed crown and bridge | https://www.flickr.com/photos/161389331@N04/46520569922 | Formlabs Inc. — CC BY 2.0 |
+| `svc/crowns-2.jpg` | Dental veneers on a dark reflective surface | https://www.pexels.com/photo/close-up-of-dental-veneers-on-reflective-surface-33748047/ | Tarik Bayram — Pexels License |
+| `svc/implant-1.jpg` | Dental surgical guide held in a gloved hand | https://www.pexels.com/photo/dental-surgical-guide-in-sterile-environment-37301641/ | Kris tina — Pexels License |
+| `svc/implant-2.jpg` | Dental implant model with a crown on a model | https://www.pexels.com/photo/dental-implants-with-screw-on-table-in-clinic-4687905/ | Jonathan Borba — Pexels License |
+| `svc/scan-1.jpg` | Dentist showing a digital teeth scan on a computer screen | https://www.pexels.com/photo/dentist-sitting-by-desk-and-showing-teeth-on-screen-6812508/ | Pavel Danilyuk — Pexels License |
+| `svc/scan-2.jpg` | Dental scan shown on a tablet | https://www.pexels.com/photo/person-holding-black-ipad-with-white-case-5355731/ | Tima Miroshnichenko — Pexels License |
+| `tech/aligner-planning.jpg` | 3D printed dental models on a reflective surface | https://www.pexels.com/photo/33800640/ | Tarik Bayram — Pexels License |
+| `tech/implant-planning.jpg` | Dental implant model and surgical guide in a gloved hand | https://www.pexels.com/photo/dental-implant-model-held-by-gloved-hand-38658585/ | Kris tina — Pexels License |
+| `tech/quality-check.jpg` | Lab technician refining a 3D printed dental model | https://www.pexels.com/photo/3d-printed-dental-model-in-laboratory-setting-30874064/ | Dr. Dexter Mattox — Pexels License |
+
 ## Home videos (Dec 2026)
 
 - Hero film: `videos/milling.mp4` — cut from the lab's own "Crown Milling and Glazing" footage (CEREC milling machine, 3.0–16.0 s, 13.0 s loop, 720×1280, audio stripped); graded to black and white in CSS, poster `images/home/hero-mill-poster.jpg` (frame at 0.5 s).

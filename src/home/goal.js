@@ -1,6 +1,13 @@
-// "Our goal" — Aventura goal block + LAVA statement: a big serif statement
-// whose words fill in as you scroll, with the lab photo and a link on the left.
-import { img } from "../data/site.js";
+// "Our goal" — the block after the hero. An Aventura-style scroll stage: one
+// lab film starts as a rounded frame on the ink surface, grows to full bleed
+// as the page scrolls (clip-path inset + slow zoom out), and the "Our goal is"
+// statement fills in word by word over the film, with the lab note, the
+// Est. 2018 badge and the workflow pill beside it.
+// The film itself is scrubbed frame by frame by the same scroll, as the first
+// "Inside the lab" film worked: no autoplay, no loop, no sound.
+// Phones and tablets (motion allowed) get the film as a muted loop on a calm
+// full-screen stage. Reduced motion keeps the poster frame.
+import { img, vid } from "../data/site.js";
 import { arrowNE } from "./ui.js";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,7 +15,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const TEXT =
-  "Our goal is simple: give clinics CAD that fits the first time. We check every margin, contact and bite before the file reaches your mill.";
+  "to give clinics CAD that fits the first time. We check every margin, contact and bite before the file reaches your mill. Send the scan on WhatsApp, and the design is back within 12–24 hours for your approval.";
+
+// Length of the "Inside the lab" film used for the goal stage (milling, firing,
+// finishing, delivered). No baked-in promo title or ad card.
+const FALLBACK_DURATION = 9.79;
 
 const wordsHTML = (text) =>
   text
@@ -17,55 +28,173 @@ const wordsHTML = (text) =>
     .join(" ");
 
 export function goalHTML() {
-  return `<section class="goal" id="goal" data-goal aria-labelledby="goal-title">
-    <div class="goal-in">
-      <div class="goal-side">
-        <p class="h-eyebrow font-sf-mono"><i></i>Our goal</p>
-        <figure class="goal-photo">
-          <img src="${img("about/lab-designer-exocad.jpeg")}" alt="Lab technician checking a dental CAD case on exocad" width="1024" height="683" loading="lazy" decoding="async">
+  return `<section class="goal" id="goal" data-goal data-header-dark aria-labelledby="goal-title">
+    <div class="goal-scroll" data-goal-scroll>
+      <div class="goal-pin">
+        <figure class="goal-media" data-goal-media aria-hidden="true">
+          <div class="goal-media-in" data-goal-media-in>
+            <video class="goal-video" data-goal-video muted playsinline preload="auto" tabindex="-1"
+              poster="${img("home/lab-flythrough-poster.jpg")}">
+              <source src="${vid("lab-flythrough.mp4")}" type="video/mp4">
+            </video>
+          </div>
+          <span class="goal-shade"></span>
         </figure>
-        <a class="pill pill--ink" href="/workflow.html">How we work ${arrowNE(15)}</a>
-      </div>
-      <div class="goal-main">
-        <h2 id="goal-title" class="goal-text" data-goal-text>${wordsHTML(TEXT)}</h2>
-        <p class="goal-sub">Digital Dental Solution is a lab for clinics. Established 2018 in Gujranwala, with a home and clinic scan service in Lahore. We design on exocad, 3Shape and OnyxCeph, and finish aligner cases in-house.</p>
-        <ul class="goal-facts font-sf-mono">
-          <li>Est. 2018</li>
-          <li>Gujranwala · Lahore</li>
-          <li>exocad · 3Shape · OnyxCeph</li>
-        </ul>
+        <div class="goal-in">
+          <div class="goal-top">
+            <p class="goal-note-text glass-1">Digital Dental Solution is a lab for clinics. Established 2018 in Gujranwala, with home and clinic scans in Lahore. We design on exocad, 3Shape and OnyxCeph, and make aligners in-house.</p>
+            <div class="goal-side">
+              <div class="goal-badge" aria-label="Established 2018, Gujranwala and Lahore">
+                <span class="goal-badge-round glass-2 glass-flat"><b>2018</b><span>Est.</span></span>
+                <span class="goal-badge-note">Gujranwala · Lahore</span>
+              </div>
+              <a class="pill pill--light goal-pill glass-1 glass-flat" href="/workflow.html">How we work ${arrowNE(15)}</a>
+            </div>
+          </div>
+          <div class="goal-main">
+            <p class="goal-label">Our goal is</p>
+            <h2 id="goal-title" class="goal-text" data-goal-text>${wordsHTML(TEXT)}</h2>
+          </div>
+        </div>
       </div>
     </div>
   </section>`;
 }
 
 export function initGoal({ container } = {}) {
-  const text = document.querySelector("[data-goal-text]");
+  const section = document.querySelector("[data-goal]");
+  if (!section) return;
+  const text = section.querySelector("[data-goal-text]");
   if (!text) return;
   const words = [...text.querySelectorAll(".goal-w")];
+  const scroll = section.querySelector("[data-goal-scroll]");
+  const media = section.querySelector("[data-goal-media]");
+  const mediaIn = section.querySelector("[data-goal-media-in]");
+  const video = section.querySelector("[data-goal-video]");
+  const scroller = container || undefined;
 
   const mm = gsap.matchMedia();
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
-    const tw = gsap.fromTo(
-      words,
-      { opacity: 0.16 },
-      {
-        opacity: 1,
-        stagger: 0.12,
-        ease: "none",
-        scrollTrigger: {
-          trigger: text,
-          scroller: container || undefined,
-          start: "top 82%",
-          end: "bottom 58%",
-          scrub: 0.5,
+
+  // Reduced motion (any width): the film stays on the poster frame.
+  mm.add("(prefers-reduced-motion: reduce)", () => {
+    if (!video) return;
+    video.autoplay = false;
+    video.removeAttribute("autoplay");
+    video.pause();
+  });
+
+  // Phones and tablets, motion allowed: the film loops muted as a calm
+  // background while the section is on screen. It never plays with sound.
+  mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+    if (!video) return;
+    video.loop = true;
+    const tryPlay = () => video.play().catch(() => {});
+    let io = null;
+    if ("IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) tryPlay();
+          else video.pause();
+        },
+        { threshold: 0.02 },
+      );
+      io.observe(section);
+    } else {
+      tryPlay();
+    }
+    return () => {
+      io?.disconnect();
+      video.pause();
+      video.loop = false;
+      try {
+        video.currentTime = 0;
+      } catch {
+        /* not loaded yet */
+      }
+    };
+  });
+
+  // Desktop, motion allowed: the pinned stage. The film grows from a rounded
+  // frame to full bleed, the scroll scrubs the film (currentTime follows the
+  // scroll progress, eased), then the statement fills in word by word.
+  mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+    section.classList.add("is-scrub");
+    const FRAME = "inset(6% 4.5% 6% 4.5% round 30px)";
+    const FULL = "inset(0% 0% 0% 0% round 0px)";
+    gsap.set(media, { clipPath: FRAME });
+    gsap.set(mediaIn, { scale: 1.14 });
+    gsap.set(words, { opacity: 0.22 });
+
+    let duration = FALLBACK_DURATION;
+    let targetTime = 0;
+    const useRealDuration = () => {
+      if (video && Number.isFinite(video.duration) && video.duration > 0) duration = video.duration;
+    };
+    if (video) {
+      useRealDuration();
+      video.loop = false;
+      video.pause();
+      video.addEventListener("loadedmetadata", useRealDuration);
+      video.addEventListener("durationchange", useRealDuration);
+    }
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: scroll,
+        scroller,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.5,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          targetTime = self.progress * duration;
+        },
+        onRefresh: (self) => {
+          targetTime = self.progress * duration;
         },
       },
-    );
+    });
+    const n = words.length;
+    const wordStart = 0.46;
+    const wordDur = 0.1;
+    const stagger = n > 1 ? (0.94 - wordStart - wordDur) / (n - 1) : 0;
+    tl.fromTo(media, { clipPath: FRAME }, { clipPath: FULL, ease: "none", duration: 0.56 }, 0)
+      .fromTo(mediaIn, { scale: 1.14 }, { scale: 1, ease: "none", duration: 0.8 }, 0)
+      .fromTo(words, { opacity: 0.22 }, { opacity: 1, stagger, duration: wordDur, ease: "none" }, wordStart);
+
+    targetTime = tl.scrollTrigger.progress * duration;
+
+    // Ease the film towards the scroll position. The file is all keyframes, so
+    // every seek lands on the exact frame.
+    const tick = () => {
+      if (!video || video.seeking || video.readyState < 2) return;
+      const diff = targetTime - video.currentTime;
+      if (Math.abs(diff) < 0.02) return;
+      video.currentTime = Math.max(0, Math.min(duration - 0.04, video.currentTime + diff * 0.4));
+    };
+    gsap.ticker.add(tick);
+
+    if (import.meta.env.DEV) {
+      window.__goal = {
+        tl,
+        trigger: tl.scrollTrigger,
+        get time() {
+          return video ? video.currentTime : 0;
+        },
+      };
+    }
+
     return () => {
-      tw.scrollTrigger?.kill();
-      tw.kill();
-      gsap.set(words, { clearProps: "opacity" });
+      gsap.ticker.remove(tick);
+      section.classList.remove("is-scrub");
+      tl.scrollTrigger?.kill();
+      tl.kill();
+      gsap.set([media, mediaIn, words], { clearProps: "clipPath,transform,opacity" });
+      if (video) {
+        video.removeEventListener("loadedmetadata", useRealDuration);
+        video.removeEventListener("durationchange", useRealDuration);
+        video.pause();
+      }
     };
   });
 }

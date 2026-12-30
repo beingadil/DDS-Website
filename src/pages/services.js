@@ -1,54 +1,78 @@
-import { icon } from "../icons.js";
+// Services page — Aventura editorial service groups in our theme.
+// Page hero, an ink index of the four groups, then each group as a two-column
+// block (photo left, large serif title + lede right) followed by hairline
+// service rows: number, serif name, description, what you get, and one
+// "Ask on WhatsApp" action per service. All 12 services stay in order with
+// their anchor ids.
+import "./services.css";
 import { escapeHtml } from "../util.js";
 import { ctaBandHTML, pageHeroHTML } from "../shell.js";
-import { SERVICES, SERVICE_GROUPS, CHIP_LABELS, img, waLink } from "../data/site.js";
+import { SERVICES, SERVICE_GROUPS, img, waLink } from "../data/site.js";
+import { arrowNE } from "../home/ui.js";
 
-const PILL_ACTIVE =
-  "lg-seg lg-seg--on flex cursor-pointer items-center gap-1.5 px-3 py-2";
-const PILL_INACTIVE =
-  "lg-seg flex cursor-pointer items-center gap-1.5 px-3 py-2";
+const META = {
+  aligners: {
+    nav: "Aligners planning",
+    t1: "Aligners",
+    t2: "planning",
+    img: "lab/aligners-planning.jpg",
+    lede: "Planning and manufacturing under one roof. We stage the movement, check it with you, then print and finish the trays in our lab.",
+  },
+  restorative: {
+    nav: "Crowns & veneers",
+    t1: "Crowns",
+    t2: "& veneers",
+    img: "lab/crowns-arch.jpg",
+    lede: "Zirconia, E-max, lithium disilicate, veneers, inlays, endo crowns and scan-based PFM. Each design is checked for margins, contacts and occlusion.",
+  },
+  planning: {
+    nav: "Implant planning",
+    t1: "Implant",
+    t2: "planning",
+    img: "lab/implant-planning.jpg",
+    lede: "CBCT and scan alignment, implant position and angle, and a surgical guide design that comes back to you for review.",
+  },
+  scan: {
+    nav: "Home scan",
+    t1: "Home",
+    t2: "scan",
+    img: "lab/quality-check.jpg",
+    lede: "No scanner at your clinic? We bring the intraoral scanner to your clinic or your patient's home in Lahore and Gujranwala.",
+  },
+};
 
-const groupLabel = (id) => SERVICE_GROUPS.find((g) => g.id === id)?.label || id;
+const GROUPS = SERVICE_GROUPS.filter((g) => g.id !== "all" && META[g.id]).map((g) => ({ ...g, ...META[g.id] }));
+const numberOf = (id) => String(SERVICES.findIndex((s) => s.id === id) + 1).padStart(2, "0");
 
-function chipsHTML(codes) {
-  if (!codes || !codes.length) return "";
-  return `<div class="flex items-center gap-1.5">
-    ${codes
-      .map(
-        (code) => `<span title="${escapeHtml(CHIP_LABELS[code] || code)}" class="flex h-6 min-w-6 items-center justify-center rounded-3 border-1 border-neutral-950/5 bg-brand-50 px-1.5 font-sf-mono text-[10px] font-semibold leading-none text-brand-600">${escapeHtml(code)}</span>`,
-      )
-      .join("")}
-  </div>`;
-}
-
-function serviceCardHTML(s) {
-  return `<article id="${escapeHtml(s.id)}" data-group="${escapeHtml(s.group)}" class="service-card reveal flex scroll-mt-28 flex-col overflow-hidden rounded-8 border-1 border-neutral-250 bg-neutral-0 transition-shadow duration-300 hover:shadow-card">
-    <div class="relative h-52 overflow-hidden bg-neutral-100">
-      <img src="${img(s.image)}" alt="${escapeHtml(s.name)} - digital dental lab service" loading="lazy" width="800" height="420" class="h-full w-full object-cover">
-      <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/45 via-neutral-950/5 to-transparent"></div>
-      <span class="absolute left-4 top-4 rounded-6 bg-white/90 px-3 py-1.5 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-brand-700 backdrop-blur">${escapeHtml(groupLabel(s.group))}</span>
-      <div class="absolute bottom-4 left-4 flex h-10 w-10 items-center justify-center rounded-3 bg-white/95 shadow-card">${icon(s.icon, 20, "#0078F0")}</div>
+function serviceHTML(s) {
+  return `<article id="${escapeHtml(s.id)}" class="svcp-item reveal">
+    <div class="svcp-item-head">
+      <span class="svcp-n font-sf-mono" aria-hidden="true">${numberOf(s.id)}</span>
+      <h3 class="svcp-name">${escapeHtml(s.name)}</h3>
+      <a class="svcp-ask" href="${waLink(`Hello Digital Dental Solutions, I would like to ask about ${s.name}.`)}" target="_blank" rel="noopener">Ask on WhatsApp ${arrowNE(14)}</a>
     </div>
-    <div class="flex flex-1 flex-col gap-3 p-5 md:p-6">
-      <h2 class="font-ivy-pesto text-[30px] leading-[1.15] text-neutral-900">${escapeHtml(s.name)}</h2>
-      <p class="text-body text-neutral-500">${escapeHtml(s.description)}</p>
-      <ul class="flex flex-col gap-2 pt-1">
-        ${s.bullets
-          .map(
-            (b) => `<li class="flex items-start gap-2 text-sm text-neutral-700">
-              <span class="mt-0.5 shrink-0">${icon("check-circle", 16, "#0078F0")}</span><span>${escapeHtml(b)}</span>
-            </li>`,
-          )
-          .join("")}
-      </ul>
-      <div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
-        ${chipsHTML(s.chips)}
-        <a href="${waLink(`Hello Digital Dental Solutions, I would like to ask about ${s.name}.`)}" target="_blank" rel="noopener" class="lg-btn lg-btn--prominent inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white">
-          ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>WhatsApp about this</span>
-        </a>
-      </div>
+    <div class="svcp-item-body">
+      <p class="svcp-desc">${escapeHtml(s.description)}</p>
+      <ul class="svcp-points">${s.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
     </div>
   </article>`;
+}
+
+function groupHTML(g, i) {
+  const items = SERVICES.filter((s) => s.group === g.id);
+  return `<section class="svcp-group" id="group-${g.id}" aria-labelledby="svcp-t-${g.id}">
+    <div class="wrap svcp-head">
+      <figure class="svcp-fig">
+        <img src="${img(g.img)}" alt="${escapeHtml(g.nav)} at Digital Dental Solution" width="1440" height="1800" loading="lazy" decoding="async">
+      </figure>
+      <div class="svcp-head-text">
+        <p class="svcp-kicker font-sf-mono">${String(i + 1).padStart(2, "0")} / ${String(GROUPS.length).padStart(2, "0")} · ${items.length} ${items.length === 1 ? "service" : "services"}</p>
+        <h2 id="svcp-t-${g.id}" class="svcp-title" data-lines><span class="tline"><span class="tline-in"><em>${g.t1}</em></span></span><span class="tline"><span class="tline-in">${g.t2}</span></span></h2>
+        <p class="svcp-lede">${g.lede}</p>
+      </div>
+    </div>
+    <div class="wrap svcp-list">${items.map(serviceHTML).join("")}</div>
+  </section>`;
 }
 
 export function render() {
@@ -58,51 +82,18 @@ export function render() {
     subtitle:
       "Send a scan on WhatsApp and choose the service you need. Every design comes back for your approval, and you confirm the price and delivery time with us on WhatsApp.",
   })}
-  <section class="mx-auto w-full max-w-[1200px] px-4 pb-16">
-    <div id="service-filters" class="reveal flex flex-wrap items-center justify-center gap-2 pb-8" role="group" aria-label="Service groups"></div>
-    <div id="service-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2">
-      ${SERVICES.map(serviceCardHTML).join("")}
-    </div>
-    <p id="service-empty" class="hidden pt-10 text-center text-body text-neutral-500">No services in this group yet.</p>
-  </section>
+  <div class="svcp">
+    <nav class="svcp-index" aria-label="Service groups">
+      <div class="wrap svcp-index-in">
+        ${GROUPS.map(
+          (g, i) =>
+            `<a href="#group-${g.id}"><span class="font-sf-mono">${String(i + 1).padStart(2, "0")}</span><span>${g.nav}</span>${arrowNE(16)}</a>`,
+        ).join("")}
+      </div>
+    </nav>
+    ${GROUPS.map(groupHTML).join("")}
+  </div>
   ${ctaBandHTML()}`;
 }
 
-export function init() {
-  const filtersEl = document.getElementById("service-filters");
-  const cards = [...document.querySelectorAll(".service-card")];
-  const empty = document.getElementById("service-empty");
-  let active = "all";
-
-  function renderFilters() {
-    filtersEl.innerHTML = SERVICE_GROUPS.map((g) => {
-      const isActive = g.id === active;
-      return `<button type="button" aria-pressed="${isActive}" data-filter="${g.id}" class="${isActive ? PILL_ACTIVE : PILL_INACTIVE}">
-        <span class="text-sm font-medium ${isActive ? "text-brand-700" : "text-neutral-600"}">${g.label}</span>
-      </button>`;
-    }).join("");
-  }
-
-  function applyFilter() {
-    let shown = 0;
-    cards.forEach((card) => {
-      const show = active === "all" || card.dataset.group === active;
-      card.classList.toggle("hidden", !show);
-      if (show) {
-        shown += 1;
-        card.classList.add("is-visible");
-      }
-    });
-    empty.classList.toggle("hidden", shown > 0);
-  }
-
-  filtersEl.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-filter]");
-    if (!button || button.dataset.filter === active) return;
-    active = button.dataset.filter;
-    renderFilters();
-    applyFilter();
-  });
-
-  renderFilters();
-}
+export function init() {}
