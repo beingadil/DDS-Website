@@ -115,7 +115,6 @@ export function servicesHTML() {
         </div>
         <span class="svc-shade" aria-hidden="true"></span>
         <p class="svc-tag font-sf-mono"><i></i>What we make</p>
-        <p class="svc-count font-sf-mono" aria-hidden="true"><span class="svc-count-cur">${CATS[0].n}</span><span class="svc-count-sep">/</span><span>${String(CATS.length).padStart(2, "0")}</span></p>
         <div class="svc-bigs" aria-hidden="true">
           ${CATS.map(
             (c, i) =>
@@ -129,12 +128,15 @@ export function servicesHTML() {
       </div>
 
       <div class="svc-foot">
-        <div class="svc-index">
-          <span class="svc-index-label font-sf-mono">Services:</span>
+        <div class="svc-rail">
+          <span class="svc-ring" aria-hidden="true">
+            <svg viewBox="0 0 56 56" focusable="false"><circle class="svc-ring-bg" cx="28" cy="28" r="24"></circle><circle class="svc-ring-fg" data-svc-ring cx="28" cy="28" r="24"></circle></svg>
+            <b class="svc-ring-n font-sf-mono" data-svc-count>${CATS[0].n}</b>
+          </span>
           <div class="svc-tabs" role="tablist" aria-label="Service categories">
             ${CATS.map(
               (c, i) =>
-                `<button type="button" class="svc-tab font-sf-mono${i === 0 ? " is-active" : ""}" data-svc-jump="${i}" aria-label="${c.tab}"><span class="svc-tab-n">${c.n}</span><span>${c.tab}</span><i class="svc-tab-bar" data-svc-bar aria-hidden="true"></i></button>`,
+                `<button type="button" class="svc-tab${i === 0 ? " is-active" : ""}" data-svc-jump="${i}" aria-label="${c.tab}"><i class="svc-tab-dot" aria-hidden="true"></i><span class="svc-tab-name">${c.tab}</span></button>`,
             ).join("")}
           </div>
         </div>
@@ -151,8 +153,9 @@ export function initServices({ container, lenis } = {}) {
   const imgs = [...section.querySelectorAll("[data-svc-img]")];
   const bigs = [...section.querySelectorAll("[data-svc-big]")];
   const tabs = [...section.querySelectorAll("[data-svc-jump]")];
-  const bars = [...section.querySelectorAll("[data-svc-bar]")];
-  const count = section.querySelector(".svc-count-cur");
+  const ring = section.querySelector("[data-svc-ring]");
+  const ringLen = 2 * Math.PI * 24;
+  const count = section.querySelector("[data-svc-count]");
   const total = slides.length;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scroller = container || document.getElementById("instruct-main-container");
@@ -185,9 +188,10 @@ export function initServices({ container, lenis } = {}) {
       });
       if (count) count.textContent = CATS[idx].n;
     }
-    bars.forEach((bar, i) => {
-      bar.style.transform = `scaleX(${i < idx ? 1 : i === idx ? u : 0})`;
-    });
+    if (ring) {
+      ring.style.strokeDasharray = `${ringLen}`;
+      ring.style.strokeDashoffset = `${ringLen * (1 - q)}`;
+    }
   };
 
   const jumpTo = (i) => {
