@@ -7,6 +7,7 @@ import { servicesHTML, initServices } from "../home/services.js";
 import { bannerHTML, initBanner } from "../home/banner.js";
 import { techHTML, initTech } from "../home/tech.js";
 import { numbersHTML } from "../home/numbers.js";
+import { founderHTML, initFounder } from "../home/founder.js";
 import { workHTML, initWork } from "../home/work.js";
 import { faqHTML, initFaq } from "../home/faq.js";
 
@@ -18,6 +19,7 @@ export function render() {
     ${bannerHTML()}
     ${techHTML()}
     ${numbersHTML()}
+    ${founderHTML()}
     ${workHTML()}
     ${faqHTML()}
   </div>`;
@@ -29,6 +31,7 @@ export function init({ container, lenis }) {
   initServices({ container, lenis });
   initBanner({ container });
   initTech({ container, lenis });
+  initFounder({ container });
   initWork();
   initFaq();
 }

@@ -266,8 +266,9 @@
 }
 
 .header-row {
-  /* White pill: denser white tint, and a white (not grey) solid fallback. */
-  --glass-tint: 0.55;
+  /* Clear glass like iOS 26: very transparent, strong blur. */
+  --glass-tint: 0.22;
+  --glass-blur-fallback: 40px;
   --glass-solid-bg: #ffffff;
   --glass-solid-text: #111418;
   --glass-solid-border: #d8dee8;
