@@ -130,9 +130,19 @@ export function footerHTML() {
 }
 
 export function floatHTML() {
-  return `<a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="float-wa float-wa--solo">
-    ${whatsappGlyph(24)}
-  </a>`;
+  const socialBtn = (s) => {
+    const bg =
+      s.name === "Facebook"
+        ? "bg-[#1877F2] hover:bg-[#166FE5]"
+        : "bg-gradient-to-br from-[#f09433] via-[#dc2743] to-[#bc1888] hover:opacity-90";
+    return `<a href="${s.href}" target="_blank" rel="noopener" aria-label="${s.name}" class="float-social ${bg} flex h-12 w-12 items-center justify-center rounded-full text-white shadow-lg transition-transform hover:scale-105">${brandIcon(s.icon)}</a>`;
+  };
+  return `<div class="float-stack fixed bottom-5 right-5 z-90 flex flex-col items-end gap-3 max-md:bottom-4 max-md:right-4">
+    ${SITE.socials.map(socialBtn).join("")}
+    <a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" style="position: relative;" class="float-wa flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-lg transition-transform hover:scale-105">
+      ${whatsappGlyph(26)}
+    </a>
+  </div>`;
 }
 
 /* Inner-page compact CTA is no longer bundled with the route links? Kept simple. */
