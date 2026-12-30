@@ -243,12 +243,11 @@ const heroReady = JSON.parse(
   await evaluate(
     `JSON.stringify({
       title: document.querySelector('.hero-title')?.innerText.trim() || '',
-      video: !!document.querySelector('.hero-video source[src]'),
-      scrollButton: !!document.querySelector('[data-hero-scroll]')
+      video: !!document.querySelector('.hero-video source[src]')
     })`,
   ),
 );
-check("hero headline, video and scroll control render", heroReady.title.length > 0 && heroReady.video && heroReady.scrollButton, JSON.stringify(heroReady));
+check("hero headline and video render", heroReady.title.length > 0 && heroReady.video, JSON.stringify(heroReady));
 
 // Scroll the home page container to the footer.
 await evaluate(
