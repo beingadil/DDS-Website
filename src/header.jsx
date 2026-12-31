@@ -1,29 +1,21 @@
 import "@astryxdesign/core/astryx.css";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { Theme } from "@astryxdesign/core/theme";
-import { TopNavItem, TopNavMegaMenu, TopNavMegaMenuItem } from "@astryxdesign/core/TopNav";
+import { TopNavItem } from "@astryxdesign/core/TopNav";
 import { HStack } from "@astryxdesign/core/HStack";
-import { VStack } from "@astryxdesign/core/VStack";
-import { Text } from "@astryxdesign/core/Text";
 import { Button } from "@astryxdesign/core/Button";
 import { IconButton } from "@astryxdesign/core/IconButton";
 import { Icon } from "@astryxdesign/core/Icon";
-import { MobileNav } from "@astryxdesign/core/MobileNav";
-import { SideNavItem, SideNavSection } from "@astryxdesign/core/SideNav";
 import { themes, defaultThemeSlug } from "./astryx-themes.js";
 import { logoHTML } from "./brand.js";
 import { icon } from "./icons.js";
 import { whatsappGlyph } from "./whatsapp.js";
-import {
-  SITE,
-  NAV_LINKS,
-  SERVICES,
-  SERVICE_GROUPS,
-  waLink,
-  WHATSAPP_DEFAULT_MESSAGE,
-} from "./data/site.js";
+import { SITE, NAV_LINKS, waLink, WHATSAPP_DEFAULT_MESSAGE } from "./data/site.js";
+
+const LazyMegaMenu = lazy(() => import("./header-menus.jsx").then((m) => ({ default: m.MegaMenu })));
+const LazyMobileNav = lazy(() => import("./header-menus.jsx").then((m) => ({ default: m.MobileNavDrawer })));
 
 const PAGE_HREF = {
   home: "/",
@@ -34,8 +26,6 @@ const PAGE_HREF = {
   contact: "/contact.html",
 };
 
-const SERVICE_GROUPS_MENU = SERVICE_GROUPS.filter((group) => group.id !== "all");
-
 /** Astryx icon slots take nodes, so the site's inline SVG strings are wrapped
  * once here instead of duplicating the markup at every call site. */
 function Glyph({ markup, className }) {
@@ -44,27 +34,6 @@ function Glyph({ markup, className }) {
   const safe = typeof markup === "string" && /^<(svg|img|span)[\s>]/.test(markup) ? markup : "";
   return <span className={className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: safe }} />;
 }
-
-function ServiceGroup({ group }) {
-  return (
-    <VStack gap={1}>
-      <Text type="label" color="secondary">
-        {group.label}
-      </Text>
-      {SERVICES.filter((service) => service.group === group.id).map((service) => (
-        <TopNavMegaMenuItem
-          key={service.id}
-          title={service.name}
-          description={service.short}
-          href={`/services.html#${service.id}`}
-          icon={<Glyph className="header-service-icon" markup={icon(service.icon, 16, "#0078F0")} />}
-        />
-      ))}
-    </VStack>
-  );
-}
-
-const groupById = (id) => SERVICE_GROUPS_MENU.find((group) => group.id === id);
 
 function Header({ page, lenis }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -89,19 +58,13 @@ function Header({ page, lenis }) {
   }, [isMenuOpen]);
 
   const whatsappIcon = <Glyph markup={whatsappGlyph(15)} />;
-
-  // Services mega menu: the restorative list is long, so it gets its own
-  // column while the shorter groups stack in the first one.
-  const megaItems = (
-    <>
-      <VStack gap={4}>
-        {["aligners", "planning", "scan"].map((id) => (
-          <ServiceGroup key={id} group={groupById(id)} />
-        ))}
-        <Button label="All services" href="/services.html" variant="secondary" size="sm" />
-      </VStack>
-      <ServiceGroup group={groupById("restorative")} />
-    </>
+  const servicesLink = NAV_LINKS.find((link) => link.dropdown);
+  const servicesFallback = (
+    <TopNavItem
+      label={servicesLink?.label || "Services"}
+      href={servicesLink?.href || "/services.html"}
+      icon={<Glyph className="header-nav-icon" markup={icon(servicesLink?.icon || "squares-2x2", 15, "currentColor")} />}
+    />
   );
 
   return (
@@ -119,7 +82,9 @@ function Header({ page, lenis }) {
         />
 
         <HStack gap={1} vAlign="center" className="nav-capsule hidden lg:flex lg:justify-self-center">
-          <TopNavMegaMenu label="Services" items={megaItems} />
+          <Suspense fallback={servicesFallback}>
+            <LazyMegaMenu />
+          </Suspense>
           {NAV_LINKS.filter((link) => !link.dropdown).map((link) => (
             <TopNavItem
               key={link.href}
@@ -145,7 +110,7 @@ function Header({ page, lenis }) {
             rel="noopener"
             variant="primary"
             size="sm"
-            className="header-wa max-md:hidden bg-brand-500 text-white hover:bg-brand-600"
+            className="header-wa max-md:hidden bg-[#128C7E] text-white hover:bg-[#0F7A6A]"
             icon={whatsappIcon}
             endContent={<Icon icon="externalLink" size="sm" />}
           />
@@ -159,59 +124,9 @@ function Header({ page, lenis }) {
         </HStack>
       </HStack>
 
-      <MobileNav
-        isOpen={isMenuOpen}
-        onOpenChange={setMenuOpen}
-        label="Menu"
-        side="end"
-        width={360}
-        header={
-          <a
-            href="/"
-            aria-label={`${SITE.name} home`}
-            className="header-logo header-logo--drawer flex items-center"
-            dangerouslySetInnerHTML={{ __html: logoHTML({ size: 34 }) }}
-          />
-        }
-      >
-        <VStack gap={5} className="header-drawer-body">
-          <SideNavSection title="Pages">
-            <SideNavItem label="Home" href="/" isSelected={page === "home"} onClick={() => setMenuOpen(false)} />
-            <SideNavItem label="Services" href="/services.html" isSelected={page === "services"} onClick={() => setMenuOpen(false)} />
-            <SideNavItem label="Gallery" href="/gallery.html" isSelected={page === "gallery"} onClick={() => setMenuOpen(false)} />
-            <SideNavItem label="Workflow" href="/workflow.html" isSelected={page === "workflow"} onClick={() => setMenuOpen(false)} />
-            <SideNavItem label="FAQ" href="/faq.html" isSelected={page === "faq"} onClick={() => setMenuOpen(false)} />
-            <SideNavItem label="Contact" href="/contact.html" isSelected={page === "contact"} onClick={() => setMenuOpen(false)} />
-          </SideNavSection>
-
-          <SideNavSection title="Services" subtitle="Everything our digital dental lab does">
-            {SERVICE_GROUPS_MENU.map((group) => (
-              <SideNavItem key={group.id} label={group.label} collapsible={{ defaultIsCollapsed: true }}>
-                {SERVICES.filter((service) => service.group === group.id).map((service) => (
-                  <SideNavItem
-                    key={service.id}
-                    label={service.name}
-                    href={`/services.html#${service.id}`}
-                    onClick={() => setMenuOpen(false)}
-                  />
-                ))}
-              </SideNavItem>
-            ))}
-          </SideNavSection>
-
-          <Button
-            label="WhatsApp us"
-            href={waLink(WHATSAPP_DEFAULT_MESSAGE)}
-            target="_blank"
-            rel="noopener"
-            variant="primary"
-            width="100%"
-            className="bg-brand-500 text-white hover:bg-brand-600"
-            icon={whatsappIcon}
-            onClick={() => setMenuOpen(false)}
-          />
-        </VStack>
-      </MobileNav>
+      <Suspense fallback={null}>
+        <LazyMobileNav page={page} isOpen={isMenuOpen} setMenuOpen={setMenuOpen} />
+      </Suspense>
     </Theme>
   );
 }

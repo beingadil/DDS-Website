@@ -1,7 +1,7 @@
 // "Precision, planned before the mill." — Aventura banner: one large lab photo
 // with a slow parallax drift and a dark fade at the bottom, where a giant
 // serif heading rises line by line as the banner scrolls in.
-import { img } from "../data/site.js";
+import { picture } from "./picture.js";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function bannerHTML() {
   return `<section class="banner" data-banner aria-labelledby="banner-title">
     <figure class="banner-bg" aria-hidden="true">
-      <img src="${img("av/banner-cad.jpg")}" alt="" width="2400" height="1600" loading="lazy" decoding="async">
+      ${picture("av/banner-cad.jpg", { alt: "", sizes: "100vw" })}
     </figure>
     <span class="banner-shade" aria-hidden="true"></span>
     <div class="wrap banner-in">

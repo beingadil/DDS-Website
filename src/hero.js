@@ -8,7 +8,8 @@
 // widens to full bleed and the second headline, copy, WhatsApp action and proof
 // rise in over a dark scrim.
 // On phones and under reduced motion the hero is a static stack.
-import { img, vid, waLink } from "./data/site.js";
+import { vid, waLink } from "./data/site.js";
+import { picture } from "./home/picture.js";
 import { whatsappGlyph } from "./whatsapp.js";
 import { arrowNE, arrowR, scrollToY } from "./home/ui.js";
 import { gsap } from "gsap";
@@ -24,10 +25,12 @@ export function heroHTML() {
     <div class="hero-pin">
       <div class="hero-media" aria-hidden="true">
         <div class="hero-media-inner">
-          <video class="hero-video" muted loop playsinline autoplay preload="metadata"
-            poster="${img("home/hero-mill-poster.jpg")}">
+          <video class="hero-video" muted loop playsinline autoplay preload="metadata">
             <source src="${vid("milling.mp4")}" type="video/mp4">
           </video>
+          <figure class="hero-poster" data-hero-poster aria-hidden="true">
+            ${picture("home/hero-mill-poster.jpg", { alt: "", sizes: "(max-width: 1023px) 100vw, 60vw", loading: "eager", decoding: "async", fetchpriority: "high", ariaHidden: true })}
+          </figure>
         </div>
       </div>
       <div class="hero-panel" aria-hidden="true"></div>
@@ -57,12 +60,12 @@ export function heroHTML() {
           </p>
           <p class="hero-lede">Download mill-ready files for your lab, or let us manufacture the clear aligners in-house and ship them to your clinic. No online payment: you confirm every case on WhatsApp first.</p>
           <div class="hero-actions">
-            <a href="${waLink(START_CASE_MESSAGE)}" target="_blank" rel="noopener" class="hero-cta magnetic" data-cursor="Chat">
+            <a href="${waLink(START_CASE_MESSAGE)}" target="_blank" rel="noopener" class="hero-cta magnetic glass-btn glass-btn--green" data-cursor="Chat">
               <span class="hero-cta-icon" aria-hidden="true">${whatsappGlyph(18)}</span>
               <span class="hero-cta-label">Start a case on WhatsApp</span>
               <span class="hero-cta-arrow" aria-hidden="true">${arrowNE(16)}</span>
             </a>
-            <a href="#work" class="hero-ghost" data-hero-goto="#work"><span>See casework</span>${arrowR(15)}</a>
+            <a href="#work" class="hero-ghost glass-btn glass-btn--film" data-hero-goto="#work"><span>See casework</span>${arrowR(15)}</a>
           </div>
           <ul class="hero-proof font-sf-mono">
             <li>12–24h CAD turnaround</li>
@@ -85,8 +88,11 @@ export function initHero({ container, lenis } = {}) {
 
   // ---- Hero film: play only while the hero is on screen --------------------
   const video = hero.querySelector(".hero-video");
+  const poster = hero.querySelector("[data-hero-poster]");
   if (video) {
     if (!reduce) {
+      const hidePoster = () => poster?.classList.add("is-hidden");
+      video.addEventListener("playing", hidePoster, { once: true });
       const tryPlay = () => video.play().catch(() => {});
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(
@@ -138,7 +144,7 @@ export function initHero({ container, lenis } = {}) {
   const proof = hero.querySelector(".hero-proof");
   if (!title1.length || !media || !mediaInner || !stage2) return;
 
-  gsap.set(title1, { yPercent: 112 });
+  gsap.set(title1, { yPercent: 112, filter: "blur(6px)" });
   gsap.set(mediaInner, { scale: 1.1 });
   let entrance = null;
   const runEntrance = () => {
@@ -146,6 +152,8 @@ export function initHero({ container, lenis } = {}) {
     entrance = gsap
       .timeline({ defaults: { ease: "power4.out" } })
       .to(title1, { yPercent: 0, duration: 1.25, stagger: 0.1 }, 0)
+      .to(title1, { filter: "blur(0px)", duration: 0.6, stagger: 0.09, ease: "power2.out" }, 0)
+      .set(title1, { clearProps: "filter" }, 0.9)
       .to(mediaInner, { scale: 1, duration: 2.1, ease: "power3.out" }, 0)
 
   };
@@ -191,6 +199,7 @@ export function initHero({ container, lenis } = {}) {
       // Stage 1 leaves: title lifts, side notes and caption fade.
       .fromTo(title1, { yPercent: 0 }, { yPercent: -112, stagger: 0.03, duration: 0.24, immediateRender: false }, 0.01)
       .fromTo([where, note], { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -16, duration: 0.16, stagger: 0.02, immediateRender: false }, 0)
+      .fromTo(stage1, { filter: "blur(0px)" }, { filter: "blur(3px)", duration: 0.16, immediateRender: false }, 0)
       .to(rule, { autoAlpha: 0, duration: 0.1 }, 0.02)
       // Paper panel slides off and the film widens to full bleed, pushing in.
       .fromTo(panel, { xPercent: 0 }, { xPercent: -102, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 0.05)
@@ -201,6 +210,7 @@ export function initHero({ container, lenis } = {}) {
       // Stage 2 enters.
       .to(eyebrow, { autoAlpha: 1, y: 0, duration: 0.12 }, 0.64)
       .to(stage2, { autoAlpha: 1, duration: 0.02 }, 0.64)
+      .fromTo(stage2, { filter: "blur(6px)" }, { filter: "blur(0px)", duration: 0.24, immediateRender: false }, 0.64)
       .to(stage2Lines, { yPercent: 0, stagger: 0.07, duration: 0.22, ease: "power2.out" }, 0.66)
       .to(lede, { autoAlpha: 1, y: 0, duration: 0.16 }, 0.8)
       .to(actions, { autoAlpha: 1, y: 0, duration: 0.16 }, 0.84)
@@ -211,7 +221,7 @@ export function initHero({ container, lenis } = {}) {
     }
 
     return () => {
-      gsap.set([title1, where, note, rule, panel, media, mediaInner, scrim, stage2, stage2Lines, eyebrow, lede, actions, proof], {
+      gsap.set([title1, stage1, where, note, rule, panel, media, mediaInner, scrim, stage2, stage2Lines, eyebrow, lede, actions, proof], {
         clearProps: "all",
       });
       gsap.set(mediaInner, { clearProps: "transform" });

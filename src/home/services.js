@@ -10,7 +10,8 @@
 // The groups and pictures here are the ones used before the redesign:
 // Clear aligners, Crowns & veneers, Implant planning, Home scan service.
 // Phones and reduced motion get a calm stacked list.
-import { img, SERVICES, waLink, WHATSAPP_DEFAULT_MESSAGE } from "../data/site.js";
+import { picture } from "./picture.js";
+import { SERVICES, waLink, WHATSAPP_DEFAULT_MESSAGE } from "../data/site.js";
 import { arrowNE } from "./ui.js";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -78,8 +79,8 @@ export const SVC_GROUPS = [
     key: "scan",
     nav: "Scan service",
     title: ["Home", "scan service"],
-    img: "svc/scan-1.jpg",
-    imgAlt: "Dentist showing a digital teeth scan on a computer screen",
+    img: "svc/home-scan-dentist.jpg",
+    imgAlt: "Dentist showing a 3D scan of teeth on a computer monitor",
     thumb: "svc/scan-2.jpg",
     thumbAlt: "Dental scan shown on a tablet",
     fit: "cover",
@@ -100,7 +101,7 @@ export function servicesHTML() {
         <div class="svc-left" aria-hidden="true">
           ${SVC_GROUPS.map(
             (g, i) =>
-              `<figure class="svc-layer" data-svc-layer="${i}" data-fit="${g.fit}"><img src="${img(g.img)}" alt="" width="1440" height="1800"${i ? ' loading="lazy"' : ""} decoding="async"></figure>`,
+              `<figure class="svc-layer" data-svc-layer="${i}" data-fit="${g.fit}">${picture(g.img, { alt: "", sizes: "(max-width: 1023px) 100vw, 55vw", loading: i ? "lazy" : "eager" })}</figure>`,
           ).join("")}
         </div>
         <div class="svc-titles" aria-hidden="true">
@@ -122,7 +123,7 @@ export function servicesHTML() {
               <div class="svc-thumbs" aria-hidden="true">
                 ${SVC_GROUPS.map(
                   (g, i) =>
-                    `<figure class="svc-thumb bezel bezel--sm glass-2 glass-flat${i === 0 ? " is-active" : ""}" data-svc-idx="${i}" data-fit="${g.fit}"><img src="${img(g.thumb)}" alt="${g.thumbAlt}" width="480" height="720" loading="lazy" decoding="async"></figure>`,
+                    `<figure class="svc-thumb bezel bezel--sm glass-2 glass-flat${i === 0 ? " is-active" : ""}" data-svc-idx="${i}" data-fit="${g.fit}">${picture(g.thumb, { alt: g.thumbAlt, sizes: "180px" })}</figure>`,
                 ).join("")}
               </div>
               <div class="svc-lists">
@@ -138,7 +139,7 @@ export function servicesHTML() {
               </div>
             </div>
           </div>
-          <a class="svc-more" href="/services.html">Learn more ${arrowNE(15)}</a>
+          <a class="svc-more glass-btn glass-btn--ink glass-flat" href="/services.html">Learn more ${arrowNE(15)}</a>
         </div>
         <nav class="svc-nav glass-2" aria-label="Solution groups">
           <span class="svc-nav-name">Services:</span>
@@ -162,7 +163,7 @@ export function servicesHTML() {
       </div>
       ${SVC_GROUPS.map(
         (g, i) => `<article class="wrap svc-calm-group">
-        <figure class="svc-calm-img bezel bezel--sm glass-2 glass-flat" data-fit="${g.fit}"><img src="${img(g.img)}" alt="${g.imgAlt || g.thumbAlt}" width="1440" height="1800" loading="lazy" decoding="async"></figure>
+        <figure class="svc-calm-img bezel bezel--sm glass-2 glass-flat" data-fit="${g.fit}">${picture(g.img, { alt: g.imgAlt || g.thumbAlt, sizes: "(max-width: 1023px) 100vw, 50vw" })}</figure>
         <div class="svc-calm-body">
           <p class="svc-calm-n font-sf-mono">${String(i + 1).padStart(2, "0")} / 04</p>
           <h3 class="svc-calm-title"><em>${g.title[0]}</em> ${g.title[1]}</h3>
@@ -177,7 +178,7 @@ export function servicesHTML() {
       </article>`,
       ).join("")}
       <div class="wrap svc-calm-cta">
-        <a class="pill pill--ink" href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener">Start a case on WhatsApp ${arrowNE(15)}</a>
+        <a class="pill pill--green glass-btn glass-btn--green glass-flat" href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener">Start a case on WhatsApp ${arrowNE(15)}</a>
       </div>
     </div>
   </section>`;

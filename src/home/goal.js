@@ -7,7 +7,8 @@
 // "Inside the lab" film worked: no autoplay, no loop, no sound.
 // Phones and tablets (motion allowed) get the film as a muted loop on a calm
 // full-screen stage. Reduced motion keeps the poster frame.
-import { img, vid } from "../data/site.js";
+import { vid } from "../data/site.js";
+import { picture } from "./picture.js";
 import { arrowNE } from "./ui.js";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -33,10 +34,10 @@ export function goalHTML() {
       <div class="goal-pin">
         <figure class="goal-media" data-goal-media aria-hidden="true">
           <div class="goal-media-in" data-goal-media-in>
-            <video class="goal-video" data-goal-video muted playsinline preload="auto" tabindex="-1"
-              poster="${img("home/lab-flythrough-poster.jpg")}">
-              <source src="${vid("lab-flythrough.mp4")}" type="video/mp4">
-            </video>
+            <video class="goal-video" data-goal-video data-src="${vid("lab-flythrough.mp4")}" muted playsinline preload="none" tabindex="-1"></video>
+            <figure class="goal-poster" data-goal-poster aria-hidden="true">
+              ${picture("home/lab-flythrough-poster.jpg", { alt: "", sizes: "100vw", loading: "lazy", decoding: "async", ariaHidden: true })}
+            </figure>
           </div>
           <span class="goal-shade"></span>
         </figure>
@@ -71,7 +72,43 @@ export function initGoal({ container } = {}) {
   const media = section.querySelector("[data-goal-media]");
   const mediaIn = section.querySelector("[data-goal-media-in]");
   const video = section.querySelector("[data-goal-video]");
+  const poster = section.querySelector("[data-goal-poster]");
+  const filmSrc = video?.dataset.src || "";
   const scroller = container || undefined;
+  let filmRequested = false;
+
+  const loadFilm = () => {
+    if (filmRequested || !video || !filmSrc) return;
+    filmRequested = true;
+    video.preload = "auto";
+    video.src = filmSrc;
+    video.load();
+  };
+
+  if (video && poster) {
+    const hidePoster = () => {
+      if (video.readyState >= 2) poster.classList.add("is-hidden");
+    };
+    video.addEventListener("loadeddata", hidePoster, { once: true });
+    video.addEventListener("canplay", hidePoster, { once: true });
+  }
+
+  const observeNear = (onNear) => {
+    if (!("IntersectionObserver" in window)) {
+      onNear();
+      return null;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        onNear();
+        io.disconnect();
+      },
+      { root: scroller || null, rootMargin: "300px 0px", threshold: 0.01 },
+    );
+    io.observe(section);
+    return io;
+  };
 
   const mm = gsap.matchMedia();
 
@@ -84,26 +121,40 @@ export function initGoal({ container } = {}) {
   });
 
   // Phones and tablets, motion allowed: the film loops muted as a calm
-  // background while the section is on screen. It never plays with sound.
+  // background when it is near and on screen. It never plays with sound.
   mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
     if (!video) return;
     video.loop = true;
-    const tryPlay = () => video.play().catch(() => {});
+    let visible = false;
+    const tryPlay = () => {
+      if (!visible) return;
+      video.play().catch(() => {});
+    };
     let io = null;
     if ("IntersectionObserver" in window) {
       io = new IntersectionObserver(
         ([entry]) => {
-          if (entry.isIntersecting) tryPlay();
-          else video.pause();
+          visible = entry.isIntersecting;
+          if (entry.isIntersecting) {
+            loadFilm();
+            if (video.readyState >= 2) tryPlay();
+          } else {
+            video.pause();
+          }
         },
-        { threshold: 0.02 },
+        { root: scroller || null, rootMargin: "300px 0px", threshold: 0.01 },
       );
       io.observe(section);
+      video.addEventListener("canplay", tryPlay);
     } else {
+      visible = true;
+      loadFilm();
       tryPlay();
     }
     return () => {
       io?.disconnect();
+      visible = false;
+      video.removeEventListener("canplay", tryPlay);
       video.pause();
       video.loop = false;
       try {
@@ -119,6 +170,7 @@ export function initGoal({ container } = {}) {
   // scroll progress, eased), then the statement fills in word by word.
   mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
     section.classList.add("is-scrub");
+    const near = observeNear(loadFilm);
     const FRAME = "inset(6% 4.5% 6% 4.5% round 30px)";
     const FULL = "inset(0% 0% 0% 0% round 0px)";
     gsap.set(media, { clipPath: FRAME });
@@ -185,6 +237,7 @@ export function initGoal({ container } = {}) {
     }
 
     return () => {
+      near?.disconnect();
       gsap.ticker.remove(tick);
       section.classList.remove("is-scrub");
       tl.scrollTrigger?.kill();

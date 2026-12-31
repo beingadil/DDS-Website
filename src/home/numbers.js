@@ -1,7 +1,8 @@
 // "A lab that finishes the case" — Aventura Experts dark block: real numbers
 // that count up on entry and six reasons in two columns, beside one toned lab
 // photo on the shared ink surface.
-import { STATS, WHY_CARDS, img } from "../data/site.js";
+import { STATS, WHY_CARDS } from "../data/site.js";
+import { picture } from "./picture.js";
 
 export function numbersHTML() {
   return `<section class="num" id="why" data-header-dark aria-labelledby="num-title">
@@ -19,7 +20,7 @@ export function numbersHTML() {
 
       <div class="num-grid">
         <figure class="num-photo reveal">
-          <img src="${img("stock/sla-printer-clean.jpg")}" alt="SLA resin 3D printer in the lab, lit from inside" width="720" height="1176" loading="lazy" decoding="async">
+          ${picture("stock/sla-printer-clean.jpg", { alt: "SLA resin 3D printer in the lab, lit from inside", sizes: "(max-width: 767px) 100vw, 40vw" })}
           <figcaption class="font-sf-mono">Digital production · SLA resin printing</figcaption>
         </figure>
 

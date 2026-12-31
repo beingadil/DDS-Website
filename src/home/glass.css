@@ -13,6 +13,18 @@
 .glass-3{--gb:var(--g3-blur);--gs:var(--g3-sat);background:var(--g3-bg);border:1px solid var(--g3-border);box-shadow:var(--g3-shadow)}
 .glass-dark{--gb:20px;--gs:150%;background:var(--gd-bg);border:1px solid var(--gd-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 32px -20px rgba(6,10,14,.5);color:var(--paper)}
 
+/* Button skin: tinted control glass on the g3 tokens. Add .glass-flat on buttons
+   that sit over the white canvas: they keep the fill, rim and shadow but skip
+   the blur pass. Blue and film buttons use the stronger g1 blur. */
+.glass-btn{-webkit-backdrop-filter:blur(var(--gb,var(--g3-blur))) saturate(var(--gs,var(--g3-sat)));backdrop-filter:blur(var(--gb,var(--g3-blur))) saturate(var(--gs,var(--g3-sat)));border:1px solid transparent;transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.glass-btn--ink{background-color:rgba(13,20,28,.82);background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(13,20,28,.08),0 14px 28px -16px rgba(13,20,28,.48);color:#f2f0ea}
+.glass-btn--ink:hover{background-color:#a67c1f;border-color:rgba(255,255,255,.3);color:#fff}
+.glass-btn--green,.glass-btn--film{--gb:var(--g1-blur);--gs:var(--g1-sat)}
+.glass-btn--green{background-color:rgba(18,140,126,.94);background-image:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%,rgba(0,60,50,.18));border-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -10px 20px rgba(0,60,50,.22),0 16px 34px -14px rgba(18,140,126,.65);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.glass-btn--green:hover{background-color:#0f7a6a;border-color:rgba(255,255,255,.4);color:#fff}
+.glass-btn--film{background-color:rgba(255,255,255,.12);background-image:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,0));border-color:rgba(255,255,255,.3);box-shadow:var(--g1-shadow);color:var(--paper);text-shadow:0 1px 2px rgba(0,0,0,.28)}
+.glass-btn--film:hover{background-color:rgba(255,255,255,.22);background-image:none;border-color:rgba(255,255,255,.55);color:#fff}
+
 /* Plates that sit on the white canvas keep the fill, rim and shadow but skip the blur cost. */
 .glass-flat{-webkit-backdrop-filter:none;backdrop-filter:none}
 
@@ -26,13 +38,29 @@
   .glass-1{background:rgba(13,20,28,.64)}
   .glass-2,.glass-3{background:#fff}
   .glass-dark{background:rgba(13,20,28,.74)}
+  .glass-btn{-webkit-backdrop-filter:none;backdrop-filter:none;background-image:none}
+  .glass-btn--ink{background:#101820;color:#f2f0ea}
+  .glass-btn--ink:hover{background:#a67c1f;color:#fff}
+  .glass-btn--green{background:#0f7a6a;color:#fff}
+  .glass-btn--green:hover{background:#0c6b5d;color:#fff}
+  .glass-btn--film{background:rgba(13,20,28,.64);color:var(--paper);border-color:rgba(255,255,255,.3);box-shadow:var(--g1-shadow);text-shadow:none}
+  .glass-btn--film:hover{background:#f2f0ea;color:#101820}
 }
 @media (prefers-reduced-transparency:reduce){
   .glass-1,.glass-2,.glass-3,.glass-dark{-webkit-backdrop-filter:none;backdrop-filter:none}
   .glass-1{background:rgba(13,20,28,.64)}
   .glass-2,.glass-3{background:#fff}
   .glass-dark{background:rgba(13,20,28,.74)}
+  .glass-btn{-webkit-backdrop-filter:none;backdrop-filter:none;background-image:none;text-shadow:none}
+  .glass-btn--ink{background:#101820;color:#f2f0ea}
+  .glass-btn--ink:hover{background:#a67c1f;color:#fff}
+  .glass-btn--green{background:#0f7a6a;color:#fff}
+  .glass-btn--green:hover{background:#0c6b5d;color:#fff}
+  .glass-btn--film{background:rgba(13,20,28,.72);color:var(--paper);border-color:rgba(255,255,255,.3);box-shadow:var(--g1-shadow)}
+  .glass-btn--film:hover{background:#f2f0ea;color:#101820}
 }
 @media (forced-colors:active){
   .bezel,.glass-1,.glass-2,.glass-3,.glass-dark{background:Canvas;color:CanvasText;box-shadow:none;border:1px solid CanvasText;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .glass-btn,.glass-btn--ink,.glass-btn--green,.glass-btn--film,.glass-btn:hover,.hero.is-static .hero-ghost{background:Canvas;background-image:none;color:CanvasText;box-shadow:none;border:1px solid CanvasText;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none}
 }
+@media (prefers-reduced-motion:reduce){.glass-btn{transition:none}}

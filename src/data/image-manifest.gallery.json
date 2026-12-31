@@ -1,0 +1,128 @@
+{
+  "cad/all-on-6-design.jpeg": {
+    "w": 750,
+    "h": 750,
+    "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBACdASoYABgAPwl6tVSrpySjKAgBcCEJZwAAKdyVafHhDfrprrHQaTRJOgAA/vDe4R75RCryr8/k8NeTA6sPgR/kOXj/XoKDPMhC6RIwyMnbQzBRH5k3dY+5LF5NpznxlM7QH0aRd9EvNA8oaj9ctrRRbq5Jifa/jmM8pcryvjS5Iu5b9N9BJCO24p5z6BhpOlaIelZWHXjyAAA=",
+    "avif": "/sites/digital-dental-solution/images/opt/cad/all-on-6-design-480.f65ac376.avif 480w, /sites/digital-dental-solution/images/opt/cad/all-on-6-design-750.f65ac376.avif 750w",
+    "webp": "/sites/digital-dental-solution/images/opt/cad/all-on-6-design-480.f65ac376.webp 480w, /sites/digital-dental-solution/images/opt/cad/all-on-6-design-750.f65ac376.webp 750w"
+  },
+  "cad/anterior-bridge-design.jpeg": {
+    "w": 932,
+    "h": 563,
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoYAA4APwlwsFArpiSisAgBcCEJZgC7ACEqKxOnGVNYrAzAAP65KGztbQNPygfunY+kaTkWPttsKap2pvnjkqfLqroS6GU9/cFUY/rPpqSm+M922/Ew/PegAAA=",
+    "avif": "/sites/digital-dental-solution/images/opt/cad/anterior-bridge-design-480.ab3fee28.avif 480w, /sites/digital-dental-solution/images/opt/cad/anterior-bridge-design-800.ab3fee28.avif 800w, /sites/digital-dental-solution/images/opt/cad/anterior-bridge-design-932.ab3fee28.avif 932w",
+    "webp": "/sites/digital-dental-solution/images/opt/cad/anterior-bridge-design-480.ab3fee28.webp 480w, /sites/digital-dental-solution/images/opt/cad/anterior-bridge-design-800.ab3fee28.webp 800w, /sites/digital-dental-solution/images/opt/cad/anterior-bridge-design-932.ab3fee28.webp 932w"
+  },
+  "cad/bridge-design.jpeg": {
+    "w": 1291,
+    "h": 824,
+    "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoYAA8APwlur0+rpiQiMAgBcCEJbAC7ACHgEJhyvCM3gAD+6+BVdHnkbMa071Gdaugm8FokS+1bWcoijrFnTwJwdQIAAA==",
+    "avif": "/sites/digital-dental-solution/images/opt/cad/bridge-design-480.fde6bea5.avif 480w, /sites/digital-dental-solution/images/opt/cad/bridge-design-800.fde6bea5.avif 800w, /sites/digital-dental-solution/images/opt/cad/bridge-design-1200.fde6bea5.avif 1200w, /sites/digital-dental-solution/images/opt/cad/bridge-design-1291.fde6bea5.avif 1291w",
+    "webp": "/sites/digital-dental-solution/images/opt/cad/bridge-design-480.fde6bea5.webp 480w, /sites/digital-dental-solution/images/opt/cad/bridge-design-800.fde6bea5.webp 800w, /sites/digital-dental-solution/images/opt/cad/bridge-design-1200.fde6bea5.webp 1200w, /sites/digital-dental-solution/images/opt/cad/bridge-design-1291.fde6bea5.webp 1291w"
+  },
+  "cad/complete-denture-design.jpeg": {
+    "w": 1137,
+    "h": 859,
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQBACdASoYABIAPwluslIrpaSisBgIAXAhCWMAzBwQ71pFXPy0h/nvSQwAAP7r2MlpPGcbLa3X+59Z80kRSGgQFHQY9ttA3oXNXBP40vJzHwtuKtCEDN7OAAQBfZ5Vye4AAAAA",
+    "avif": "/sites/digital-dental-solution/images/opt/cad/complete-denture-design-480.c9ef5a71.avif 480w, /sites/digital-dental-solution/images/opt/cad/complete-denture-design-800.c9ef5a71.avif 800w, /sites/digital-dental-solution/images/opt/cad/complete-denture-design-1137.c9ef5a71.avif 1137w",
+    "webp": "/sites/digital-dental-solution/images/opt/cad/complete-denture-design-480.c9ef5a71.webp 480w, /sites/digital-dental-solution/images/opt/cad/complete-denture-design-800.c9ef5a71.webp 800w, /sites/digital-dental-solution/images/opt/cad/complete-denture-design-1137.c9ef5a71.webp 1137w"
+  },
+  "cad/crossbite-final.webp": {
+    "w": 607,
+    "h": 411,
+    "lqip": "data:image/webp;base64,UklGRjABAABXRUJQVlA4WAoAAAAQAAAAFwAADwAAQUxQSHEAAAABcFNt27I8v6MVGAnARAH3CqzuksHXX1Z0gxq2shGA80fA/YkQEROAQCKZTMZjsejnWCyeiMe9wPpOzQIbjg4cObaMPefuw4pjK9qJcwAqN0oXnt6deQ6icieHmqx8i9Wts8Y51iTBWvoN87tl/mjkAQBWUDggmAAAADAEAJ0BKhgAEAA/CW6uT6umJCIwCAFwIQlsAJ0AHntv5Q9TDZGwo8DqAAD+pnwHDzKHtVvQ2X2vdvOQFxr7hbYAbbmiXt94jOtmOnsy3pRyi3zOSzZ5MhC4xeXVYInFC7mqU6xXBA2lbWfafnPLGy46X510ww0CweWjDqGO7xpvGf6E12IS3bpy5Vop2xN95vdoe2GCYYAA",
+    "avif": "/sites/digital-dental-solution/images/opt/cad/crossbite-final-480.9f11a032.avif 480w, /sites/digital-dental-solution/images/opt/cad/crossbite-final-607.9f11a032.avif 607w",
+    "webp": "/sites/digital-dental-solution/images/opt/cad/crossbite-final-480.9f11a032.webp 480w, /sites/digital-dental-solution/images/opt/cad/crossbite-final-607.9f11a032.webp 607w"
+  },
+  "cad/crossbite-initial.webp": {
+    "w": 618,
+    "h": 404,
+    "lqip": "data:image/webp;base64,UklGRlIBAABXRUJQVlA4WAoAAAAQAAAAFwAADwAAQUxQSIkAAAANgGJt27Loxt3dXTtLsMoerFGJkIgc1kLisAEyRHdG6yT3eZcQEROAJwnvvCsUvMM7oFCweYR6FxQoAAUo+HEwhiCS/ltwi8T3cIpImJ5gmZWYAGUkNc8wbJsEetOZpoFktD8q1kTIlzIIv+mlbs5hofkmJfO+ODuNIifeO++8gwLFt3fevymsAABWUDggogAAABAEAJ0BKhgAEAA/CW6vT6umJCIwCAFwIQlsAJ0AHowYeWPk/5tqo6YAAP6+XwFiQDJtluR0C16JNgDdSyZHpgQeSuGNv6Z+Akm4b+8FzTCuEle2Ct49IcGmfxKDxBt1Tsn23T6G/5Qv4sv7TeL7RGEkmxGC87T9iYRxxh1wdhajR/VU4FA/kDfcwaGSXn+E4q1F+9rfajdUQSVq5n57h0TAAA==",
+    "avif": "/sites/digital-dental-solution/images/opt/cad/crossbite-initial-480.69d05a4b.avif 480w, /sites/digital-dental-solution/images/opt/cad/crossbite-initial-618.69d05a4b.avif 618w",
+    "webp": "/sites/digital-dental-solution/images/opt/cad/crossbite-initial-480.69d05a4b.webp 480w, /sites/digital-dental-solution/images/opt/cad/crossbite-initial-618.69d05a4b.webp 618w"
+  },
+  "cad/crown-design.jpeg": {
+    "w": 1241,
+    "h": 759,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAwCdASoYAA8APwlwr0+rpqQiMAgBcCEJaACw7CHfwcrhenLQAP7r0E3yO2RgUjtzkUAiyCofhOuwsBHCdXEZmy63odLb6vt/c27gOrEpQBb4VkAAAA==",
+    "avif": "/sites/digital-dental-solution/images/opt/cad/crown-design-480.77e65bf5.avif 480w, /sites/digital-dental-solution/images/opt/cad/crown-design-800.77e65bf5.avif 800w, /sites/digital-dental-solution/images/opt/cad/crown-design-1200.77e65bf5.avif 1200w, /sites/digital-dental-solution/images/opt/cad/crown-design-1241.77e65bf5.avif 1241w",
+    "webp": "/sites/digital-dental-solution/images/opt/cad/crown-design-480.77e65bf5.webp 480w, /sites/digital-dental-solution/images/opt/cad/crown-design-800.77e65bf5.webp 800w, /sites/digital-dental-solution/images/opt/cad/crown-design-1200.77e65bf5.webp 1200w, /sites/digital-dental-solution/images/opt/cad/crown-design-1241.77e65bf5.webp 1241w"
+  },
+  "cad/full-denture-design.jpeg": {
+    "w": 1468,
+    "h": 893,
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoYAA8APwlwr0+rpiQiMAgBcCEJZACsABujHdLZPxY6+uQAAP658t8qxH9cm3v2HKPR/r5HDyFxFKeP/r82dbazxZpCtg0M2CyEhdtEh2I4yd6fBFAAAA==",
+    "avif": "/sites/digital-dental-solution/images/opt/cad/full-denture-design-480.f15a586f.avif 480w, /sites/digital-dental-solution/images/opt/cad/full-denture-design-800.f15a586f.avif 800w, /sites/digital-dental-solution/images/opt/cad/full-denture-design-1200.f15a586f.avif 1200w, /sites/digital-dental-solution/images/opt/cad/full-denture-design-1468.f15a586f.avif 1468w",
+    "webp": "/sites/digital-dental-solution/images/opt/cad/full-denture-design-480.f15a586f.webp 480w, /sites/digital-dental-solution/images/opt/cad/full-denture-design-800.f15a586f.webp 800w, /sites/digital-dental-solution/images/opt/cad/full-denture-design-1200.f15a586f.webp 1200w, /sites/digital-dental-solution/images/opt/cad/full-denture-design-1468.f15a586f.webp 1468w"
+  },
+  "cad/implant-crown-design.jpeg": {
+    "w": 1230,
+    "h": 846,
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoYABAAPwlwr1ArpiQisAgBcCEJagC7ACHw4xlwFuYiCAAA/uvf6DD0GDY1cRjeAj/84/iv6UTFtwd4Mntzq1bWdzkC8Pp1LUBFO0f7mGt+LusOXhmpicAA",
+    "avif": "/sites/digital-dental-solution/images/opt/cad/implant-crown-design-480.79dd9aac.avif 480w, /sites/digital-dental-solution/images/opt/cad/implant-crown-design-800.79dd9aac.avif 800w, /sites/digital-dental-solution/images/opt/cad/implant-crown-design-1200.79dd9aac.avif 1200w, /sites/digital-dental-solution/images/opt/cad/implant-crown-design-1230.79dd9aac.avif 1230w",
+    "webp": "/sites/digital-dental-solution/images/opt/cad/implant-crown-design-480.79dd9aac.webp 480w, /sites/digital-dental-solution/images/opt/cad/implant-crown-design-800.79dd9aac.webp 800w, /sites/digital-dental-solution/images/opt/cad/implant-crown-design-1200.79dd9aac.webp 1200w, /sites/digital-dental-solution/images/opt/cad/implant-crown-design-1230.79dd9aac.webp 1230w"
+  },
+  "cad/partial-framework-design.jpeg": {
+    "w": 1600,
+    "h": 848,
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAwCdASoYAA0APwlurk+rpiQiMAgBcCEJYgCdACHgVGAEilGtIYoAAP7qelaiq8H13srk3js5nD6gWEvdEcicLBuTKdPCv4CGWcxdxU6orNDEoFII3fVhZC3i0gAA",
+    "avif": "/sites/digital-dental-solution/images/opt/cad/partial-framework-design-480.4562db07.avif 480w, /sites/digital-dental-solution/images/opt/cad/partial-framework-design-800.4562db07.avif 800w, /sites/digital-dental-solution/images/opt/cad/partial-framework-design-1200.4562db07.avif 1200w, /sites/digital-dental-solution/images/opt/cad/partial-framework-design-1600.4562db07.avif 1600w",
+    "webp": "/sites/digital-dental-solution/images/opt/cad/partial-framework-design-480.4562db07.webp 480w, /sites/digital-dental-solution/images/opt/cad/partial-framework-design-800.4562db07.webp 800w, /sites/digital-dental-solution/images/opt/cad/partial-framework-design-1200.4562db07.webp 1200w, /sites/digital-dental-solution/images/opt/cad/partial-framework-design-1600.4562db07.webp 1600w"
+  },
+  "cad/posterior-crown-design.jpeg": {
+    "w": 1163,
+    "h": 761,
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoYABAAPwl0s1CrpySisAgBcCEJYgAAWqAQNfpYXu65RvAA/uvjIgktTFYiGyAyYzpFwWhiGhUKFMS8IIEjZpyVjpkvljyz/42mOJa2jlFZ5hk7uz8vsDAA",
+    "avif": "/sites/digital-dental-solution/images/opt/cad/posterior-crown-design-480.cf775844.avif 480w, /sites/digital-dental-solution/images/opt/cad/posterior-crown-design-800.cf775844.avif 800w, /sites/digital-dental-solution/images/opt/cad/posterior-crown-design-1163.cf775844.avif 1163w",
+    "webp": "/sites/digital-dental-solution/images/opt/cad/posterior-crown-design-480.cf775844.webp 480w, /sites/digital-dental-solution/images/opt/cad/posterior-crown-design-800.cf775844.webp 800w, /sites/digital-dental-solution/images/opt/cad/posterior-crown-design-1163.cf775844.webp 1163w"
+  },
+  "cad/splint-design.jpeg": {
+    "w": 1140,
+    "h": 914,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwBACdASoYABMAPwl2sVErp6SisBgIAXAhCWcAAC51M6B1dWdY6IgtXQAA/uvQTmNaCAyfr6VU2KT1eOhmBr2aLvWEyLzq2IkdcuW/4o+TEZIxIpwgAA==",
+    "avif": "/sites/digital-dental-solution/images/opt/cad/splint-design-480.a9dd7076.avif 480w, /sites/digital-dental-solution/images/opt/cad/splint-design-800.a9dd7076.avif 800w, /sites/digital-dental-solution/images/opt/cad/splint-design-1140.a9dd7076.avif 1140w",
+    "webp": "/sites/digital-dental-solution/images/opt/cad/splint-design-480.a9dd7076.webp 480w, /sites/digital-dental-solution/images/opt/cad/splint-design-800.a9dd7076.webp 800w, /sites/digital-dental-solution/images/opt/cad/splint-design-1140.a9dd7076.webp 1140w"
+  },
+  "gallery/crown-after.jpg": {
+    "w": 370,
+    "h": 270,
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBQCdASoYABEAPwl2slMrpyQiqAqpcCEJQBOmarg1QncFAfMHXgRNVCSCjXjccxN/QAD+dIL8qvRxzTuMiB+MrDB8D5QI7xfE4V9eKlRRHd5lghwtZ95Akc7HAEWxGvOuq6G1X6YPbOROwxYB3U+ns1lMOn8H3u5Y+CoUDx2FkOnni+L1pK7kfWOrC7jgAAA=",
+    "avif": "/sites/digital-dental-solution/images/opt/gallery/crown-after-370.1e73a039.avif 370w",
+    "webp": "/sites/digital-dental-solution/images/opt/gallery/crown-after-370.1e73a039.webp 370w"
+  },
+  "gallery/crown-before.jpg": {
+    "w": 731,
+    "h": 470,
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYAA8APwlur0+rpiQiMAgBcCEJYgCdMoAB9UNwrv/DxVZe8QAA/jlC8tGiOdfKdMRLF3Ew/mhJMSPPV5c4YdqpX8l0s05u54YGvOv0tk5K/3/YcNUhz1SGMmE4uH/t3dvNP9TaGiQdWWoK1hdyYKLAAAA=",
+    "avif": "/sites/digital-dental-solution/images/opt/gallery/crown-before-480.04cd7d16.avif 480w, /sites/digital-dental-solution/images/opt/gallery/crown-before-731.04cd7d16.avif 731w",
+    "webp": "/sites/digital-dental-solution/images/opt/gallery/crown-before-480.04cd7d16.webp 480w, /sites/digital-dental-solution/images/opt/gallery/crown-before-731.04cd7d16.webp 731w"
+  },
+  "gallery/ortho-after.jpg": {
+    "w": 300,
+    "h": 207,
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoYABAAPwlur0+rpiQiMAgBcCEJZgCdMoAB/xNyNIhALWj0iIUAAP6bo1U/co9PD5wRVpH6c9NhRlFz+TePx50QJxaOZNpE4hLlYCtAis+zupIjWAdMNqM2CfAaIFsvpMClrdVRP33E6mgapaPwhVJWAAA=",
+    "avif": "/sites/digital-dental-solution/images/opt/gallery/ortho-after-300.afa6eab0.avif 300w",
+    "webp": "/sites/digital-dental-solution/images/opt/gallery/ortho-after-300.afa6eab0.webp 300w"
+  },
+  "gallery/ortho-before.jpg": {
+    "w": 300,
+    "h": 207,
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADwAwCdASoYABAAPwlur0+rpiQiMAgBcCEJYgCdAB6PXgk+jGHu8jYAAP6g55PI+ebbsdn3N5Oss9WJgohyQwqmHMuH0sC+LseaRVDkFrAGWlYWgXcDAOij//wuN33UH/73/6xJlnpCoOGWwLn0PxdYFXgjRCKLRbe6odZPKEy9AWQAAAA=",
+    "avif": "/sites/digital-dental-solution/images/opt/gallery/ortho-before-300.eaeec48e.avif 300w",
+    "webp": "/sites/digital-dental-solution/images/opt/gallery/ortho-before-300.eaeec48e.webp 300w"
+  },
+  "gallery/veneers-after.jpg": {
+    "w": 1280,
+    "h": 480,
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwAgCdASoYAAkAA8BmJaACdMoAFZP5dcJ/I4UaxAAA76zfSKKJhDXgkHOxx7tJbD+LdM88p9p2ypkqJrZun/YODdFvLS9ehA56O3aEL8wyz9T4JXJ9XfiUTlUt6tCqFsiDPQnkEq55mIAA",
+    "avif": "/sites/digital-dental-solution/images/opt/gallery/veneers-after-480.a215c211.avif 480w, /sites/digital-dental-solution/images/opt/gallery/veneers-after-800.a215c211.avif 800w, /sites/digital-dental-solution/images/opt/gallery/veneers-after-1200.a215c211.avif 1200w, /sites/digital-dental-solution/images/opt/gallery/veneers-after-1280.a215c211.avif 1280w",
+    "webp": "/sites/digital-dental-solution/images/opt/gallery/veneers-after-480.a215c211.webp 480w, /sites/digital-dental-solution/images/opt/gallery/veneers-after-800.a215c211.webp 800w, /sites/digital-dental-solution/images/opt/gallery/veneers-after-1200.a215c211.webp 1200w, /sites/digital-dental-solution/images/opt/gallery/veneers-after-1280.a215c211.webp 1280w"
+  },
+  "gallery/veneers-before.jpg": {
+    "w": 1280,
+    "h": 480,
+    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQBACdASoYAAkAPwlys1CrpqSisAgBcCEJagCdMoR3ACZ4zZlGBfpUC17gAPVktkBr+B5R5Byod9zlAG36Dc4rQBF9tlfyWPNn6tWokDW+iWXQQwW3H4O5YZxXyoJt+SixfQC+gAA=",
+    "avif": "/sites/digital-dental-solution/images/opt/gallery/veneers-before-480.45779989.avif 480w, /sites/digital-dental-solution/images/opt/gallery/veneers-before-800.45779989.avif 800w, /sites/digital-dental-solution/images/opt/gallery/veneers-before-1200.45779989.avif 1200w, /sites/digital-dental-solution/images/opt/gallery/veneers-before-1280.45779989.avif 1280w",
+    "webp": "/sites/digital-dental-solution/images/opt/gallery/veneers-before-480.45779989.webp 480w, /sites/digital-dental-solution/images/opt/gallery/veneers-before-800.45779989.webp 800w, /sites/digital-dental-solution/images/opt/gallery/veneers-before-1200.45779989.webp 1200w, /sites/digital-dental-solution/images/opt/gallery/veneers-before-1280.45779989.webp 1280w"
+  }
+}

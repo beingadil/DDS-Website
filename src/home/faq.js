@@ -1,6 +1,6 @@
 // FAQ accordion — LAVA FAQ block on a pale mint canvas. One item open at a time,
 // height eases open through a grid-row transition.
-import { FAQS, waLink } from "../data/site.js";
+import { FAQS } from "../data/site.js";
 import { arrowNE } from "./ui.js";
 
 export function faqHTML() {
@@ -10,7 +10,6 @@ export function faqHTML() {
         <p class="h-eyebrow font-sf-mono"><i></i>FAQ</p>
         <h2 id="hfaq-title" class="hfaq-title">Before you send a case,<br><em>you may want to know.</em></h2>
         <p class="hfaq-note">More questions? Send them on WhatsApp. We reply the same day.</p>
-        <a class="pill pill--ink" href="${waLink("Hello Digital Dental Solution, I have a question about sending a case.")}" target="_blank" rel="noopener">Ask on WhatsApp ${arrowNE(15)}</a>
       </div>
       <div class="hfaq-list" data-hfaq-list>
         ${FAQS.map(

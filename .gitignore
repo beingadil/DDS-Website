@@ -1,5 +1,8 @@
 node_modules/
 dist/
+
+# Generated responsive image files (npm run images)
+public/sites/digital-dental-solution/images/opt/
 .env
 .env.*
 !.env.example

@@ -3,7 +3,8 @@
 // slow zoom + drift), name and role over the photo, a facts row, then an
 // editorial row: bio that brightens word by word, facts, and a closing
 // statement whose last word rotates in a loop.
-import { img, waLink, WHATSAPP_DEFAULT_MESSAGE } from "../data/site.js";
+import { picture } from "./picture.js";
+import { waLink, WHATSAPP_DEFAULT_MESSAGE } from "../data/site.js";
 import { arrowNE } from "./ui.js";
 import { initLineReveal } from "./motion.js";
 import { gsap } from "gsap";
@@ -28,11 +29,11 @@ export function founderHTML() {
   return `<section class="fd" id="founder" data-founder aria-labelledby="fd-title">
     <div class="fd-hero" data-fd-hero>
       <h2 id="fd-title" class="fd-title" data-lines>
-        <span class="tline"><span class="tline-in">The <em>founder</em></span></span>
+        <span class="tline"><span class="tline-in">Umar <em>Irshad</em></span></span>
       </h2>
       <figure class="fd-figure bezel" data-fd-photo>
         <div class="fd-photo-in">
-          <img src="${img("about/founder-umar-irshad.jpg")}" alt="Umar Irshad, founder of Digital Dental Solution" width="903" height="1600" loading="lazy" decoding="async">
+          ${picture("about/founder-umar-irshad.jpg", { alt: "Umar Irshad, founder of Digital Dental Solution", sizes: "(max-width: 767px) 86vw, 32vw" })}
         </div>
         <span class="fd-photo-shade" aria-hidden="true"></span>
         <figcaption><b>Umar Irshad</b><span>Founder · Digital Dental Solution</span></figcaption>
@@ -57,7 +58,6 @@ export function founderHTML() {
 
       <div class="fd-say" data-fd-item>
         <p class="fd-statement">Every case leaves the lab <span class="fd-rot" aria-hidden="true">${ROTATE.map((w) => `<span class="fd-rot-w">${w}</span>`).join("")}</span><span class="sr-only">${ROTATE.join(" ")}</span></p>
-        <a class="pill pill--ink magnetic" href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" data-cursor="Chat"><span class="hero-cta-label">Start a case on WhatsApp</span>${arrowNE(15)}</a>
       </div>
     </div>
   </section>`;

@@ -7,7 +7,11 @@
 import "./services.css";
 import { escapeHtml } from "../util.js";
 import { ctaBandHTML, pageHeroHTML } from "../shell.js";
-import { SERVICES, SERVICE_GROUPS, img, waLink } from "../data/site.js";
+import { SERVICES, SERVICE_GROUPS, waLink } from "../data/site.js";
+import { createPicture } from "../data/picture.js";
+import servicesManifest from "../data/image-manifest.services.json" with { type: "json" };
+
+const picture = createPicture(servicesManifest);
 import { arrowNE } from "../home/ui.js";
 
 const META = {
@@ -36,7 +40,7 @@ const META = {
     nav: "Home scan",
     t1: "Home",
     t2: "scan",
-    img: "lab/quality-check.jpg",
+    img: "svc/home-scan-dentist.jpg",
     lede: "No scanner at your clinic? We bring the intraoral scanner to your clinic or your patient's home in Lahore and Gujranwala.",
   },
 };
@@ -63,7 +67,7 @@ function groupHTML(g, i) {
   return `<section class="svcp-group" id="group-${g.id}" aria-labelledby="svcp-t-${g.id}">
     <div class="wrap svcp-head">
       <figure class="svcp-fig">
-        <img src="${img(g.img)}" alt="${escapeHtml(g.nav)} at Digital Dental Solution" width="1440" height="1800" loading="lazy" decoding="async">
+        ${picture(g.img, { alt: `${g.nav} at Digital Dental Solution`, sizes: "(max-width: 900px) 100vw, 40vw" })}
       </figure>
       <div class="svcp-head-text">
         <p class="svcp-kicker font-sf-mono">${String(i + 1).padStart(2, "0")} / ${String(GROUPS.length).padStart(2, "0")} · ${items.length} ${items.length === 1 ? "service" : "services"}</p>

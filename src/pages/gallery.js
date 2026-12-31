@@ -1,6 +1,10 @@
 import { escapeHtml } from "../util.js";
 import { ctaBandHTML, pageHeroHTML } from "../shell.js";
 import { GALLERY_CASES, GALLERY_FILTERS, BEFORE_AFTER_CASES, BEFORE_AFTER_FILTERS, img } from "../data/site.js";
+import { createPicture } from "../data/picture.js";
+import galleryManifest from "../data/image-manifest.gallery.json" with { type: "json" };
+
+const picture = createPicture(galleryManifest);
 
 const PILL_ACTIVE =
   "lg-seg lg-seg--on flex cursor-pointer items-center gap-1.5 px-3 py-2";
@@ -11,11 +15,11 @@ function baCardHTML(c) {
   return `<article class="ba-card reveal flex flex-col overflow-hidden rounded-7 border-1 border-neutral-250 bg-neutral-0" data-ba-tag="${c.tag}">
     <div class="grid grid-cols-2 gap-px bg-neutral-200">
       <figure class="relative aspect-[4/3] overflow-hidden bg-neutral-100">
-        <img src="${img(c.before)}" alt="${escapeHtml(c.title)} before" loading="lazy" width="640" height="480" class="h-full w-full object-cover">
+        ${picture(c.before, { alt: `${c.title} before`, sizes: "(max-width: 640px) 50vw, (max-width: 768px) 25vw, 200px", className: "h-full w-full object-cover" })}
         <figcaption class="absolute left-2 top-2 rounded-3 bg-neutral-900/75 px-2 py-1 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-white">Before</figcaption>
       </figure>
       <figure class="relative aspect-[4/3] overflow-hidden bg-neutral-100">
-        <img src="${img(c.after)}" alt="${escapeHtml(c.title)} after" loading="lazy" width="640" height="480" class="h-full w-full object-cover">
+        ${picture(c.after, { alt: `${c.title} after`, sizes: "(max-width: 640px) 50vw, (max-width: 768px) 25vw, 200px", className: "h-full w-full object-cover" })}
         <figcaption class="absolute left-2 top-2 rounded-3 bg-brand-600 px-2 py-1 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-white">After</figcaption>
       </figure>
     </div>
@@ -33,7 +37,7 @@ function baCardHTML(c) {
 function caseCardHTML(c) {
   return `<button type="button" data-case-tag="${c.tag}" data-lightbox-src="${img(c.image)}" data-lightbox-title="${escapeHtml(c.title)}" data-lightbox-note="${escapeHtml(c.note)}" class="gallery-card case-card reveal group relative flex flex-col overflow-hidden rounded-7 border-1 border-neutral-250 bg-neutral-0 text-left">
     <div class="relative aspect-[4/3] overflow-hidden bg-neutral-100">
-      <img src="${img(c.image)}" alt="${escapeHtml(c.title)}" loading="lazy" width="720" height="540" class="h-full w-full object-cover">
+      ${picture(c.image, { alt: c.title, sizes: "(max-width: 640px) 100vw, (max-width: 768px) 50vw, 380px", className: "h-full w-full object-cover" })}
       <span class="absolute right-3 top-3 rounded-3 bg-white/90 px-2 py-1 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-brand-700 opacity-0 transition-opacity duration-200 group-hover:opacity-100">Open</span>
     </div>
     <div class="flex flex-1 items-center justify-between gap-2 p-4">

@@ -28,7 +28,7 @@ export function workHTML() {
       <div class="work-tools">
         <button type="button" class="work-btn" data-work-prev aria-label="Previous cases">${arrowL(18)}</button>
         <button type="button" class="work-btn" data-work-next aria-label="Next cases">${arrowR(18)}</button>
-        <a class="pill pill--ink" href="/gallery.html">Full gallery ${arrowNE(15)}</a>
+        <a class="pill pill--ink glass-btn glass-btn--ink glass-flat" href="/gallery.html">Full gallery ${arrowNE(15)}</a>
       </div>
     </div>
     <div class="work-rail" data-work-rail data-lenis-prevent tabindex="0" role="group" aria-label="Selected CAD cases, drag or scroll sideways">${cards}</div>

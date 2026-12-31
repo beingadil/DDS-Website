@@ -225,7 +225,7 @@ export const SERVICES = [
     group: "scan",
     chips: ["iT", "TR", "ME", "PS"],
     bullets: ["Visit at your home or clinic", "Full upper and lower arch scan", "Bite registration and photos", "Files shared with your dentist"],
-    image: "about/lab-designer-exocad.jpeg",
+    image: "svc/home-scan-dentist.jpg",
   },
 ];
 
@@ -261,7 +261,7 @@ export const HERO_TEMPLATES = {
     {
       title: "Home Intraoral Scan",
       description: "We scan at your home or clinic in Lahore & Gujranwala",
-      image: "about/lab-designer-exocad.jpeg",
+      image: "svc/home-scan-dentist.jpg",
       chips: ["iT", "TR", "ME", "PS"],
     },
   ],
@@ -351,7 +351,7 @@ export const USE_CASES = [
     prompt:
       "Book a home intraoral scan in Lahore or Gujranwala. I will send my location on WhatsApp and pick a time slot.",
     video: "home-scan.mp4",
-    image: "about/lab-designer-exocad.jpeg",
+    image: "svc/home-scan-dentist.jpg",
   },
 ];
 

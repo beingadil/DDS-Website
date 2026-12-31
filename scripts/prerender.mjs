@@ -9,6 +9,15 @@ const root = process.cwd();
 import { PAGES } from "./pages.mjs";
 
 const APP_SLOT = /<div id="app" class="relative flex min-h-screen w-full flex-col"><\/div>/;
+const HERO_SIZES = "(max-width: 1023px) 100vw, 60vw";
+
+const homeManifest = JSON.parse(
+  await readFile(resolve(root, "src/data/image-manifest.home.json"), "utf8"),
+);
+const heroPoster = homeManifest["home/hero-mill-poster.jpg"];
+if (!heroPoster) throw new Error("Prerender: hero poster manifest entry is missing.");
+const heroPreload = `    <link rel="preload" as="image" type="image/avif" imagesrcset="${heroPoster.avif}" imagesizes="${HERO_SIZES}" fetchpriority="high" />
+  `;
 
 const server = await createServer({
   root,
@@ -37,6 +46,7 @@ try {
       APP_SLOT,
       () => `<div id="app" data-prerender="1" class="relative flex min-h-screen w-full flex-col">${full}</div>`,
     );
+    if (file === "index.html") html = html.replace("</head>", () => `${heroPreload}</head>`);
     await writeFile(outPath, html);
     console.log(`Prerendered ${file} (${content.length} bytes of page HTML)`);
   }

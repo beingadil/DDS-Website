@@ -30,7 +30,7 @@ export function render() {
       ${WORKFLOW_STEPS.map(
         (s, i) => `<div class="reveal flex gap-5 md:gap-8">
           <div class="flex flex-col items-center">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-500 font-sf-mono text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(0,120,240,0.7)]">${s.n}</div>
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-500 font-sf-mono text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(208,144,0,0.7)]">${s.n}</div>
             ${i < WORKFLOW_STEPS.length - 1 ? `<div class="workflow-line mt-2 w-px flex-1"></div>` : ""}
           </div>
           <div class="mb-4 flex-1 rounded-8 border-1 border-neutral-250 bg-neutral-50 p-5 md:p-7">

@@ -37,7 +37,7 @@ export function render() {
             <h2 class="font-ivy-pesto text-[32px] leading-[1.15]">WhatsApp is the fastest way</h2>
             <p class="text-sm leading-relaxed text-neutral-600">Send scans, photos, prescriptions or a simple question. We reply during working hours and confirm every case before work starts.</p>
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-5 bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700">
+              <a href="${waLink(WHATSAPP_DEFAULT_MESSAGE)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-5 bg-[#128C7E] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0F7A6A]">
                 ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>WhatsApp us</span>
               </a>
               <span class="font-sf-mono text-xs text-neutral-500">${SITE.phoneDisplay}</span>

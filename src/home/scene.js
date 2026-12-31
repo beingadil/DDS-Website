@@ -12,6 +12,8 @@ gsap.registerPlugin(ScrollTrigger);
 const QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 const MAX_BLUR = 6; // px — matches --dof-max
 const FOCAL = 480; // px — parallax falloff distance
+const PERSP = 1400; // px — matches --persp
+const ORBIT_SCALE = 1.004; // overscan for the rotated pin so its edges stay off-screen
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -19,6 +21,22 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const depthWeight = (z) => Math.min(1, Math.abs(z) / 160);
 
 const SCENES = [
+  {
+    // Hero — title lines sit at different depths, stage blocks float, film recedes behind the plane.
+    root: "[data-hero]",
+    trigger: "[data-hero]",
+    start: "top top",
+    end: "bottom bottom",
+    cam: { y0: 24, y1: -24, dolly0: 0, dolly1: 120 },
+    layers: [
+      { sel: ".hero-title .hero-line:nth-child(1)", z: 96, translate: true },
+      { sel: ".hero-title .hero-line:nth-child(2)", z: 48, translate: true },
+      { sel: ".hero-title .hero-line:nth-child(3)", z: 8, translate: true },
+      { sel: ".hero-stage1", z: 64, translate: true },
+      { sel: ".hero-stage2", z: 32, translate: true },
+      { sel: ".hero-media-inner", z: -120, translate: true, fit: true },
+    ],
+  },
   {
     // Our goal — note and badge float over the film; the statement sits near the plane.
     root: "[data-goal]",
@@ -41,6 +59,7 @@ const SCENES = [
     end: "bottom bottom",
     enter: ["top 92%", "top top"],
     cam: { y0: 20, y1: -20 },
+    orbit: ".svc-pin",
     layers: [
       { sel: ".svc-titles", z: 64, dof: true, range: [0.1, 0.9] },
       { sel: ".svc-col", z: 40, dof: true },
@@ -69,6 +88,7 @@ const SCENES = [
     end: "bottom bottom",
     enter: ["top 92%", "top top"],
     cam: { y0: 16, y1: -16 },
+    orbit: ".tech-pin",
     layers: [
       { sel: ".tech-count", z: 120, dof: true, range: [0.1, 0.85] },
       { sel: ".tech-list-wrap", z: 40, dof: true, range: [0.1, 0.9] },
@@ -103,6 +123,48 @@ const SCENES = [
       { sel: ".cn-right", z: 16 },
     ],
   },
+  {
+    // Peek band + curved footer — the peek title drifts into the circle; footer blocks rise from depth.
+    root: ".sf",
+    trigger: ".sf-peek",
+    start: "top 90%",
+    end: "bottom 35%",
+    enter: "auto",
+    enterSpan: 1,
+    cam: { y0: 12, y1: -12 },
+    layers: [
+      { sel: ".sf-peek .h-eyebrow", z: 160, translate: true },
+      {
+        sel: ".sf-peek-title",
+        z: 0,
+        translate: true,
+        zMove: [0, -80],
+        zPhase: "scene",
+        zRange: [0.35, 1],
+        exitBlur: [0.45, 1, 0, 3],
+      },
+      {
+        sel: ".sf-top",
+        z: 40,
+        translate: true,
+        zMove: [40, 0],
+        zPhase: "scene",
+        zRange: [0.4, 0.85],
+        dof: true,
+        range: [0.4, 0.85],
+      },
+      {
+        sel: ".sf-bottom",
+        z: 40,
+        translate: true,
+        zMove: [40, 0],
+        zPhase: "scene",
+        zRange: [0.55, 0.95],
+        dof: true,
+        range: [0.55, 0.95],
+      },
+    ],
+  },
 ];
 
 function makeScene(def, scroller) {
@@ -114,6 +176,8 @@ function makeScene(def, scroller) {
   const layers = def.layers.map((l) => ({ ...l, el: root.querySelector(l.sel) })).filter((l) => l.el);
   if (!layers.length) return null;
   const media = def.media ? root.querySelector(def.media) : null;
+  const orbitEl = def.orbit ? root.querySelector(def.orbit) : null;
+  let orbitHalf = orbitEl ? orbitEl.offsetWidth / 2 : 0;
   const cam = { y0: 20, y1: -20, ...def.cam };
 
   let st = null;
@@ -124,18 +188,50 @@ function makeScene(def, scroller) {
     const t = clamp01(st ? st.progress : 0);
     const e = def.enter === "auto" ? clamp01(t / (def.enterSpan || 0.35)) : clamp01(arrived);
     const camY = lerp(cam.y0, cam.y1, t);
+    const dolly = lerp(cam.dolly0 || 0, cam.dolly1 || 0, t);
 
     for (const l of layers) {
       const z = l.z || 0;
+      let zNow = z;
+      if (l.zMove) {
+        const base = l.zPhase === "scene" ? t : e;
+        const [a, b] = l.zRange || [0, 1];
+        const k = clamp01((base - a) / Math.max(0.0001, b - a));
+        zNow = lerp(l.zMove[0], l.zMove[1], k);
+      }
       const f = 1 - Math.min(1, Math.abs(z) / FOCAL);
       let blur = 0;
       if (l.dof) {
         const [a, b] = l.range || [0.08, 0.85];
         const sharp = clamp01((e - a) / Math.max(0.0001, b - a));
-        blur = MAX_BLUR * depthWeight(z) * (1 - sharp);
+        blur = MAX_BLUR * depthWeight(zNow) * (1 - sharp);
       }
-      l.el.style.transform = `translate3d(0,${(camY * f).toFixed(2)}px,0)`;
-      l.el.style.filter = blur > 0.08 ? `blur(${blur.toFixed(2)}px)` : "";
+      if (l.exitBlur) {
+        const [a, b, from, to] = l.exitBlur;
+        const k = clamp01((t - a) / Math.max(0.0001, b - a));
+        blur = Math.max(blur, lerp(from, to, k));
+      }
+      const y = camY * f;
+      const zTotal = zNow + dolly;
+      if (l.translate) {
+        l.el.style.translate = `0 ${y.toFixed(2)}px ${zTotal.toFixed(2)}px`;
+        if (l.fit) l.el.style.scale = ((PERSP - zTotal) / PERSP).toFixed(4);
+      } else {
+        l.el.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`;
+      }
+      if (l.dof || l.exitBlur) l.el.style.filter = blur > 0.08 ? `blur(${blur.toFixed(2)}px)` : "";
+    }
+
+    if (orbitEl) {
+      // rotateY under perspective shifts a full-bleed plane sideways and makes
+      // it a hair narrower. Translate back and scale a touch so its edges stay
+      // outside the viewport (no white strip at the left of the photo).
+      const deg = lerp(-1.5, 1.5, t);
+      const rad = (deg * Math.PI) / 180;
+      const half = orbitHalf * ORBIT_SCALE;
+      const b = half * Math.sin(rad);
+      const shift = (half * half * Math.cos(rad) * PERSP * Math.sin(rad)) / (PERSP * PERSP - b * b);
+      orbitEl.style.transform = `perspective(${PERSP}px) translateX(${shift.toFixed(2)}px) rotateY(${deg.toFixed(3)}deg) scale(${ORBIT_SCALE})`;
     }
 
     if (media && def.mediaBlur) {
@@ -149,13 +245,16 @@ function makeScene(def, scroller) {
   const clear = () => {
     for (const l of layers) {
       l.el.style.transform = "";
+      l.el.style.translate = "";
+      l.el.style.scale = "";
       l.el.style.filter = "";
       l.el.style.willChange = "";
     }
+    if (orbitEl) orbitEl.style.transform = "";
     if (media) media.style.filter = "";
   };
 
-  for (const l of layers) l.el.style.willChange = "transform, filter";
+  for (const l of layers) l.el.style.willChange = "transform, translate, filter";
 
   st = ScrollTrigger.create({
     trigger,
@@ -164,7 +263,10 @@ function makeScene(def, scroller) {
     end: def.end || "bottom top",
     invalidateOnRefresh: true,
     onUpdate: apply,
-    onRefresh: apply,
+    onRefresh: () => {
+      if (orbitEl) orbitHalf = orbitEl.offsetWidth / 2;
+      apply();
+    },
   });
 
   if (Array.isArray(def.enter)) {
