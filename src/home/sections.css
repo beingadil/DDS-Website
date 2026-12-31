@@ -122,7 +122,7 @@
 .svc-calm-head .h-eyebrow{margin-bottom:16px; color:#48535f}
 .svc-calm-head .h-eyebrow i{background:#0078f0}
 .svc-calm-h{margin:0 auto; max-width:17em; font-family:"instrument-serif",Georgia,serif; font-weight:400; font-size:clamp(32px,4.4vw,56px); line-height:1.02; letter-spacing:-.02em; color:var(--ink)}
-.svc-calm-group{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(24px,4vw,64px); align-items:center; padding-top:clamp(32px,4.4vw,48px); padding-bottom:clamp(32px,4.4vw,48px); border-top:1px solid rgba(13,20,28,.14)}
+.svc-calm-group{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(24px,4vw,64px); align-items:center; padding-top:clamp(32px,4.4vw,48px); padding-bottom:clamp(32px,4.4vw,48px); border-top:0}
 .svc-calm-img{margin:0; aspect-ratio:4/3; border-radius:24px; overflow:hidden; background:#f2f0ea}
 .svc-calm-img img{display:block; width:100%; height:100%; object-fit:cover; object-position:center; border-radius:var(--r-2)}
 .svc-calm-img[data-fit="contain"] img{object-fit:contain; padding:8%}
@@ -130,7 +130,7 @@
 .svc-calm-title{margin:0; font-family:"instrument-serif",Georgia,serif; font-weight:400; font-size:clamp(40px,5.6vw,72px); line-height:.94; letter-spacing:-.024em; color:var(--ink)}
 .svc-calm-title em{font-style:italic; color:#a67c1f}
 .svc-calm-desc{margin:16px 0 0; max-width:34em; font-size:16px; line-height:1.6; color:#48535f}
-.svc-calm-list{margin:24px 0 0; padding:0; list-style:none; border-top:1px solid rgba(13,20,28,.16)}
+.svc-calm-list{margin:24px 0 0; padding:0; list-style:none; border-top:0}
 .svc-calm-list a{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:48px; padding:8px 0; border-bottom:1px solid rgba(13,20,28,.16); color:var(--ink); text-decoration:none; font-family:"instrument-serif",Georgia,serif; font-size:clamp(20px,2.2vw,27px); line-height:1.1; letter-spacing:-.015em; transition:color .3s ease}
 .svc-calm-list a:hover{color:var(--blue-deep)}
 .svc-calm-list a:focus-visible{outline:2px solid var(--blue); outline-offset:3px}

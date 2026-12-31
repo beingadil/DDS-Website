@@ -32,7 +32,7 @@
 .tech-plate-label{margin:0;font-family:var(--font-sf-mono),monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6c7681}
 .tech-list-wrap{position:relative;min-width:0;width:100%}
 .tech-small--list{display:block;margin-bottom:8px}
-.tech-list{position:relative;height:clamp(330px,52vh,470px);overflow:hidden;border-top:1px solid rgba(13,20,28,.06)}
+.tech-list{position:relative;height:clamp(330px,52vh,470px);overflow:hidden;border-top:0}
 .tech-list-in{display:flex;flex-direction:column;will-change:transform}
 .tech-li{border-bottom:1px solid rgba(13,20,28,.06)}
 
