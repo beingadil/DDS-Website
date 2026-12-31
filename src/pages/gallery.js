@@ -59,19 +59,6 @@ export function render() {
   })}
   <section class="mx-auto w-full max-w-[1200px] px-4 pb-16">
     <div class="flex flex-col items-center gap-2 pb-8 text-center">
-      <p class="reveal font-sf-mono text-xs uppercase tracking-wider text-brand-600">Before &amp; after</p>
-      <h2 class="reveal pb-0.5 text-center font-ivy-pesto text-h2 font-normal leading-[1.3] MeetInstructGradient">Real patient cases</h2>
-      <p class="reveal max-w-[620px] text-sm text-neutral-500">Compare the start and the finished result. Filter by treatment type.</p>
-    </div>
-    <div id="ba-filters" class="reveal flex flex-wrap items-center justify-center gap-2 pb-8" role="tablist" aria-label="Before and after filters"></div>
-    <div id="ba-grid" class="grid grid-cols-1 gap-4 md:grid-cols-3">
-      ${BEFORE_AFTER_CASES.map(baCardHTML).join("")}
-    </div>
-    <p id="ba-empty" class="hidden pt-10 text-center text-body text-neutral-500">No before and after cases in this group yet.</p>
-  </section>
-
-  <section class="mx-auto w-full max-w-[1200px] px-4 pb-16">
-    <div class="flex flex-col items-center gap-2 pb-8 text-center">
       <p class="reveal font-sf-mono text-xs uppercase tracking-wider text-brand-600">CAD gallery</p>
       <h2 class="reveal pb-0.5 text-center font-ivy-pesto text-h2 font-normal leading-[1.3] MeetInstructGradient">CAD designs from our lab</h2>
       <p class="reveal max-w-[620px] text-sm text-neutral-500">Crowns, bridges, implants, dentures and aligner setups. Press any case to see it larger.</p>
@@ -123,40 +110,4 @@ export function init() {
 
   renderFilters();
 
-  const baFiltersEl = document.getElementById("ba-filters");
-  const baCards = [...document.querySelectorAll(".ba-card")];
-  const baEmpty = document.getElementById("ba-empty");
-  let baActive = "all";
-
-  function renderBaFilters() {
-    baFiltersEl.innerHTML = BEFORE_AFTER_FILTERS.map((f) => {
-      const isActive = f.id === baActive;
-      return `<button type="button" role="tab" aria-selected="${isActive}" data-ba-filter="${f.id}" class="${isActive ? PILL_ACTIVE : PILL_INACTIVE}">
-        <span class="text-sm font-medium ${isActive ? "text-brand-700" : "text-neutral-600"}">${f.label}</span>
-      </button>`;
-    }).join("");
-  }
-
-  function applyBaFilter() {
-    let shown = 0;
-    baCards.forEach((card) => {
-      const show = baActive === "all" || card.dataset.baTag === baActive;
-      card.classList.toggle("hidden", !show);
-      if (show) {
-        shown += 1;
-        card.classList.add("is-visible");
-      }
-    });
-    baEmpty.classList.toggle("hidden", shown > 0);
-  }
-
-  baFiltersEl.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-ba-filter]");
-    if (!button || button.dataset.baFilter === baActive) return;
-    baActive = button.dataset.baFilter;
-    renderBaFilters();
-    applyBaFilter();
-  });
-
-  renderBaFilters();
 }
