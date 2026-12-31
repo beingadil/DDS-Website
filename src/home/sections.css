@@ -50,7 +50,7 @@
 .banner-shade{position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(13,20,28,.18) 0%,rgba(13,20,28,0) 26%,rgba(255,255,255,.34) 54%,rgba(255,255,255,.9) 86%,#ffffff 100%)}
 .banner-in{position:relative; z-index:2; padding-bottom:clamp(32px,5vw,80px); text-align:center}
 .banner-title{margin:0; font-family:"instrument-serif",Georgia,serif; font-weight:400; font-size:clamp(40px,8.8vw,128px); line-height:.9; letter-spacing:-.026em; color:var(--ink); text-shadow:0 4px 40px rgba(255,255,255,.6)}
-.banner-title em{font-style:italic; color:#a67c1f}
+.banner-title em{font-style:italic; color:#0078f0}
 @media (max-width:1023px){
   .banner{height:clamp(460px,112vw,760px)}
   .banner-shade{background:linear-gradient(180deg,rgba(13,20,28,.18) 0%,rgba(13,20,28,0) 24%,rgba(255,255,255,.4) 50%,rgba(255,255,255,.92) 86%,#ffffff 100%)}
@@ -73,7 +73,7 @@
 .svc-titles{position:absolute; left:50%; bottom:clamp(24px,4.6vh,48px); translate:-50% 0; z-index:3; display:grid; width:clamp(340px,39vw,560px); text-align:center; pointer-events:none}
 .svc-title{grid-area:1/1; margin:0; padding-bottom:.06em; font-family:"instrument-serif",Georgia,serif; font-weight:400; font-size:clamp(56px,10.6vw,152px); line-height:.82; letter-spacing:-.03em; color:var(--ink);
   opacity:0; visibility:hidden; transform:translateY(40px); transition:none}
-.svc-title em{font-style:italic; color:#a67c1f}
+.svc-title em{font-style:italic; color:#0078f0}
 .svc-title.is-active{opacity:1; visibility:visible; transform:none; transition:opacity 1s ease, transform 1s var(--ease-lava)}
 .svc-right{position:absolute; right:0; top:0; width:50vw; height:100vh; z-index:2}
 .svc-col{position:absolute; left:clamp(32px,20.8vw,300px); top:0; width:clamp(240px,26.94vw,392px); padding-top:clamp(88px,11vh,96px)}
@@ -128,7 +128,7 @@
 .svc-calm-img[data-fit="contain"] img{object-fit:contain; padding:8%}
 .svc-calm-n{margin:0 0 16px; font-family:var(--font-sf-mono),monospace; font-size:10.5px; font-weight:600; letter-spacing:.16em; color:var(--blue-deep)}
 .svc-calm-title{margin:0; font-family:"instrument-serif",Georgia,serif; font-weight:400; font-size:clamp(40px,5.6vw,72px); line-height:.94; letter-spacing:-.024em; color:var(--ink)}
-.svc-calm-title em{font-style:italic; color:#a67c1f}
+.svc-calm-title em{font-style:italic; color:#0078f0}
 .svc-calm-desc{margin:16px 0 0; max-width:34em; font-size:16px; line-height:1.6; color:#48535f}
 .svc-calm-list{margin:24px 0 0; padding:0; list-style:none; border-top:0}
 .svc-calm-list a{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:48px; padding:8px 0; border-bottom:1px solid rgba(13,20,28,.16); color:var(--ink); text-decoration:none; font-family:"instrument-serif",Georgia,serif; font-size:clamp(20px,2.2vw,27px); line-height:1.1; letter-spacing:-.015em; transition:color .3s ease}
