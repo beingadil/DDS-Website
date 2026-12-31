@@ -150,6 +150,5 @@ export function renderShell() {
     <main id="page-main" tabindex="-1" class="flex min-h-[90vh] flex-col pt-[58px] outline-none md:pt-[70px]"></main>
     ${footerHTML()}
     ${floatHTML()}
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-    <div class="page-wipe" id="page-wipe" aria-hidden="true"><span class="page-wipe-mark">Digital Dental Solution</span></div>`;
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>`;
 }
