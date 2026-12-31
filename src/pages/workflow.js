@@ -1,5 +1,5 @@
 import { icon } from "../icons.js";
-import { pageHeroHTML } from "../shell.js";
+
 import { WORKFLOW_CHECKLIST, FAQS, waLink } from "../data/site.js";
 import { scrollStoryHTML, initScrollStory } from "../home/scrollstory.js";
 
@@ -20,12 +20,16 @@ export function faqHTML(items) {
 }
 
 export function render() {
-  return `${pageHeroHTML({
-    eyebrow: "Workflow",
-    title: "From scan on WhatsApp to finished case.",
-    subtitle:
-      "One clear path for every case. You stay in control at each step, and nothing goes into production until you approve the design.",
-  })}
+  return `<section class="mx-auto w-full max-w-[1100px] px-4 pt-12 pb-6">
+    <p class="font-sf-mono text-xs uppercase tracking-wider text-brand-600">Workflow</p>
+    <h1 class="mt-3 font-ivy-pesto text-[40px] leading-[1.05] text-neutral-900 md:text-[60px]">From scan on WhatsApp to a finished case.</h1>
+    <p class="mt-4 max-w-2xl text-body text-neutral-500">One clear path for every case. You stay in control at each step, and nothing goes into production until you approve the design.</p>
+    <div class="mt-6 flex flex-wrap gap-2">
+      ${["Scan", "Design", "Make", "Finish", "Deliver"]
+        .map((s, i) => `<span class="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-sm text-neutral-700">${i + 1}. ${s}</span>`)
+        .join("")}
+    </div>
+  </section>
   ${scrollStoryHTML()}`;
 }
 
