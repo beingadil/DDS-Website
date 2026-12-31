@@ -1,46 +1,92 @@
+import "./faq.css";
 import { icon } from "../icons.js";
-import { ctaBandHTML, pageHeroHTML } from "../shell.js";
-import { faqHTML } from "./workflow.js";
+import { escapeHtml } from "../util.js";
+import { pageHeroHTML, ctaBandHTML } from "../shell.js";
+import { waLink } from "../data/site.js";
 import { FAQ_SECTIONS } from "../data/site.js";
 
-export function render() {
-  const jsonLd = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ_SECTIONS.flatMap((section) =>
-      section.items.map(({ q, a }) => ({
-        "@type": "Question",
-        name: q,
-        acceptedAnswer: { "@type": "Answer", text: a },
-      })),
-    ),
-  }).replace(/</g, "\\u003c");
+const GROUP_ICONS = {
+  turnaround: "clock",
+  shipping: "truck",
+  revisions: "arrow-path-rounded-square",
+  materials: "beaker",
+};
 
+function groupHTML(section, i) {
+  const iconName = GROUP_ICONS[section.id] || "chat-bubble-left-right";
+  return `<div class="faq-group" data-faq-group="${section.id}">
+    <div class="faq-group-head">
+      <span class="faq-group-icon glass-3 glass-flat">${icon(iconName, 20, "#0078F0")}</span>
+      <div>
+        <h3 class="faq-group-title">${escapeHtml(section.label)}</h3>
+        <p class="faq-group-intro">${escapeHtml(section.intro)}</p>
+      </div>
+    </div>
+    <div class="faq-group-list">
+      ${section.items
+        .map(
+          (item, j) => `<div class="faq-card glass-2 glass-flat${i === 0 && j === 0 ? " is-open" : ""}" data-faq-card>
+            <button type="button" class="faq-card-q" aria-expanded="${i === 0 && j === 0 ? "true" : "false"}">
+              <span class="faq-card-q-text">${escapeHtml(item.q)}</span>
+              <span class="faq-card-sign" aria-hidden="true"></span>
+            </button>
+            <div class="faq-card-a">
+              <div class="faq-card-a-in"><p>${escapeHtml(item.a)}</p></div>
+            </div>
+          </div>`,
+        )
+        .join("")}
+    </div>
+  </div>`;
+}
+
+export function render() {
   return `${pageHeroHTML({
     eyebrow: "FAQ",
     title: "Answers before you send a case.",
     subtitle:
       "Turnaround, shipping, revisions and materials — the questions we hear most on WhatsApp. If your question is not here, message us and we will reply.",
   })}
-  <section class="mx-auto w-full max-w-[900px] px-4 pb-16">
-    <div class="reveal flex flex-wrap justify-center gap-2 pb-10">
-      ${FAQ_SECTIONS.map(
-        (s) =>
-          `<a href="#${s.id}" class="lg-seg flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-neutral-600 transition-colors hover:text-brand-700">${s.label}</a>`,
-      ).join("")}
-    </div>
-    <div class="flex flex-col gap-12">
-      ${FAQ_SECTIONS.map(
-        (s) => `<div id="${s.id}" class="flex scroll-mt-28 flex-col gap-3">
-          <div class="flex items-center gap-3">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-3 bg-brand-50">${icon("chat-bubble-left-right", 18, "#0078F0")}</span>
-            <h2 class="font-ivy-pesto text-[32px] leading-[1.15] text-neutral-900">${s.label}</h2>
-          </div>
-          <p class="text-sm text-neutral-500">${s.intro}</p>
-          ${faqHTML(s.items)}
-        </div>`,
-      ).join("")}
+  <section class="faq-page" data-faq-page>
+    <div class="wrap faq-page-in">
+      <div class="faq-page-head">
+        <p class="h-eyebrow font-sf-mono"><i></i>FAQ</p>
+        <h2 class="faq-page-title">Answers before<br><em>you send a case.</em></h2>
+        <p class="faq-page-note">More questions? Send them on WhatsApp. We reply the same day.</p>
+        <a href="${waLink("Hello Digital Dental Solution, I have a question about a case.")}" target="_blank" rel="noopener" class="glass-btn glass-btn--green inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold">
+          ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>Ask on WhatsApp</span>
+        </a>
+      </div>
+      <div class="faq-page-groups">
+        ${FAQ_SECTIONS.map(groupHTML).join("")}
+      </div>
     </div>
   </section>
-  <script type="application/ld+json">${jsonLd}</script>`;
+  ${ctaBandHTML()}
+  `;
+}
+
+export function init() {
+  const root = document.querySelector("[data-faq-page]");
+  if (!root) return;
+  const cards = [...root.querySelectorAll("[data-faq-card]")];
+
+  function closeAll() {
+    cards.forEach((card) => {
+      card.classList.remove("is-open");
+      card.querySelector(".faq-card-q")?.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  cards.forEach((card) => {
+    const btn = card.querySelector(".faq-card-q");
+    btn?.addEventListener("click", () => {
+      const open = card.classList.contains("is-open");
+      closeAll();
+      if (!open) {
+        card.classList.add("is-open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
 }

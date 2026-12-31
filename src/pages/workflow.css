@@ -1,0 +1,324 @@
+/* Workflow page — Aventura arc timeline + statement. */
+.wf-arc {
+  position: relative;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.wf-arc-scroll {
+  position: relative;
+  height: 400vh;
+}
+
+.wf-arc-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px var(--pad-x);
+}
+
+.wf-arc-head {
+  text-align: center;
+}
+
+.wf-arc-title {
+  margin: 0;
+  font-family: "instrument-serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(40px, 5.6vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+
+.wf-arc-title em {
+  font-style: italic;
+  color: #0078f0;
+}
+
+.wf-arc-stage {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.wf-arc-path {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 300;
+  max-height: 260px;
+}
+
+.wf-arc-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wf-arc-steps {
+  position: absolute;
+  inset: 0;
+}
+
+.wf-step {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: var(--font-satoshi), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334045;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.wf-step.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.wf-arc-screen {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 16 / 10;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #e3e6e2;
+}
+
+.wf-arc-img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.wf-arc-img.is-active {
+  opacity: 1;
+}
+
+.wf-arc-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wf-arc-note {
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #48535f;
+  max-width: 40em;
+  margin-inline: auto;
+}
+
+.wf-arc-parts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wf-arc-part {
+  height: 75vh;
+}
+
+.wf-arc-calm {
+  display: none;
+  padding: clamp(64px, 9vw, 96px) 0;
+}
+
+.wf-arc.is-calm .wf-arc-scroll {
+  display: none;
+}
+
+.wf-arc.is-calm .wf-arc-calm {
+  display: block;
+}
+
+.wf-arc-calm-head {
+  text-align: center;
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+
+.wf-arc-calm-title {
+  margin: 0;
+  font-family: "instrument-serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(40px, 5.6vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+
+.wf-arc-calm-title em {
+  font-style: italic;
+  color: #0078f0;
+}
+
+.wf-arc-calm-list {
+  display: grid;
+  gap: 24px;
+}
+
+.wf-calm-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 24px 0;
+  border-top: 1px solid rgba(13, 20, 28, 0.1);
+}
+
+.wf-calm-fig {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #e3e6e2;
+}
+
+.wf-calm-fig img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wf-calm-n {
+  margin: 0 0 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--blue-deep);
+}
+
+.wf-calm-title {
+  margin: 0 0 8px;
+  font-family: "instrument-serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.wf-calm-note {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #48535f;
+}
+
+/* Statement block with milling film. */
+.wf-stmt {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #0d141c;
+  color: var(--paper);
+}
+
+.wf-stmt-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.55);
+}
+
+.wf-stmt-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 20, 28, 0.55), rgba(13, 20, 28, 0.75));
+}
+
+.wf-stmt-in {
+  position: relative;
+  z-index: 1;
+  padding: clamp(64px, 10vh, 128px) 0;
+}
+
+.wf-stmt-title {
+  margin: 0;
+  font-family: "instrument-serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(40px, 6.4vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  color: var(--paper);
+}
+
+.wf-stmt-title em {
+  font-style: italic;
+  color: #0078f0;
+}
+
+/* FAQ on pale mint. */
+.wf-faq {
+  background: #dfe7e0;
+}
+
+.wf-faq .hfaq {
+  background: transparent;
+}
+
+/* Mobile and reduced motion. */
+@media (max-width: 1023px) {
+  .wf-arc-scroll {
+    display: none;
+  }
+  .wf-arc-calm {
+    display: block;
+  }
+  .wf-calm-step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wf-arc-pin {
+    padding: 16px;
+  }
+  .wf-arc-path {
+    display: none;
+  }
+  .wf-arc-screen {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-arc-scroll {
+    display: none;
+  }
+  .wf-arc-calm {
+    display: block;
+  }
+  .wf-calm-step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-arc-img {
+    transition: none;
+  }
+  .wf-step {
+    transition: none;
+  }
+}

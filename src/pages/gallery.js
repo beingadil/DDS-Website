@@ -1,8 +1,10 @@
+import "./gallery.css";
 import { escapeHtml } from "../util.js";
 import { ctaBandHTML, pageHeroHTML } from "../shell.js";
-import { GALLERY_CASES, GALLERY_FILTERS, BEFORE_AFTER_CASES, BEFORE_AFTER_FILTERS, img } from "../data/site.js";
+import { GALLERY_CASES, GALLERY_FILTERS, img } from "../data/site.js";
 import { createPicture } from "../data/picture.js";
 import galleryManifest from "../data/image-manifest.gallery.json" with { type: "json" };
+import { arrowL, arrowNE, arrowR } from "../home/ui.js";
 
 const picture = createPicture(galleryManifest);
 
@@ -11,72 +13,63 @@ const PILL_ACTIVE =
 const PILL_INACTIVE =
   "lg-seg flex cursor-pointer items-center gap-1.5 px-3 py-2";
 
-function baCardHTML(c) {
-  return `<article class="ba-card reveal flex flex-col overflow-hidden rounded-7 border-1 border-neutral-250 bg-neutral-0" data-ba-tag="${c.tag}">
-    <div class="grid grid-cols-2 gap-px bg-neutral-200">
-      <figure class="relative aspect-[4/3] overflow-hidden bg-neutral-100">
-        ${picture(c.before, { alt: `${c.title} before`, sizes: "(max-width: 640px) 50vw, (max-width: 768px) 25vw, 200px", className: "h-full w-full object-cover" })}
-        <figcaption class="absolute left-2 top-2 rounded-3 bg-neutral-900/75 px-2 py-1 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-white">Before</figcaption>
-      </figure>
-      <figure class="relative aspect-[4/3] overflow-hidden bg-neutral-100">
-        ${picture(c.after, { alt: `${c.title} after`, sizes: "(max-width: 640px) 50vw, (max-width: 768px) 25vw, 200px", className: "h-full w-full object-cover" })}
-        <figcaption class="absolute left-2 top-2 rounded-3 bg-brand-600 px-2 py-1 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-white">After</figcaption>
-      </figure>
-    </div>
-    <div class="flex flex-1 flex-col gap-1 p-4">
-      <div class="flex items-center justify-between gap-2">
-        <p class="text-sm font-medium text-neutral-800">${escapeHtml(c.title)}</p>
-        <span class="shrink-0 rounded-3 bg-brand-50 px-2 py-1 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-brand-700">${escapeHtml(c.tagLabel)}</span>
-      </div>
-      <p class="text-xs text-neutral-500">${escapeHtml(c.note)}</p>
-      <a href="${c.source}" target="_blank" rel="noopener" class="mt-1 w-fit text-[10px] text-neutral-400 transition-colors hover:text-brand-600">${escapeHtml(c.credit)}</a>
-    </div>
-  </article>`;
-}
-
-function caseCardHTML(c) {
-  return `<button type="button" data-case-tag="${c.tag}" data-lightbox-src="${img(c.image)}" data-lightbox-title="${escapeHtml(c.title)}" data-lightbox-note="${escapeHtml(c.note)}" class="gallery-card case-card reveal group relative flex flex-col overflow-hidden rounded-7 border-1 border-neutral-250 bg-neutral-0 text-left">
-    <div class="relative aspect-[4/3] overflow-hidden bg-neutral-100">
-      ${picture(c.image, { alt: c.title, sizes: "(max-width: 640px) 100vw, (max-width: 768px) 50vw, 380px", className: "h-full w-full object-cover" })}
-      <span class="absolute right-3 top-3 rounded-3 bg-white/90 px-2 py-1 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-brand-700 opacity-0 transition-opacity duration-200 group-hover:opacity-100">Open</span>
-    </div>
-    <div class="flex flex-1 items-center justify-between gap-2 p-4">
-      <div class="flex min-w-0 flex-col gap-0.5">
-        <p class="truncate text-sm font-medium text-neutral-800">${escapeHtml(c.title)}</p>
-        <p class="line-clamp-2 text-xs text-neutral-500">${escapeHtml(c.note)}</p>
-      </div>
-      <span class="shrink-0 rounded-3 bg-brand-50 px-2 py-1 font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-brand-700">${escapeHtml(c.tagLabel)}</span>
-    </div>
+function caseCardHTML(c, i) {
+  return `<button type="button" data-case-tag="${c.tag}" data-lightbox-src="${img(c.image)}" data-lightbox-title="${escapeHtml(c.title)}" data-lightbox-note="${escapeHtml(c.note)}" class="gallery-card" data-cursor="Open">
+    <figure class="gallery-fig">
+      ${picture(c.image, { alt: c.title, sizes: "(max-width: 640px) 100vw, (max-width: 768px) 50vw, 380px", loading: i < 4 ? "eager" : "lazy", decoding: "async", className: "h-full w-full object-cover" })}
+      <span class="gallery-open" aria-hidden="true">${arrowNE(16)}</span>
+    </figure>
+    <span class="gallery-meta glass-2 glass-flat">
+      <span class="gallery-tag font-sf-mono">${String(i + 1).padStart(2, "0")} · ${escapeHtml(c.tagLabel)}</span>
+      <span class="gallery-name">${escapeHtml(c.title)}</span>
+      <span class="gallery-note">${escapeHtml(c.note)}</span>
+    </span>
   </button>`;
 }
 
 export function render() {
+  const cards = GALLERY_CASES.map(caseCardHTML).join("");
+
   return `${pageHeroHTML({
     eyebrow: "Gallery",
     title: "Real CAD cases from our lab.",
     subtitle:
       "Crowns, bridges, implant designs, dentures, splints and aligner setups designed by our technicians. Press any case to see it larger.",
   })}
-  <section class="mx-auto w-full max-w-[1200px] px-4 pb-16">
-    <div class="flex flex-col items-center gap-2 pb-8 text-center">
-      <p class="reveal font-sf-mono text-xs uppercase tracking-wider text-brand-600">CAD gallery</p>
-      <h2 class="reveal pb-0.5 text-center font-ivy-pesto text-h2 font-normal leading-[1.3] MeetInstructGradient">CAD designs from our lab</h2>
-      <p class="reveal max-w-[620px] text-sm text-neutral-500">Crowns, bridges, implants, dentures and aligner setups. Press any case to see it larger.</p>
+  <section class="gallery-sec" data-gallery>
+    <div class="wrap gallery-head">
+      <div>
+        <p class="h-eyebrow font-sf-mono"><i></i>CAD gallery</p>
+        <h2 class="gallery-title">Real CAD cases <br><em>from our lab.</em></h2>
+        <p class="gallery-lede">Crowns, bridges, implants, dentures and aligner setups. Press any case to see it larger.</p>
+      </div>
+      <div class="gallery-tools">
+        <div id="gallery-filters" class="gallery-filters" role="tablist" aria-label="Case filters"></div>
+        <div class="gallery-arrows">
+          <button type="button" class="gallery-btn" data-gallery-prev aria-label="Previous cases">${arrowL(18)}</button>
+          <button type="button" class="gallery-btn" data-gallery-next aria-label="Next cases">${arrowR(18)}</button>
+        </div>
+      </div>
     </div>
-    <div id="gallery-filters" class="reveal flex flex-wrap items-center justify-center gap-2 pb-8" role="tablist" aria-label="Case filters"></div>
-    <div id="gallery-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-      ${GALLERY_CASES.map(caseCardHTML).join("")}
-    </div>
-    <p id="gallery-empty" class="hidden pt-10 text-center text-body text-neutral-500">No cases in this group yet.</p>
+    <div class="gallery-rail" data-gallery-rail data-lenis-prevent tabindex="0" role="group" aria-label="CAD cases, drag or scroll sideways">${cards}</div>
+    <div class="gallery-progress" aria-hidden="true"><i data-gallery-bar></i></div>
+    <p id="gallery-empty" class="hidden gallery-empty">No cases in this group yet.</p>
   </section>
+  ${ctaBandHTML()}
   <div id="lightbox-root"></div>`;
 }
 
-export function init() {
+export function init({ container, lenis } = {}) {
+  const rail = document.querySelector("[data-gallery-rail]");
+  const bar = document.querySelector("[data-gallery-bar]");
+  const prev = document.querySelector("[data-gallery-prev]");
+  const next = document.querySelector("[data-gallery-next]");
   const filtersEl = document.getElementById("gallery-filters");
-  const cards = [...document.querySelectorAll(".gallery-card")];
   const empty = document.getElementById("gallery-empty");
+  const cards = [...document.querySelectorAll(".gallery-card")];
   let active = "all";
+
+  if (!rail) return;
 
   function renderFilters() {
     filtersEl.innerHTML = GALLERY_FILTERS.map((f) => {
@@ -92,12 +85,11 @@ export function init() {
     cards.forEach((card) => {
       const show = active === "all" || card.dataset.caseTag === active;
       card.classList.toggle("hidden", !show);
-      if (show) {
-        shown += 1;
-        card.classList.add("is-visible");
-      }
+      if (show) shown += 1;
     });
     empty.classList.toggle("hidden", shown > 0);
+    rail.scrollTo({ left: 0, behavior: "smooth" });
+    window.setTimeout(progress, 320);
   }
 
   filtersEl.addEventListener("click", (event) => {
@@ -110,4 +102,68 @@ export function init() {
 
   renderFilters();
 
+  const step = () => {
+    const card = rail.querySelector(".gallery-card:not(.hidden)");
+    return card ? card.getBoundingClientRect().width + 20 : 360;
+  };
+
+  prev?.addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
+  next?.addEventListener("click", () => rail.scrollBy({ left: step(), behavior: "smooth" }));
+
+  const progress = () => {
+    if (!bar) return;
+    const max = rail.scrollWidth - rail.clientWidth;
+    bar.style.transform = `scaleX(${max > 0 ? (rail.scrollLeft / max).toFixed(4) : 0})`;
+  };
+  rail.addEventListener("scroll", progress, { passive: true });
+  window.addEventListener("resize", progress);
+  progress();
+
+  // Drag to scroll with a mouse (touch scroll stays native).
+  let down = false;
+  let dragged = false;
+  let startX = 0;
+  let startLeft = 0;
+  rail.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch" || e.button !== 0) return;
+    down = true;
+    dragged = false;
+    startX = e.clientX;
+    startLeft = rail.scrollLeft;
+    rail.classList.add("is-drag");
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 5) dragged = true;
+    if (dragged) rail.scrollLeft = startLeft - dx;
+  });
+  window.addEventListener("pointerup", () => {
+    if (!down) return;
+    down = false;
+    rail.classList.remove("is-drag");
+    window.setTimeout(() => {
+      dragged = false;
+    }, 30);
+  });
+  rail.addEventListener(
+    "click",
+    (e) => {
+      if (dragged) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    true,
+  );
+
+  rail.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      rail.scrollBy({ left: step(), behavior: "smooth" });
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      rail.scrollBy({ left: -step(), behavior: "smooth" });
+    }
+  });
 }

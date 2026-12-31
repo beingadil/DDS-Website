@@ -1,0 +1,286 @@
+/* Gallery page — Aventura + Lava preset horizontal CAD rail. */
+.gallery-sec {
+  position: relative;
+  background: #ffffff;
+  color: var(--ink);
+  padding: clamp(32px, 5vh, 48px) 0 clamp(64px, 9vh, 96px);
+}
+
+.gallery-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  max-width: var(--wrap);
+  margin: 0 auto clamp(24px, 4.6vh, 48px);
+  padding: 0 var(--pad-x);
+}
+
+.gallery-title {
+  margin: 0;
+  font-family: "instrument-serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(40px, 5.8vw, 88px);
+  line-height: 0.96;
+  letter-spacing: -0.024em;
+  color: var(--ink);
+}
+
+.gallery-title em {
+  font-style: italic;
+  color: #0078f0;
+}
+
+.gallery-lede {
+  margin: 16px 0 0;
+  max-width: 42em;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #48535f;
+}
+
+.gallery-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  flex: none;
+}
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.gallery-arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gallery-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(13, 20, 28, 0.2);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.gallery-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.gallery-btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.gallery-rail {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 4px max(var(--pad-x), calc((100vw - 1296px) / 2)) 12px;
+  scroll-padding-left: max(var(--pad-x), calc((100vw - 1296px) / 2));
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior-x: contain;
+}
+
+.gallery-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-rail.is-drag {
+  cursor: grabbing;
+}
+
+.gallery-rail:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.gallery-card {
+  flex: none;
+  width: clamp(280px, 30vw, 430px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.gallery-fig {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #e3e6e2;
+}
+
+.gallery-fig img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.gallery-card:hover .gallery-fig img {
+  transform: scale(1.05);
+}
+
+.gallery-open {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(242, 240, 234, 0.92);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(6px) scale(0.9);
+  transition: opacity 0.3s ease, transform 0.4s var(--ease-out);
+}
+
+.gallery-card:hover .gallery-open,
+.gallery-card:focus-visible .gallery-open {
+  opacity: 1;
+  transform: none;
+}
+
+.gallery-card:focus-visible {
+  outline: none;
+}
+
+.gallery-card:focus-visible .gallery-fig {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.gallery-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--r-3);
+}
+
+.gallery-tag {
+  font-family: var(--font-sf-mono), monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-deep);
+}
+
+.gallery-name {
+  font-family: "instrument-serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(24px, 1.9vw, 28px);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.gallery-note {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #48535f;
+}
+
+.gallery-progress {
+  position: relative;
+  height: 1px;
+  margin: clamp(24px, 4vh, 32px) max(var(--pad-x), calc((100vw - 1296px) / 2)) 0;
+  background: rgba(13, 20, 28, 0.14);
+  overflow: hidden;
+}
+
+.gallery-progress i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+.gallery-empty {
+  padding-top: 32px;
+  text-align: center;
+  color: #48535f;
+}
+
+/* Static grid fallback: phones and reduced motion. */
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  .gallery-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .gallery-tools {
+    width: 100%;
+    align-items: flex-start;
+  }
+  .gallery-arrows,
+  .gallery-progress {
+    display: none;
+  }
+  .gallery-rail {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 16px;
+    overflow: visible;
+    cursor: default;
+    padding-inline: var(--pad-x);
+  }
+  .gallery-card {
+    width: 100%;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 640px) and (prefers-reduced-motion: reduce) {
+  .gallery-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .gallery-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-fig img {
+    transition: none;
+  }
+  .gallery-open {
+    transition: none;
+  }
+}

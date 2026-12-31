@@ -93,7 +93,7 @@ export const SVC_GROUPS = [
   },
 ];
 
-export function servicesHTML() {
+export function servicesHTML({ learnMoreHref = "/services.html" } = {}) {
   return `<section class="svc" id="services" data-svc aria-labelledby="svc-title">
     <h2 class="sr-only" id="svc-title">Our solutions: digital dental lab services in four groups</h2>
     <div class="svc-scroll">
@@ -139,7 +139,7 @@ export function servicesHTML() {
               </div>
             </div>
           </div>
-          <a class="svc-more glass-btn glass-btn--ink glass-flat" href="/services.html">Learn more ${arrowNE(15)}</a>
+          <a class="svc-more glass-btn glass-btn--ink glass-flat" href="${learnMoreHref}">Learn more ${arrowNE(15)}</a>
         </div>
         <nav class="svc-nav glass-2" aria-label="Solution groups">
           <span class="svc-nav-name">Services:</span>

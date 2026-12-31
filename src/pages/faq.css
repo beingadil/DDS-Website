@@ -1,0 +1,166 @@
+/* FAQ page — Aventura + Lava preset. */
+.faq-page {
+  padding: clamp(32px, 5vh, 48px) 0 clamp(64px, 9vh, 96px);
+  background: #dfe7e0;
+  color: var(--ink);
+}
+
+.faq-page-in {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+
+.faq-page-head {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-page-title {
+  font-family: var(--font-ivy);
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.faq-page-title em {
+  font-style: italic;
+  color: var(--brand-600);
+}
+
+.faq-page-note {
+  font-size: 14px;
+  color: var(--neutral-600);
+}
+
+.faq-page-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.faq-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-group-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.faq-group-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.faq-group-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.faq-group-intro {
+  font-size: 13px;
+  color: var(--neutral-500);
+}
+
+.faq-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-card {
+  border-radius: var(--r-3);
+  overflow: hidden;
+  transition: background-color 0.25s ease;
+}
+
+.faq-card-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.faq-card-q-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.faq-card-sign {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.faq-card-sign::before,
+.faq-card-sign::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 1.5px;
+  background: var(--brand-600);
+  transform: translate(-50%, -50%);
+}
+
+.faq-card-sign::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.faq-card.is-open .faq-card-sign::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0;
+}
+
+.faq-card-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.faq-card.is-open .faq-card-a {
+  max-height: 400px;
+}
+
+.faq-card-a-in {
+  padding: 0 18px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--neutral-600);
+}
+
+@media (max-width: 1023px) {
+  .faq-page-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .faq-page-head {
+    position: static;
+  }
+}
