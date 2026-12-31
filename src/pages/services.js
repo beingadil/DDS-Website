@@ -45,7 +45,7 @@ const GROUPS = SERVICE_GROUPS.filter((g) => g.id !== "all" && META[g.id]).map((g
 const numberOf = (id) => String(SERVICES.findIndex((s) => s.id === id) + 1).padStart(2, "0");
 
 function serviceHTML(s) {
-  return `<article id="${escapeHtml(s.id)}" class="svcp-item reveal">
+  return `<article id="${escapeHtml(s.id)}" class="svcp-item service-card reveal" data-service-group="${escapeHtml(s.group)}">
     <div class="svcp-item-head">
       <span class="svcp-n font-sf-mono" aria-hidden="true">${numberOf(s.id)}</span>
       <h3 class="svcp-name">${escapeHtml(s.name)}</h3>
@@ -85,9 +85,14 @@ export function render() {
   <div class="svcp">
     <nav class="svcp-index" aria-label="Service groups">
       <div class="wrap svcp-index-in">
-        ${GROUPS.map(
-          (g, i) =>
-            `<a href="#group-${g.id}"><span class="font-sf-mono">${String(i + 1).padStart(2, "0")}</span><span>${g.nav}</span>${arrowNE(16)}</a>`,
+        ${SERVICE_GROUPS.map(
+          (g, i) => {
+            const label = g.id === "all" ? "All services" : GROUPS.find((item) => item.id === g.id)?.nav;
+            return `<button type="button" data-filter="${g.id}" aria-pressed="${g.id === "all"}">
+              <span class="font-sf-mono">${g.id === "all" ? "00" : String(GROUPS.findIndex((item) => item.id === g.id) + 1).padStart(2, "0")}</span>
+              <span>${label}</span>${arrowNE(16)}
+            </button>`;
+          },
         ).join("")}
       </div>
     </nav>
@@ -96,4 +101,26 @@ export function render() {
   ${ctaBandHTML()}`;
 }
 
-export function init() {}
+export function init() {
+  const filters = [...document.querySelectorAll(".svcp-index [data-filter]")];
+  const cards = [...document.querySelectorAll(".service-card")];
+  const groups = [...document.querySelectorAll(".svcp-group")];
+  let active = "all";
+
+  function applyFilter() {
+    cards.forEach((card) => {
+      card.classList.toggle("hidden", active !== "all" && card.dataset.serviceGroup !== active);
+    });
+    groups.forEach((group) => {
+      group.classList.toggle("hidden", active !== "all" && group.id !== `group-${active}`);
+    });
+  }
+
+  filters.forEach((button) => {
+    button.addEventListener("click", () => {
+      active = button.dataset.filter;
+      filters.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      applyFilter();
+    });
+  });
+}
