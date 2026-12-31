@@ -1,14 +1,18 @@
 // "Selected work" — LAVA portfolio strip: a horizontal, draggable rail of the
 // lab's real CAD cases. Click opens the shared lightbox.
 import { GALLERY_CASES, img } from "../data/site.js";
+import homeManifest from "../data/image-manifest.home.json" with { type: "json" };
+import { createPicture } from "../data/picture.js";
 import { escapeHtml } from "../util.js";
+
+const picture = createPicture(homeManifest);
 import { arrowL, arrowNE, arrowR } from "./ui.js";
 
 export function workHTML() {
   const cards = GALLERY_CASES.map(
     (c, i) => `<button type="button" class="work-card" data-lightbox-src="${img(c.image)}" data-lightbox-title="${escapeHtml(c.title)}" data-lightbox-note="${escapeHtml(c.note)}" data-cursor="Open">
       <figure class="work-fig">
-        <img src="${img(c.image)}" alt="${escapeHtml(c.title)}" width="1232" height="766" loading="${i < 4 ? "eager" : "lazy"}" decoding="async">
+        ${picture(c.image, { alt: escapeHtml(c.title), sizes: "(max-width: 640px) 100vw, (max-width: 768px) 50vw, 380px", loading: i < 4 ? "eager" : "lazy", decoding: "async", className: "h-full w-full object-cover" })}
         <span class="work-open" aria-hidden="true">${arrowNE(16)}</span>
       </figure>
       <span class="work-meta">

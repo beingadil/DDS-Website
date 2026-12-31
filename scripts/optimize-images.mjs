@@ -52,7 +52,13 @@ const HOME_SVC_IMAGES = [
   "svc/home-scan-dentist.jpg",
 ];
 const GALLERY_IMAGES = GALLERY_CASES.map((c) => c.image);
-const BEFORE_AFTER_IMAGES = BEFORE_AFTER_CASES.flatMap((c) => [c.before, c.after]);
+const WORKFLOW_IMAGES = [
+  "scroll/scene-scan.jpg",
+  "scroll/scene-design.jpg",
+  "scroll/scene-print.jpg",
+  "scroll/scene-finish.jpg",
+  "scroll/scene-deliver.jpg",
+];
 
 const PAGE_MANIFESTS = {
   home: {
@@ -70,7 +76,11 @@ const PAGE_MANIFESTS = {
   },
   gallery: {
     file: join(DATA_DIR, "image-manifest.gallery.json"),
-    keys: [...GALLERY_IMAGES, ...BEFORE_AFTER_IMAGES],
+    keys: [...GALLERY_IMAGES],
+  },
+  workflow: {
+    file: join(DATA_DIR, "image-manifest.workflow.json"),
+    keys: [...WORKFLOW_IMAGES],
   },
   services: {
     file: join(DATA_DIR, "image-manifest.services.json"),

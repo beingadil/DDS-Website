@@ -2,25 +2,27 @@
 // Uses generated stills and the existing milling film as a placeholder.
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import workflowManifest from "../data/image-manifest.workflow.json" with { type: "json" };
+import { createPicture } from "../data/picture.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const scenes = [
-  { id: "scan", title: "Scan", text: "We start from your clinic scan and turn it into a clean 3D model.", img: "scene-scan.jpg" },
-  { id: "design", title: "Design", text: "Our team designs crowns, veneers and aligners in exocad and 3Shape.", img: "scene-design.jpg" },
-  { id: "print", title: "Make", text: "We print and mill in-house, then check every detail by hand.", img: "scene-print.jpg" },
-  { id: "finish", title: "Finish", text: "Glazing, polishing and quality control before the case ships.", img: "scene-finish.jpg" },
-  { id: "deliver", title: "Deliver", text: "Packed and sent to your clinic, ready to seat.", img: "scene-deliver.jpg" },
-];
+const picture = createPicture(workflowManifest);
 
-const BASE = "/sites/digital-dental-solution/images/scroll/";
+const scenes = [
+  { id: "scan", title: "Scan", text: "We start from your clinic scan and turn it into a clean 3D model.", img: "scroll/scene-scan.jpg" },
+  { id: "design", title: "Design", text: "Our team designs crowns, veneers and aligners in exocad and 3Shape.", img: "scroll/scene-design.jpg" },
+  { id: "print", title: "Make", text: "We print and mill in-house, then check every detail by hand.", img: "scroll/scene-print.jpg" },
+  { id: "finish", title: "Finish", text: "Glazing, polishing and quality control before the case ships.", img: "scroll/scene-finish.jpg" },
+  { id: "deliver", title: "Deliver", text: "Packed and sent to your clinic, ready to seat.", img: "scroll/scene-deliver.jpg" },
+];
 
 export function scrollStoryHTML() {
   const items = scenes
     .map(
       (s, i) => `<article class="scroll-scene" data-scene="${s.id}">
   <div class="scroll-scene-media">
-    <img src="${BASE}${s.img}" alt="${s.title} scene" loading="lazy" decoding="async">
+    ${picture(s.img, { alt: `${s.title} scene`, sizes: "(max-width: 767px) 100vw, 50vw", loading: "lazy", decoding: "async" })}
   </div>
   <div class="scroll-scene-body">
     <p class="scroll-scene-step font-sf-mono">0${i + 1}</p>

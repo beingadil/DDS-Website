@@ -82,47 +82,5 @@
     "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwBACdASoYABMAPwl2sVErp6SisBgIAXAhCWcAAC51M6B1dWdY6IgtXQAA/uvQTmNaCAyfr6VU2KT1eOhmBr2aLvWEyLzq2IkdcuW/4o+TEZIxIpwgAA==",
     "avif": "/sites/digital-dental-solution/images/opt/cad/splint-design-480.a9dd7076.avif 480w, /sites/digital-dental-solution/images/opt/cad/splint-design-800.a9dd7076.avif 800w, /sites/digital-dental-solution/images/opt/cad/splint-design-1140.a9dd7076.avif 1140w",
     "webp": "/sites/digital-dental-solution/images/opt/cad/splint-design-480.a9dd7076.webp 480w, /sites/digital-dental-solution/images/opt/cad/splint-design-800.a9dd7076.webp 800w, /sites/digital-dental-solution/images/opt/cad/splint-design-1140.a9dd7076.webp 1140w"
-  },
-  "gallery/crown-after.jpg": {
-    "w": 370,
-    "h": 270,
-    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBQCdASoYABEAPwl2slMrpyQiqAqpcCEJQBOmarg1QncFAfMHXgRNVCSCjXjccxN/QAD+dIL8qvRxzTuMiB+MrDB8D5QI7xfE4V9eKlRRHd5lghwtZ95Akc7HAEWxGvOuq6G1X6YPbOROwxYB3U+ns1lMOn8H3u5Y+CoUDx2FkOnni+L1pK7kfWOrC7jgAAA=",
-    "avif": "/sites/digital-dental-solution/images/opt/gallery/crown-after-370.1e73a039.avif 370w",
-    "webp": "/sites/digital-dental-solution/images/opt/gallery/crown-after-370.1e73a039.webp 370w"
-  },
-  "gallery/crown-before.jpg": {
-    "w": 731,
-    "h": 470,
-    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYAA8APwlur0+rpiQiMAgBcCEJYgCdMoAB9UNwrv/DxVZe8QAA/jlC8tGiOdfKdMRLF3Ew/mhJMSPPV5c4YdqpX8l0s05u54YGvOv0tk5K/3/YcNUhz1SGMmE4uH/t3dvNP9TaGiQdWWoK1hdyYKLAAAA=",
-    "avif": "/sites/digital-dental-solution/images/opt/gallery/crown-before-480.04cd7d16.avif 480w, /sites/digital-dental-solution/images/opt/gallery/crown-before-731.04cd7d16.avif 731w",
-    "webp": "/sites/digital-dental-solution/images/opt/gallery/crown-before-480.04cd7d16.webp 480w, /sites/digital-dental-solution/images/opt/gallery/crown-before-731.04cd7d16.webp 731w"
-  },
-  "gallery/ortho-after.jpg": {
-    "w": 300,
-    "h": 207,
-    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoYABAAPwlur0+rpiQiMAgBcCEJZgCdMoAB/xNyNIhALWj0iIUAAP6bo1U/co9PD5wRVpH6c9NhRlFz+TePx50QJxaOZNpE4hLlYCtAis+zupIjWAdMNqM2CfAaIFsvpMClrdVRP33E6mgapaPwhVJWAAA=",
-    "avif": "/sites/digital-dental-solution/images/opt/gallery/ortho-after-300.afa6eab0.avif 300w",
-    "webp": "/sites/digital-dental-solution/images/opt/gallery/ortho-after-300.afa6eab0.webp 300w"
-  },
-  "gallery/ortho-before.jpg": {
-    "w": 300,
-    "h": 207,
-    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADwAwCdASoYABAAPwlur0+rpiQiMAgBcCEJYgCdAB6PXgk+jGHu8jYAAP6g55PI+ebbsdn3N5Oss9WJgohyQwqmHMuH0sC+LseaRVDkFrAGWlYWgXcDAOij//wuN33UH/73/6xJlnpCoOGWwLn0PxdYFXgjRCKLRbe6odZPKEy9AWQAAAA=",
-    "avif": "/sites/digital-dental-solution/images/opt/gallery/ortho-before-300.eaeec48e.avif 300w",
-    "webp": "/sites/digital-dental-solution/images/opt/gallery/ortho-before-300.eaeec48e.webp 300w"
-  },
-  "gallery/veneers-after.jpg": {
-    "w": 1280,
-    "h": 480,
-    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwAgCdASoYAAkAA8BmJaACdMoAFZP5dcJ/I4UaxAAA76zfSKKJhDXgkHOxx7tJbD+LdM88p9p2ypkqJrZun/YODdFvLS9ehA56O3aEL8wyz9T4JXJ9XfiUTlUt6tCqFsiDPQnkEq55mIAA",
-    "avif": "/sites/digital-dental-solution/images/opt/gallery/veneers-after-480.a215c211.avif 480w, /sites/digital-dental-solution/images/opt/gallery/veneers-after-800.a215c211.avif 800w, /sites/digital-dental-solution/images/opt/gallery/veneers-after-1200.a215c211.avif 1200w, /sites/digital-dental-solution/images/opt/gallery/veneers-after-1280.a215c211.avif 1280w",
-    "webp": "/sites/digital-dental-solution/images/opt/gallery/veneers-after-480.a215c211.webp 480w, /sites/digital-dental-solution/images/opt/gallery/veneers-after-800.a215c211.webp 800w, /sites/digital-dental-solution/images/opt/gallery/veneers-after-1200.a215c211.webp 1200w, /sites/digital-dental-solution/images/opt/gallery/veneers-after-1280.a215c211.webp 1280w"
-  },
-  "gallery/veneers-before.jpg": {
-    "w": 1280,
-    "h": 480,
-    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQBACdASoYAAkAPwlys1CrpqSisAgBcCEJagCdMoR3ACZ4zZlGBfpUC17gAPVktkBr+B5R5Byod9zlAG36Dc4rQBF9tlfyWPNn6tWokDW+iWXQQwW3H4O5YZxXyoJt+SixfQC+gAA=",
-    "avif": "/sites/digital-dental-solution/images/opt/gallery/veneers-before-480.45779989.avif 480w, /sites/digital-dental-solution/images/opt/gallery/veneers-before-800.45779989.avif 800w, /sites/digital-dental-solution/images/opt/gallery/veneers-before-1200.45779989.avif 1200w, /sites/digital-dental-solution/images/opt/gallery/veneers-before-1280.45779989.avif 1280w",
-    "webp": "/sites/digital-dental-solution/images/opt/gallery/veneers-before-480.45779989.webp 480w, /sites/digital-dental-solution/images/opt/gallery/veneers-before-800.45779989.webp 800w, /sites/digital-dental-solution/images/opt/gallery/veneers-before-1200.45779989.webp 1200w, /sites/digital-dental-solution/images/opt/gallery/veneers-before-1280.45779989.webp 1280w"
   }
 }
