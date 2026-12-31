@@ -1,6 +1,7 @@
 import { icon } from "../icons.js";
 import { ctaBandHTML, pageHeroHTML } from "../shell.js";
 import { WORKFLOW_STEPS, WORKFLOW_CHECKLIST, FAQS, waLink } from "../data/site.js";
+import { scrollStoryHTML, initScrollStory } from "../home/scrollstory.js";
 
 export function faqHTML(items) {
   return `<div class="flex w-full flex-col gap-3">
@@ -75,6 +76,8 @@ export function render() {
     </div>
   </section>
 
+  ${scrollStoryHTML()}
+
   <section id="faq" class="mx-auto w-full max-w-[800px] px-4 pb-20">
     <div class="flex flex-col items-center gap-2 pb-8 text-center">
       <p class="reveal font-sf-mono text-xs uppercase tracking-wider text-brand-600">FAQ</p>
@@ -83,4 +86,8 @@ export function render() {
     ${faqHTML(FAQS)}
   </section>
   ${ctaBandHTML()}`;
+}
+
+export function init({ container }) {
+  initScrollStory({ container });
 }
