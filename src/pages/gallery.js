@@ -82,7 +82,6 @@ export function render() {
     </div>
     <p id="gallery-empty" class="hidden pt-10 text-center text-body text-neutral-500">No cases in this group yet.</p>
   </section>
-  ${ctaBandHTML()}
   <div id="lightbox-root"></div>`;
 }
 

@@ -42,6 +42,5 @@ export function render() {
       ).join("")}
     </div>
   </section>
-  ${ctaBandHTML()}
   <script type="application/ld+json">${jsonLd}</script>`;
 }
