@@ -9,11 +9,13 @@ import { techHTML, initTech } from "../home/tech.js";
 import { founderHTML, initFounder } from "../home/founder.js";
 import { casesHTML, initCases } from "../home/cases.js";
 import { faqHTML, initFaq } from "../home/faq.js";
+import { scrollStoryHTML, initScrollStory } from "../home/scrollstory.js";
 import { initScenes } from "../home/scene.js";
 
 export function render() {
   return `<div class="home">
     ${heroHTML()}
+    ${scrollStoryHTML()}
     ${goalHTML()}
     ${servicesHTML()}
     ${bannerHTML()}
@@ -26,6 +28,7 @@ export function render() {
 
 export function init({ container, lenis }) {
   initHero({ container, lenis });
+  initScrollStory({ container });
   initGoal({ container });
   initServices({ container, lenis });
   initBanner({ container });

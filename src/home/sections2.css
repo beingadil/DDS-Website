@@ -35,6 +35,20 @@
 .tech-list{position:relative;height:clamp(330px,52vh,470px);overflow:hidden;border-top:1px solid rgba(13,20,28,.06)}
 .tech-list-in{display:flex;flex-direction:column;will-change:transform}
 .tech-li{border-bottom:1px solid rgba(13,20,28,.06)}
+
+/* Scroll story */
+.scroll-story{padding:clamp(48px,8vh,96px) clamp(24px,4vw,48px);max-width:1104px;margin:0 auto}
+.scroll-story-head{text-align:center;margin-bottom:clamp(32px,5vh,48px)}
+.scroll-story-eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#48535f;margin:0 0 8px}
+.scroll-story-title{font-family:"instrument-serif",Georgia,serif;font-size:clamp(32px,4vw,52px);margin:0;color:#101820}
+.scroll-story-list{display:grid;gap:clamp(24px,4vh,40px)}
+.scroll-scene{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:center;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px -18px rgba(13,20,28,.2)}
+.scroll-scene-media img{width:100%;height:100%;object-fit:cover;display:block;min-height:240px}
+.scroll-scene-body{padding:clamp(24px,3vw,40px)}
+.scroll-scene-step{font-size:11px;letter-spacing:.18em;color:#0078f0;margin:0 0 8px}
+.scroll-scene-title{font-family:"instrument-serif",Georgia,serif;font-size:clamp(28px,3vw,40px);margin:0 0 8px;color:#101820}
+.scroll-scene-text{color:#3c4652;line-height:1.6;margin:0}
+@media (max-width:767px){.scroll-scene{grid-template-columns:1fr}.scroll-scene-media img{min-height:180px}}
 .tech-item{display:block;width:100%;padding:clamp(16px,2.3vh,24px) 0;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font-family:inherit}
 .tech-item-n{display:inline-block;width:32px;vertical-align:middle;font-family:var(--font-sf-mono),monospace;font-size:10.5px;font-weight:600;letter-spacing:.1em;color:#8b939b;transition:color .35s ease}
 .tech-item-name{display:inline;vertical-align:middle;font-family:"instrument-serif",Georgia,serif;font-size:clamp(28px,3vw,48px);line-height:1.04;letter-spacing:-.018em;color:rgba(13,20,28,.28);transition:color .4s ease}
