@@ -259,15 +259,20 @@ const footerVisible = await evaluate(
 );
 check("home scrolls to footer", footerVisible === true);
 
-// 2. Services filter.
+// 2. Services: full list rows and the learn-more anchor.
 await goto("/services.html");
-await evaluate("document.querySelector('[data-filter=\"aligners\"]').click()");
-await sleep(250);
-const svcVisible = await evaluate(
-  `JSON.stringify([...document.querySelectorAll('.service-card')].filter(c => !c.classList.contains('hidden')).length)`,
+const svc = JSON.parse(
+  await evaluate(
+    `JSON.stringify({
+      rows: document.querySelectorAll('.svc-row').length,
+      stage: !!document.querySelector('[data-svc]'),
+      learnHref: document.querySelector('.svc-more')?.getAttribute('href'),
+      anchor: !!document.getElementById('svc-all')
+    })`,
+  ),
 );
-const alignerCount = SERVICES.filter((s) => s.group === "aligners").length;
-check("services filter shows only aligner cards", Number(svcVisible) === alignerCount, `visible=${svcVisible} expected=${alignerCount}`);
+check("services list shows every service", svc.rows === SERVICES.length, `rows=${svc.rows} expected=${SERVICES.length}`);
+check("services learn-more link reaches the full list", svc.stage && svc.learnHref === "#svc-all" && svc.anchor, JSON.stringify(svc));
 
 // 3. Gallery filters + lightbox.
 await goto("/gallery.html");
@@ -285,27 +290,48 @@ const lightbox = await evaluate(
 );
 check("gallery lightbox opens", JSON.parse(lightbox).root === true, lightbox);
 
-// 4. FAQ details toggle.
+// 4. FAQ cards: one card opens at a time.
 await goto("/faq.html");
-const faqBefore = await evaluate("document.querySelectorAll('details.faq-item[open]').length");
-await evaluate("document.querySelectorAll('details.faq-item')[1].open = true");
+const faqBefore = await evaluate(
+  `JSON.stringify({open: document.querySelectorAll('[data-faq-card].is-open').length, cards: document.querySelectorAll('[data-faq-card]').length})`,
+);
+await evaluate("document.querySelectorAll('[data-faq-card]')[1].querySelector('.faq-card-q').click()");
 await sleep(150);
-const faqAfter = await evaluate("document.querySelectorAll('details.faq-item[open]').length");
-check("FAQ answers toggle open", faqAfter === faqBefore + 1, `${faqBefore} -> ${faqAfter}`);
+const faqAfter = await evaluate(
+  `JSON.stringify({
+    open: document.querySelectorAll('[data-faq-card].is-open').length,
+    second: document.querySelectorAll('[data-faq-card]')[1].classList.contains('is-open'),
+    first: document.querySelectorAll('[data-faq-card]')[0].classList.contains('is-open')
+  })`,
+);
+const faqBeforeObj = JSON.parse(faqBefore);
+const faqAfterObj = JSON.parse(faqAfter);
+check(
+  "FAQ cards toggle open one at a time",
+  faqBeforeObj.cards > 1 && faqBeforeObj.open === 1 && faqAfterObj.open === 1 && faqAfterObj.second && !faqAfterObj.first,
+  `before=${faqBefore} after=${faqAfter}`,
+);
 
 // 5. Workflow steps and FAQ accordion.
 await goto("/workflow.html", { wait: 2400 });
 const workflow = JSON.parse(
   await evaluate(
     `JSON.stringify({
-      steps: document.querySelectorAll('#page-main > section h2').length,
-      faqItems: document.querySelectorAll('details.faq-item').length
+      steps: document.querySelectorAll('.wf-step').length,
+      calmSteps: document.querySelectorAll('.wf-calm-step').length,
+      faqItems: document.querySelectorAll('[data-hfaq] .faq2-item').length
     })`,
   ),
 );
-check("workflow steps and FAQ render", workflow.steps >= 5 && workflow.faqItems > 0, JSON.stringify(workflow));
-await evaluate("document.querySelectorAll('details.faq-item')[1].open = true");
-const workflowFaqOpen = await evaluate("document.querySelectorAll('details.faq-item')[1].open");
+check(
+  "workflow steps and FAQ render",
+  workflow.steps >= 5 && workflow.calmSteps >= 5 && workflow.faqItems > 0,
+  JSON.stringify(workflow),
+);
+await evaluate("document.querySelectorAll('[data-hfaq] .faq2-item')[1].querySelector('.faq2-q').click()");
+const workflowFaqOpen = await evaluate(
+  "document.querySelectorAll('[data-hfaq] .faq2-item')[1].classList.contains('is-open')",
+);
 check("workflow FAQ answers toggle open", workflowFaqOpen === true);
 
 // 6. Contact form validation keeps the error visible and does not navigate.
