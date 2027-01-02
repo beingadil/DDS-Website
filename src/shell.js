@@ -1,6 +1,6 @@
 import { logoHTML } from "./brand.js";
 import { whatsappGlyph } from "./whatsapp.js";
-import { SITE, SERVICES, waLink, WHATSAPP_DEFAULT_MESSAGE } from "./data/site.js";
+import { SITE, SERVICES, serviceHref, waLink, WHATSAPP_DEFAULT_MESSAGE } from "./data/site.js";
 import { arrowNE } from "./home/ui.js";
 
 export const QUICK_SERVICE_IDS = [
@@ -23,7 +23,7 @@ export function headerHTML() {
   // wraps the header so Astryx's mega menu can anchor its panel to the bar.
   return `<a href="#page-main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Skip to content</a>
   <nav aria-label="Main" class="pointer-events-none fixed top-0 left-0 z-99 flex w-full justify-center px-5 sm:px-8 lg:px-10 xl:px-16 FadeOpacityIn">
-    <header id="site-header" data-state="top" data-refract class="pointer-events-auto"></header>
+    <header id="site-header" data-state="top" class="pointer-events-auto"></header>
   </nav>`;
 }
 
@@ -96,7 +96,7 @@ export function footerHTML() {
             </div>
             <div class="sf-col">
               <p class="sf-h font-sf-mono">Services</p>
-              ${quickServices.map((s) => `<a class="sf-link sf-link--roll" href="/services.html#${s.id}"><span class="sf-link-roll"><span>${s.name}</span><span>${s.name}</span></span></a>`).join("")}
+              ${quickServices.map((s) => `<a class="sf-link sf-link--roll" href="${serviceHref(s.id)}"><span class="sf-link-roll"><span>${s.name}</span><span>${s.name}</span></span></a>`).join("")}
               <a class="sf-link sf-link--accent sf-link--roll" href="/services.html"><span class="sf-link-roll"><span>All 12 services</span><span>All 12 services</span></span> ${arrowNE(13)}</a>
             </div>
             <div class="sf-col sf-col--where">

@@ -34,7 +34,9 @@ export default defineConfig({
     rollupOptions: {
       input: Object.fromEntries(
         PAGES.map((page) => [
-          page.file === "index.html" ? "main" : page.file.replace(/\.html$/, ""),
+          page.file === "index.html"
+            ? "main"
+            : page.file.replace(/[\\/]/g, "-").replace(/\.html$/, ""),
           resolve(import.meta.dirname, page.file),
         ]),
       ),

@@ -11,14 +11,14 @@
 // Clear aligners, Crowns & veneers, Implant planning, Home scan service.
 // Phones and reduced motion get a calm stacked list.
 import { picture } from "./picture.js";
-import { SERVICES, waLink, WHATSAPP_DEFAULT_MESSAGE } from "../data/site.js";
+import { SERVICES, serviceHref, waLink, WHATSAPP_DEFAULT_MESSAGE } from "../data/site.js";
 import { arrowNE } from "./ui.js";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const href = (id) => `/services.html#${id}`;
+const href = (id) => serviceHref(id);
 const svcName = (id) => SERVICES.find((s) => s.id === id)?.name || id;
 
 export const SVC_GROUPS = [
@@ -194,8 +194,6 @@ export function initServices({ container, lenis } = {}) {
   const parts = [...section.querySelectorAll(".svc-part")];
   const imgs = layers.map((l) => l.querySelector("img"));
   const last = SVC_GROUPS.length - 1;
-  const HIDDEN = "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)";
-  const SHOWN = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
 
   const mm = gsap.matchMedia();
 
@@ -219,7 +217,9 @@ export function initServices({ container, lenis } = {}) {
     setActive(0);
 
     const kills = [];
-    gsap.set(layers.slice(1), { clipPath: HIDDEN });
+    // Each new photo slides up over the last one. A full-frame slide keeps
+    // the photo edge clean; a clip reveal left a thin sliver at the bottom.
+    gsap.set(layers.slice(1), { yPercent: 101 });
     const switches = [];
     layers.slice(1).forEach((layer, k) => {
       const part = parts[k];
@@ -234,7 +234,7 @@ export function initServices({ container, lenis } = {}) {
           invalidateOnRefresh: true,
         },
       });
-      tl.fromTo(layer, { clipPath: HIDDEN }, { clipPath: SHOWN, ease: "none" }, 0);
+      tl.fromTo(layer, { yPercent: 101 }, { yPercent: 0, ease: "none" }, 0);
       if (imgEl) tl.fromTo(imgEl, { scale: 1.4 }, { scale: 1, ease: "none" }, 0);
       kills.push(tl);
       const sw = ScrollTrigger.create({
@@ -272,7 +272,7 @@ export function initServices({ container, lenis } = {}) {
         t.scrollTrigger?.kill();
         t.kill?.();
       });
-      gsap.set(layers, { clearProps: "clipPath" });
+      gsap.set(layers, { clearProps: "transform" });
       imgs.forEach((im) => im && gsap.set(im, { clearProps: "transform" }));
       setActive(0);
     };
@@ -284,3 +284,4 @@ export function initServices({ container, lenis } = {}) {
     return () => section.classList.remove("is-calm");
   });
 }
+

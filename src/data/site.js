@@ -82,6 +82,10 @@ export const SERVICE_GROUPS = [
   { id: "scan", label: "Home scan", subtitle: "Home-based intraoral scan in Lahore & Gujranwala" },
 ];
 
+// Every service has its own page under /service/<id>.html (same shape as
+// /service/esthetic-dentistry on the Aventura reference).
+export const serviceHref = (id) => `/service/${id}.html`;
+
 export const SERVICES = [
   {
     id: "clear-aligner-planning",

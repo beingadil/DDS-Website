@@ -11,8 +11,8 @@
 .goal-poster picture,.goal-poster img{display:block; width:100%; height:100%}
 .goal-poster img{object-fit:cover; object-position:center; filter:saturate(.9) brightness(.9)}
 .goal-poster.is-hidden{opacity:0}
-.goal-shade{position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(13,20,28,.8) 0%,rgba(13,20,28,.3) 24%,rgba(13,20,28,0) 44%,rgba(13,20,28,.6) 70%,rgba(13,20,28,.95) 100%),linear-gradient(90deg,rgba(13,20,28,.52) 0%,rgba(13,20,28,0) 46%)}
-.goal-in{position:relative; z-index:1; flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-between; gap:clamp(28px,5vh,56px); width:100%; max-width:1440px; margin:0 auto; padding:clamp(96px,14vh,128px) clamp(32px,8vw,128px) clamp(32px,6vh,64px)}
+.goal-shade{position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(13,20,28,.82) 0%,rgba(13,20,28,.32) 22%,rgba(13,20,28,.04) 40%,rgba(13,20,28,.58) 60%,rgba(13,20,28,.93) 84%,rgba(13,20,28,.98) 100%),linear-gradient(90deg,rgba(13,20,28,.55) 0%,rgba(13,20,28,.14) 48%,rgba(13,20,28,0) 72%)}
+.goal-in{position:relative; z-index:1; flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-between; gap:clamp(20px,3.6vh,40px); width:100%; max-width:1440px; margin:0 auto; padding:clamp(84px,11vh,104px) clamp(32px,7vw,112px) clamp(72px,11vh,108px)}
 .goal-top{display:flex; align-items:flex-start; justify-content:space-between; gap:24px}
 .goal-note-text{margin:0; max-width:29em; padding:16px 24px; border-radius:var(--r-3); font-size:clamp(14px,1.05vw,15.5px); line-height:1.65; color:rgba(242,240,234,.9)}
 .goal-side{flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:16px}
@@ -21,9 +21,9 @@
 .goal-badge-round b{font-family:"instrument-serif",Georgia,serif; font-weight:400; font-size:24px; letter-spacing:-.01em}
 .goal-badge-round span{margin-top:3px; font-family:var(--font-sf-mono),monospace; font-size:8px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:#48535f}
 .goal-badge-note{font-family:var(--font-sf-mono),monospace; font-size:10px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:rgba(242,240,234,.82); text-shadow:0 1px 14px rgba(0,0,0,.6)}
-.goal-main{max-width:1260px}
-.goal-label{margin:0 0 .4em; font-family:"instrument-serif",Georgia,serif; font-weight:400; font-size:clamp(24px,2.6vw,40px); line-height:1; letter-spacing:-.015em; color:var(--sky); text-shadow:0 2px 22px rgba(0,0,0,.5)}
-.goal-text{margin:0; font-family:"instrument-serif",Georgia,serif; font-weight:400; font-size:clamp(32px,4.6vw,64px); line-height:1.06; letter-spacing:-.02em; color:var(--paper); text-shadow:0 2px 34px rgba(0,0,0,.55)}
+.goal-main{max-width:1120px}
+.goal-label{margin:0 0 .35em; font-family:"instrument-serif",Georgia,serif; font-weight:400; font-size:clamp(22px,2.2vw,34px); line-height:1; letter-spacing:-.015em; color:var(--sky); text-shadow:0 2px 22px rgba(0,0,0,.5)}
+.goal-text{margin:0; max-width:26em; font-family:"instrument-serif",Georgia,serif; font-weight:400; font-size:clamp(26px,3.3vw,50px); line-height:1.12; letter-spacing:-.018em; color:var(--paper); text-shadow:0 2px 30px rgba(0,0,0,.55)}
 .goal-w{display:inline-block}
 
 /* Desktop, motion allowed (JS adds .is-scrub): the stage pins, the film grows
@@ -33,14 +33,14 @@
 .goal.is-scrub .goal-media{will-change:clip-path}
 
 @media (max-width:1023px){
-  .goal-in{padding:clamp(96px,15vh,128px) 24px 32px; gap:24px}
+  .goal-in{padding:clamp(84px,12vh,104px) 24px 40px; gap:20px}
   .goal-top{flex-direction:column; gap:16px}
   .goal-note-text{max-width:none; font-size:13px; line-height:1.55}
   .goal-side{flex-direction:row; flex-wrap:wrap; align-items:center; gap:8px 16px}
   .goal-badge-round{width:56px; height:56px}
   .goal-badge-round b{font-size:24px}
-  .goal-label{font-size:24px}
-  .goal-text{font-size:clamp(24px,6.8vw,40px); line-height:1.12}
+  .goal-label{font-size:22px}
+  .goal-text{font-size:clamp(22px,6vw,34px); line-height:1.16; max-width:none}
 }
 
 /* ---- Banner — Aventura large photo + giant heading over the dark fade ----- */
@@ -66,7 +66,7 @@
 .svc-scroll{position:relative; height:325vh}
 .svc-pin{position:sticky; top:0; height:100vh; overflow:hidden; background:#ffffff}
 .svc-left{position:absolute; left:0; top:0; width:50vw; height:100vh; overflow:hidden; z-index:0; background:#ffffff}
-.svc-layer{position:absolute; inset:0; margin:0; overflow:hidden; background:#ffffff; clip-path:polygon(0% 0%,100% 0%,100% 100%,0% 100%)}
+.svc-layer{position:absolute; inset:0; margin:0; overflow:hidden; background:#ffffff; will-change:transform}
 .svc-layer img{display:block; width:100%; height:100%; object-fit:cover; object-position:center; will-change:transform}
 .svc-layer[data-fit="contain"] img{object-fit:contain; padding:10% 8% 14% 6%}
 .svc-layer::after{content:""; position:absolute; inset:0; pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0) 50%,rgba(255,255,255,.55) 84%,#ffffff 100%),linear-gradient(180deg,rgba(255,255,255,0) 50%,rgba(255,255,255,.75) 100%)}

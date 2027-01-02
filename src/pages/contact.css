@@ -1,63 +1,533 @@
-/* Contact page — Aventura + Lava preset. */
+/* Contact page — light Aventura-style layout. */
 .contact-sec {
-  padding: clamp(32px, 5vh, 48px) 0 clamp(64px, 9vh, 96px);
-  background: #ffffff;
+  padding: clamp(64px, 9vw, 112px) 0;
+  background: #eef1f4;
   color: var(--ink);
 }
 
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: clamp(24px, 4vw, 48px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 72px);
   align-items: start;
 }
 
-.contact-card {
-  padding: 24px;
-  border-radius: var(--r-3);
+.contact-info {
+  position: sticky;
+  top: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.contact-title {
+  margin: 0;
+  font-family: var(--font-ivy), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 4.8vw, 68px);
+  line-height: 0.96;
+  letter-spacing: -0.026em;
+  color: #232c36;
+}
+
+.contact-title em {
+  font-style: italic;
+  color: #2f3944;
+}
+
+.contact-lede {
+  margin: 0;
+  max-width: 34em;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #3c4652;
+}
+
+.contact-rows {
+  width: 100%;
+  margin-top: 8px;
+  border-top: 1px solid rgba(13, 20, 28, 0.12);
+}
+
+.contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 4px;
+  border-bottom: 1px solid rgba(13, 20, 28, 0.12);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.25s ease;
+}
+
+a.contact-row:hover {
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 12px;
+}
+
+.contact-row-ico {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(13, 20, 28, 0.08);
+}
+
+.contact-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contact-row-label {
+  font-family: var(--font-sf-mono), monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #48535f;
+}
+
+.contact-row-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: #10151c;
+  word-break: break-word;
+}
+
+.contact-row-note {
+  font-size: 13px;
+  color: #48535f;
+}
+
+.contact-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.contact-phone {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #48535f;
 }
 
 .contact-form {
-  padding: 24px;
-  border-radius: var(--r-3);
   display: flex;
   flex-direction: column;
+  gap: 18px;
+  padding: clamp(22px, 2.6vw, 34px);
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(13, 20, 28, 0.08);
+  box-shadow: 0 30px 60px -48px rgba(13, 20, 28, 0.35);
+}
+
+.contact-form-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-form-title {
+  margin: 0;
+  font-family: var(--font-ivy), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #10151c;
+}
+
+.contact-form-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #48535f;
+}
+
+.cf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  align-self: start;
 }
 
-.contact-field {
-  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+.cf-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.contact-field:focus {
-  background-color: #ffffff;
+.cf-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #2b3642;
+}
+
+.cf-req {
+  color: #0078f0;
+  font-style: normal;
+}
+
+.cf-field {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(13, 20, 28, 0.16);
+  background: #f8f7f4;
+  font-family: inherit;
+  font-size: 14px;
+  color: #10151c;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea.cf-field {
+  height: auto;
+  padding: 12px 14px;
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 120px;
+}
+
+select.cf-field {
+  background-image: linear-gradient(45deg, transparent 50%, #48535f 50%),
+    linear-gradient(135deg, #48535f 50%, transparent 50%);
+  background-position: calc(100% - 16px) calc(50% - 2px), calc(100% - 11px) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.cf-field::placeholder {
+  color: #8a939c;
+}
+
+.cf-field:focus {
+  border-color: #0078f0;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 120, 240, 0.14);
+}
+
+.cf-error {
+  margin: 0;
+  font-size: 13.5px;
+  color: #b42318;
+}
+
+.cf-status {
+  margin: 0;
+  font-size: 13.5px;
+  color: #3c4652;
+}
+
+.cf-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #7a838c;
+}
+
+.contact-submit {
+  width: 100%;
 }
 
 .contact-locations {
-  padding: clamp(32px, 5vh, 48px) 0 clamp(64px, 9vh, 96px);
+  padding: clamp(64px, 9vw, 112px) 0;
   background: #f2f0ea;
+  color: var(--ink);
+}
+
+.contact-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 40px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.contact-sec-head--center {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contact-sec-title {
+  margin: 0;
+  font-family: var(--font-ivy), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 5.4vw, 80px);
+  line-height: 0.92;
+  letter-spacing: -0.028em;
+  color: #232c36;
+}
+
+.contact-sec-title em {
+  font-style: italic;
+  color: #2f3944;
+}
+
+.contact-sec-lede {
+  margin: 0 0 6px;
+  max-width: 30em;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #3c4652;
+}
+
+.contact-locs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .contact-loc {
-  padding: 24px;
-  border-radius: var(--r-3);
   display: flex;
   flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 2.4vw, 30px);
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(13, 20, 28, 0.08);
+  box-shadow: 0 24px 48px -42px rgba(13, 20, 28, 0.3);
+}
+
+.contact-loc-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-loc-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sf-mono), monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #48535f;
+}
+
+.contact-loc-city {
+  margin: 0;
+  font-family: var(--font-ivy), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(32px, 3vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #10151c;
+}
+
+.contact-loc-address {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #2b3642;
+}
+
+.contact-loc-note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #48535f;
+}
+
+.contact-map {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(13, 20, 28, 0.08);
+  background: #e9ecef;
+}
+
+.contact-map-facade {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 220px;
+  padding: 24px;
+  text-align: center;
+}
+
+.contact-map-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #10151c;
+}
+
+.contact-map-copy {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #48535f;
+}
+
+.contact-loc-facts {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-loc-facts div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
   gap: 12px;
 }
 
-.contact-faq {
-  padding: clamp(32px, 5vh, 48px) 0 clamp(64px, 9vh, 96px);
-  background: #dfe7e0;
+.contact-loc-facts dt {
+  font-family: var(--font-sf-mono), monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #48535f;
+  padding-top: 3px;
 }
 
-.contact-faq .hfaq {
-  background: transparent;
+.contact-loc-facts dd {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #3c4652;
+}
+
+.contact-loc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.contact-gbp {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 28px;
+}
+
+.contact-faq {
+  padding: clamp(64px, 9vw, 112px) 0;
+  background: #dfe7e0;
+  color: var(--ink);
+}
+
+/* restyle the details-based FAQ used on the contact page */
+.cfaq {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: var(--wrap);
+  margin: 0 auto;
+}
+
+.cfaq-item {
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(13, 20, 28, 0.08);
+  box-shadow: 0 16px 32px -30px rgba(13, 20, 28, 0.25);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.cfaq-item[open] {
+  box-shadow: 0 22px 40px -30px rgba(13, 20, 28, 0.32);
+}
+
+.cfaq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #10151c;
+  user-select: none;
+}
+
+.cfaq-q::-webkit-details-marker {
+  display: none;
+}
+
+.cfaq-q::marker {
+  content: "";
+}
+
+.cfaq-plus {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid rgba(13, 20, 28, 0.16);
+  background: #f4f2ee;
+}
+
+.cfaq-plus::before,
+.cfaq-plus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 1.5px;
+  background: #10151c;
+  transform: translate(-50%, -50%);
+}
+
+.cfaq-plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.cfaq-item[open] .cfaq-plus::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0;
+}
+
+.cfaq-a {
+  padding: 0 20px 18px;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #3c4652;
 }
 
 @media (max-width: 1023px) {
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .contact-info {
+    position: static;
+  }
+  .cf-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact-locs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form,
+  .contact-row,
+  .contact-loc {
+    transition: none;
   }
 }

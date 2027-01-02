@@ -1,25 +1,27 @@
 import "./gallery.css";
+import "./service.css";
 import { escapeHtml } from "../util.js";
-import { ctaBandHTML, pageHeroHTML } from "../shell.js";
+import { ctaBandHTML } from "../shell.js";
 import { GALLERY_CASES, GALLERY_FILTERS, img } from "../data/site.js";
 import { createPicture } from "../data/picture.js";
 import galleryManifest from "../data/image-manifest.gallery.json" with { type: "json" };
 import { arrowL, arrowNE, arrowR } from "../home/ui.js";
+import { initPageMotion, photoHeroHTML, wordsReveal } from "./page-hero.js";
 
 const picture = createPicture(galleryManifest);
 
-const PILL_ACTIVE =
-  "lg-seg lg-seg--on flex cursor-pointer items-center gap-1.5 px-3 py-2";
-const PILL_INACTIVE =
-  "lg-seg flex cursor-pointer items-center gap-1.5 px-3 py-2";
+const HERO = {
+  img: "lab/crown-check.jpg",
+  alt: "Gloved technician checking a crown margin with tweezers in the lab",
+};
 
 function caseCardHTML(c, i) {
   return `<button type="button" data-case-tag="${c.tag}" data-lightbox-src="${img(c.image)}" data-lightbox-title="${escapeHtml(c.title)}" data-lightbox-note="${escapeHtml(c.note)}" class="gallery-card" data-cursor="Open">
     <figure class="gallery-fig">
-      ${picture(c.image, { alt: c.title, sizes: "(max-width: 640px) 100vw, (max-width: 768px) 50vw, 380px", loading: i < 4 ? "eager" : "lazy", decoding: "async", className: "h-full w-full object-cover" })}
+      ${picture(c.image, { alt: c.title, sizes: "(max-width: 640px) 86vw, (max-width: 1024px) 50vw, 420px", loading: i < 4 ? "eager" : "lazy", decoding: "async" })}
       <span class="gallery-open" aria-hidden="true">${arrowNE(16)}</span>
     </figure>
-    <span class="gallery-meta glass-2 glass-flat">
+    <span class="gallery-meta">
       <span class="gallery-tag font-sf-mono">${String(i + 1).padStart(2, "0")} · ${escapeHtml(c.tagLabel)}</span>
       <span class="gallery-name">${escapeHtml(c.title)}</span>
       <span class="gallery-note">${escapeHtml(c.note)}</span>
@@ -30,36 +32,49 @@ function caseCardHTML(c, i) {
 export function render() {
   const cards = GALLERY_CASES.map(caseCardHTML).join("");
 
-  return `${pageHeroHTML({
-    eyebrow: "Gallery",
-    title: "Real CAD cases from our lab.",
-    subtitle:
-      "Crowns, bridges, implant designs, dentures, splints and aligner setups designed by our technicians. Press any case to see it larger.",
+  return `<div class="sp pg-gallery" data-gallery>
+  ${photoHeroHTML({
+    picture,
+    img: HERO.img,
+    alt: HERO.alt,
+    stats: [
+      ["12", "Case designs"],
+      ["12–24h", "CAD turnaround"],
+    ],
+    lines: [
+      ["Case", true],
+      ["gallery", false],
+    ],
+    titleId: "gallery-title",
   })}
-  <section class="gallery-sec" data-gallery>
-    <div class="wrap gallery-head">
-      <div>
-        <p class="h-eyebrow font-sf-mono"><i></i>CAD gallery</p>
-        <h2 class="gallery-title">Real CAD cases <br><em>from our lab.</em></h2>
-        <p class="gallery-lede">Crowns, bridges, implants, dentures and aligner setups. Press any case to see it larger.</p>
+  <section class="gal">
+    <div class="wrap gal-head">
+      <div class="gal-head-main">
+        <p class="sp-eyebrow"><i></i>CAD gallery</p>
+        <h2 class="gal-title" data-pg-words>${wordsReveal("Real CAD cases")} <em>${wordsReveal("from our lab.")}</em></h2>
+        <p class="gal-lede" data-pg-reveal>Crowns, bridges, implants, dentures and aligner setups designed by our technicians. Press any case to see it larger.</p>
       </div>
-      <div class="gallery-tools">
-        <div id="gallery-filters" class="gallery-filters" role="tablist" aria-label="Case filters"></div>
-        <div class="gallery-arrows">
-          <button type="button" class="gallery-btn" data-gallery-prev aria-label="Previous cases">${arrowL(18)}</button>
-          <button type="button" class="gallery-btn" data-gallery-next aria-label="Next cases">${arrowR(18)}</button>
+      <div class="gal-tools" data-pg-reveal>
+        <div id="gallery-filters" class="gal-filters" role="tablist" aria-label="Case filters"></div>
+        <div class="gal-arrows">
+          <button type="button" class="gal-arrow" data-gallery-prev aria-label="Previous cases">${arrowL(18)}</button>
+          <button type="button" class="gal-arrow" data-gallery-next aria-label="Next cases">${arrowR(18)}</button>
         </div>
       </div>
     </div>
-    <div class="gallery-rail" data-gallery-rail data-lenis-prevent tabindex="0" role="group" aria-label="CAD cases, drag or scroll sideways">${cards}</div>
-    <div class="gallery-progress" aria-hidden="true"><i data-gallery-bar></i></div>
-    <p id="gallery-empty" class="hidden gallery-empty">No cases in this group yet.</p>
+    <div class="gallery-rail" data-gallery-rail data-pg-stagger data-lenis-prevent tabindex="0" role="group" aria-label="CAD cases, drag or scroll sideways">${cards}</div>
+    <div class="wrap">
+      <div class="gallery-progress" aria-hidden="true"><i data-gallery-bar></i></div>
+      <p id="gallery-empty" class="hidden gallery-empty">No cases in this group yet.</p>
+    </div>
   </section>
   ${ctaBandHTML()}
-  <div id="lightbox-root"></div>`;
+  <div id="lightbox-root"></div>
+  </div>`;
 }
 
-export function init({ container, lenis } = {}) {
+export function init({ container } = {}) {
+  const root = document.querySelector(".pg-gallery");
   const rail = document.querySelector("[data-gallery-rail]");
   const bar = document.querySelector("[data-gallery-bar]");
   const prev = document.querySelector("[data-gallery-prev]");
@@ -71,12 +86,12 @@ export function init({ container, lenis } = {}) {
 
   if (!rail) return;
 
+  const motionCleanup = initPageMotion(root, container);
+
   function renderFilters() {
     filtersEl.innerHTML = GALLERY_FILTERS.map((f) => {
       const isActive = f.id === active;
-      return `<button type="button" role="tab" aria-selected="${isActive}" data-filter="${f.id}" class="${isActive ? PILL_ACTIVE : PILL_INACTIVE}">
-        <span class="text-sm font-medium ${isActive ? "text-brand-700" : "text-neutral-600"}">${f.label}</span>
-      </button>`;
+      return `<button type="button" role="tab" aria-selected="${isActive}" data-filter="${f.id}" class="gal-pill${isActive ? " is-on" : ""}">${f.label}</button>`;
     }).join("");
   }
 
@@ -166,4 +181,6 @@ export function init({ container, lenis } = {}) {
       rail.scrollBy({ left: -step(), behavior: "smooth" });
     }
   });
+
+  return motionCleanup;
 }

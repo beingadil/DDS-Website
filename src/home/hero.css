@@ -50,16 +50,20 @@
   .hero-pin,.hero-title,.hero-content{perspective:var(--persp)}
 }
 
-/* Phones: same split hero and pinned scroll as desktop, sized to fit */
+/* Phones: the film is full bleed from the start. The white paper panel and the
+   side note are removed so the headline, the caption and the second stage sit
+   clean on the film with no clipping. */
 @media (max-width:1023px){
   .hero-pin{min-height:560px}
-  .hero-title{padding:0 clamp(12px,3.2vw,48px);font-size:clamp(40px,12.4vw,160px)}
+  .hero-panel{display:none}
+  .hero-media{left:0;width:100%}
+  .hero-title{padding:0 clamp(14px,4vw,48px);font-size:clamp(36px,11.6vw,150px);line-height:.94;color:#fff;mix-blend-mode:normal;text-shadow:0 2px 30px rgba(0,0,0,.45)}
   .hero-content{padding:clamp(80px,11vh,144px) clamp(16px,4vw,48px) clamp(16px,3vh,48px)}
   .hero-stage1{left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:clamp(16px,3.4vh,48px);gap:8px}
   .hero-where{gap:4px}
-  .hero-label{font-size:9px}
-  .hero-places{font-size:clamp(15px,4.4vw,20px)}
-  .hero-note{margin:0;max-width:15em;font-size:12px;line-height:1.45}
+  .hero-label{font-size:9px;color:rgba(255,255,255,.78)}
+  .hero-places{font-size:clamp(15px,4.4vw,20px);color:#fff}
+  .hero-note{display:none}
   .hero-stage2{width:90%}
   .hero-eyebrow{font-size:10px;padding:8px 12px}
   .hero-title2{margin-top:16px;font-size:clamp(32px,8.6vw,104px)}

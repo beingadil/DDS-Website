@@ -1,14 +1,15 @@
 import "./workflow.css";
+import "./service.css";
 import { escapeHtml } from "../util.js";
-import { ctaBandHTML, pageHeroHTML } from "../shell.js";
+import { ctaBandHTML } from "../shell.js";
 import { faqHTML as homeFaqHTML, initFaq } from "../home/faq.js";
 import { img, vid, waLink } from "../data/site.js";
 import { createPicture } from "../data/picture.js";
 import workflowManifest from "../data/image-manifest.workflow.json" with { type: "json" };
-import { icon } from "../icons.js";
 import { arrowNE } from "../home/ui.js";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { initPageMotion, photoHeroHTML, wordsReveal } from "./page-hero.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,12 +23,11 @@ const STEPS = [
   { id: "deliver", title: "Deliver", note: "Packed and sent to your clinic, ready to seat.", img: "scroll/scene-deliver.jpg" },
 ];
 
-// Points along the arc (percent of the SVG viewBox).
 const ARC_X = [5, 27.5, 50, 72.5, 95];
 const ARC_Y = [86.7, 49.2, 36.7, 49.2, 86.7];
 
 function arcStepHTML(s, i) {
-  return `<button type="button" class="wf-step glass-3 glass-flat${i === 0 ? " is-active" : ""}" data-wf-step="${i}" style="left:${ARC_X[i]}%;top:${ARC_Y[i]}%">${escapeHtml(s.title)}</button>`;
+  return `<button type="button" class="wf-step${i === 0 ? " is-active" : ""}" data-wf-step="${i}" style="left:${ARC_X[i]}%;top:${ARC_Y[i]}%">${escapeHtml(s.title)}</button>`;
 }
 
 function arcImageHTML(s, i) {
@@ -37,7 +37,7 @@ function arcImageHTML(s, i) {
 }
 
 function calmStepHTML(s, i) {
-  return `<article class="wf-calm-step">
+  return `<article class="wf-calm-step" data-pg-reveal>
     <figure class="wf-calm-fig">${picture(s.img, { alt: `${s.title} step`, sizes: "(max-width: 767px) 100vw, 50vw", loading: "lazy", decoding: "async", className: "h-full w-full object-cover" })}</figure>
     <div class="wf-calm-body">
       <p class="wf-calm-n font-sf-mono">${String(i + 1).padStart(2, "0")}</p>
@@ -47,35 +47,33 @@ function calmStepHTML(s, i) {
   </article>`;
 }
 
-export function faqHTML(items) {
-  return `<div class="flex w-full flex-col gap-3">
-    ${items
-      .map(
-        (f, i) => `<details class="faq-item reveal rounded-6 border-1 border-neutral-250 bg-neutral-0 px-5 py-4" ${i === 0 ? "open" : ""}>
-          <summary class="flex items-center justify-between gap-4 text-base font-medium text-neutral-800">
-            <span>${f.q}</span>
-            <span class="faq-plus flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50">${icon("plus", 16, "#0078F0")}</span>
-          </summary>
-          <p class="pt-3 text-body text-neutral-500">${f.a}</p>
-        </details>`,
-      )
-      .join("")}
-  </div>`;
-}
+const HERO = {
+  img: "lab/milling-unit.jpg",
+  alt: "Technician loading a ceramic crown into a milling machine in the lab",
+};
 
 export function render() {
-  return `${pageHeroHTML({
-    eyebrow: "Workflow",
-    title: "From scan on WhatsApp to a finished case.",
-    subtitle:
-      "One clear path for every case. You stay in control at each step, and nothing goes into production until you approve the design.",
+  return `<div class="sp pg-workflow">
+  ${photoHeroHTML({
+    picture,
+    img: HERO.img,
+    alt: HERO.alt,
+    stats: [
+      ["5", "Steps, scan to seat"],
+      ["12–24h", "CAD turnaround"],
+    ],
+    lines: [
+      ["Our", true],
+      ["workflow", false],
+    ],
+    titleId: "workflow-title",
   })}
   <section class="wf-arc" data-wf-arc>
     <div class="wf-arc-scroll">
       <div class="wf-arc-pin">
         <div class="wrap wf-arc-head">
-          <p class="h-eyebrow font-sf-mono"><i></i>How a case moves</p>
-          <h2 class="wf-arc-title">From scan to <em>finished case.</em></h2>
+          <p class="sp-eyebrow"><i></i>How a case moves</p>
+          <h2 class="wf-arc-title" data-pg-words>${wordsReveal("From scan to")} <em>${wordsReveal("finished case.")}</em></h2>
         </div>
         <div class="wf-arc-stage">
           <div class="wf-arc-path" aria-hidden="true">
@@ -86,7 +84,7 @@ export function render() {
               ${STEPS.map(arcStepHTML).join("")}
             </div>
           </div>
-          <figure class="wf-arc-screen bezel bezel--sm glass-2 glass-flat">
+          <figure class="wf-arc-screen">
             ${STEPS.map(arcImageHTML).join("")}
           </figure>
           <p class="wf-arc-note" data-wf-note>${escapeHtml(STEPS[0].note)}</p>
@@ -98,8 +96,8 @@ export function render() {
     </div>
     <div class="wf-arc-calm">
       <div class="wrap wf-arc-calm-head">
-        <p class="h-eyebrow font-sf-mono"><i></i>How a case moves</p>
-        <h2 class="wf-arc-calm-title">From scan to <em>finished case.</em></h2>
+        <p class="sp-eyebrow"><i></i>How a case moves</p>
+        <h2 class="wf-arc-calm-title" data-pg-words>${wordsReveal("From scan to")} <em>${wordsReveal("finished case.")}</em></h2>
       </div>
       <div class="wrap wf-arc-calm-list">
         ${STEPS.map(calmStepHTML).join("")}
@@ -107,22 +105,24 @@ export function render() {
     </div>
   </section>
   <section class="wf-stmt" data-wf-stmt>
-    <video class="wf-stmt-video" muted loop playsinline autoplay preload="metadata">
-      <source src="${vid("milling.mp4")}" type="video/mp4" />
-    </video>
-    <span class="wf-stmt-shade" aria-hidden="true"></span>
     <div class="wrap wf-stmt-in">
+      <p class="sp-eyebrow" data-pg-reveal><i></i>Start a case</p>
       <h2 class="wf-stmt-title" data-wf-stmt-title>
         <span class="tline"><span class="tline-in">Send the scan.</span></span>
         <span class="tline"><span class="tline-in"><em>Get the case back.</em></span></span>
       </h2>
+      <p class="wf-stmt-note" data-pg-reveal>Most CAD designs return within 12–24 hours for your approval. Nothing goes into production until you say yes.</p>
+      <div class="pg-actions" data-pg-reveal>
+        <a class="pg-btn pg-btn--ink" href="${waLink("Hello Digital Dental Solution, I would like to start a case. Here are the details:")}" target="_blank" rel="noopener">WhatsApp the lab ${arrowNE(15)}</a>
+        <a class="pg-btn pg-btn--ghost" href="/services.html">See all services</a>
+      </div>
     </div>
   </section>
   <div class="wf-faq">
     ${homeFaqHTML()}
   </div>
   ${ctaBandHTML()}
-  `;
+  </div>`;
 }
 
 export function init({ container, lenis } = {}) {
@@ -187,28 +187,12 @@ export function init({ container, lenis } = {}) {
     });
   }
 
-  // Statement block.
+  // Statement block: word reveal only (no video).
   const stmt = document.querySelector("[data-wf-stmt]");
   if (stmt) {
-    const video = stmt.querySelector("video");
     const lines = [...stmt.querySelectorAll("[data-wf-stmt-title] .tline-in")];
     const scroller = container || document.getElementById("instruct-main-container");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (video) {
-      if (!reduce) {
-        const io = new IntersectionObserver(
-          ([entry]) => {
-            if (entry.isIntersecting) video.play().catch(() => {});
-            else video.pause();
-          },
-          { threshold: 0.02 },
-        );
-        io.observe(stmt);
-      } else {
-        video.autoplay = false;
-        video.pause();
-      }
-    }
     if (!reduce) {
       const mm2 = gsap.matchMedia();
       mm2.add("(prefers-reduced-motion: no-preference)", () => {
@@ -231,5 +215,25 @@ export function init({ container, lenis } = {}) {
     }
   }
 
+  const root = document.querySelector(".pg-workflow");
+  const motionCleanup = initPageMotion(root, container);
   initFaq();
+
+  return () => {
+    motionCleanup?.();
+  };
+}
+
+export function faqHTML(items) {
+  return `<div class="cfaq">
+    ${items
+      .map(
+        (f, i) =>
+          `<details class="cfaq-item"${i === 0 ? " open" : ""}>
+            <summary class="cfaq-q"><span>${escapeHtml(f.q)}</span><span class="cfaq-plus" aria-hidden="true"></span></summary>
+            <p class="cfaq-a">${escapeHtml(f.a)}</p>
+          </details>`,
+      )
+      .join("")}
+  </div>`;
 }

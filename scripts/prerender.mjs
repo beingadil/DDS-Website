@@ -1,8 +1,8 @@
 // Build-time prerender: writes the real shell and page markup into dist/*.html
 // so crawlers and first paint get content without waiting for JavaScript.
 import { createServer } from "vite";
-import { readFile, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
 
 const root = process.cwd();
 
@@ -31,15 +31,16 @@ try {
   const { renderShell } = await server.ssrLoadModule("/src/shell.js");
   const shell = renderShell();
 
-  for (const { file, module: modulePath } of PAGES) {
+  for (const { file, module: modulePath, service } of PAGES) {
     const page = await server.ssrLoadModule(modulePath);
-    const content = page.render();
+    const content = page.render({ service });
     const full = shell.replace(/(<main id="page-main"[^>]*>)(<\/main>)/, (match, open, close) =>
       `${open}${content}${close}`,
     );
     if (full === shell) throw new Error("Prerender: main slot not found in shell.");
 
     const outPath = resolve(root, "dist", file);
+    await mkdir(dirname(outPath), { recursive: true });
     let html = await readFile(outPath, "utf8");
     if (!APP_SLOT.test(html)) throw new Error(`Prerender: app slot not found in ${file}.`);
     html = html.replace(

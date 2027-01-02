@@ -15,7 +15,8 @@ import sharp from "sharp";
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, rmdir, stat, unlink, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
-import { BEFORE_AFTER_CASES, GALLERY_CASES } from "../src/data/site.js";
+import { BEFORE_AFTER_CASES, GALLERY_CASES, SERVICES } from "../src/data/site.js";
+import { SERVICE_GALLERY, SERVICE_PAGE_MEDIA } from "../src/data/service-pages.js";
 
 const ROOT = process.cwd();
 const ASSET_BASE = "/sites/digital-dental-solution";
@@ -52,6 +53,9 @@ const HOME_SVC_IMAGES = [
   "svc/home-scan-dentist.jpg",
 ];
 const GALLERY_IMAGES = GALLERY_CASES.map((c) => c.image);
+const HOME_SERVICE_IMAGES = SERVICES.map((s) => s.image);
+const SERVICE_HERO_IMAGES = Object.values(SERVICE_PAGE_MEDIA).map((m) => m.hero);
+const SERVICE_GALLERY_IMAGES = SERVICE_GALLERY.map((g) => g.img);
 const WORKFLOW_IMAGES = [
   "scroll/scene-scan.jpg",
   "scroll/scene-design.jpg",
@@ -71,16 +75,25 @@ const PAGE_MANIFESTS = {
       "stock/sla-printer-clean.jpg",
       ...HOME_TECH_IMAGES,
       ...HOME_SVC_IMAGES,
+      ...HOME_SERVICE_IMAGES,
       ...GALLERY_IMAGES,
     ],
   },
   gallery: {
     file: join(DATA_DIR, "image-manifest.gallery.json"),
-    keys: [...GALLERY_IMAGES],
+    keys: [...GALLERY_IMAGES, "lab/crown-check.jpg"],
   },
   workflow: {
     file: join(DATA_DIR, "image-manifest.workflow.json"),
-    keys: [...WORKFLOW_IMAGES],
+    keys: [...WORKFLOW_IMAGES, "lab/milling-unit.jpg"],
+  },
+  faq: {
+    file: join(DATA_DIR, "image-manifest.faq.json"),
+    keys: ["lab/aligner-trays.jpg"],
+  },
+  contact: {
+    file: join(DATA_DIR, "image-manifest.contact.json"),
+    keys: ["service/implant-planning.jpg"],
   },
   services: {
     file: join(DATA_DIR, "image-manifest.services.json"),
@@ -91,6 +104,10 @@ const PAGE_MANIFESTS = {
       "lab/quality-check.jpg",
       "svc/home-scan-dentist.jpg",
     ],
+  },
+  service: {
+    file: join(DATA_DIR, "image-manifest.service.json"),
+    keys: [...new Set([...SERVICE_HERO_IMAGES, ...SERVICE_GALLERY_IMAGES])],
   },
 };
 

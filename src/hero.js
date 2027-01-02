@@ -175,8 +175,10 @@ export function initHero({ container, lenis } = {}) {
   }
 
   // ---- Stage 1 → stage 2 pinned scroll (desktop and phone, motion allowed) --
+  // On phones the film is full bleed from the start, so only the headline,
+  // caption and stage 2 move. On desktop the paper panel slides away first.
   const mm = gsap.matchMedia();
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
+  const buildStage = (desktop) => {
     gsap.set(stage2, { autoAlpha: 0 });
     gsap.set(stage2Lines, { yPercent: 112 });
     gsap.set([eyebrow, lede, actions, proof], { autoAlpha: 0, y: 18 });
@@ -195,16 +197,19 @@ export function initHero({ container, lenis } = {}) {
       },
     });
 
-    tl
-      // Stage 1 leaves: title lifts, side notes and caption fade.
-      .fromTo(title1, { yPercent: 0 }, { yPercent: -112, stagger: 0.03, duration: 0.24, immediateRender: false }, 0.01)
+    // Stage 1 leaves: title lifts, side notes and caption fade.
+    tl.fromTo(title1, { yPercent: 0 }, { yPercent: -112, stagger: 0.03, duration: 0.24, immediateRender: false }, 0.01)
       .fromTo([where, note], { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -16, duration: 0.16, stagger: 0.02, immediateRender: false }, 0)
       .fromTo(stage1, { filter: "blur(0px)" }, { filter: "blur(3px)", duration: 0.16, immediateRender: false }, 0)
-      .to(rule, { autoAlpha: 0, duration: 0.1 }, 0.02)
+      .to(rule, { autoAlpha: 0, duration: 0.1 }, 0.02);
+
+    if (desktop) {
       // Paper panel slides off and the film widens to full bleed, pushing in.
-      .fromTo(panel, { xPercent: 0 }, { xPercent: -102, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 0.05)
-      .fromTo(media, { left: "40%", width: "60%" }, { left: "0%", width: "100%", duration: 0.62, ease: "power2.inOut", immediateRender: false }, 0.07)
-      .fromTo(mediaInner, { scale: 1 }, { scale: 1.1, duration: 1, ease: "none", immediateRender: false }, 0)
+      tl.fromTo(panel, { xPercent: 0 }, { xPercent: -102, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 0.05)
+        .fromTo(media, { left: "40%", width: "60%" }, { left: "0%", width: "100%", duration: 0.62, ease: "power2.inOut", immediateRender: false }, 0.07);
+    }
+
+    tl.fromTo(mediaInner, { scale: 1 }, { scale: 1.1, duration: 1, ease: "none", immediateRender: false }, 0)
       // Scrim darkens so the second headline reads on any frame.
       .fromTo(scrim, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.26, immediateRender: false }, 0.48)
       // Stage 2 enters.
@@ -226,5 +231,7 @@ export function initHero({ container, lenis } = {}) {
       });
       gsap.set(mediaInner, { clearProps: "transform" });
     };
-  });
+  };
+  mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => buildStage(true));
+  mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => buildStage(false));
 }

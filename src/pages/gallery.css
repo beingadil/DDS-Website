@@ -1,66 +1,101 @@
-/* Gallery page — Aventura + Lava preset horizontal CAD rail. */
-.gallery-sec {
-  position: relative;
-  background: #ffffff;
+/* Gallery page — light Aventura-style layout with a covered photographic
+   rail of real CAD cases (filter, drag, arrows, lightbox). */
+.gal {
+  background: #eef1f4;
   color: var(--ink);
-  padding: clamp(32px, 5vh, 48px) 0 clamp(64px, 9vh, 96px);
+  padding: clamp(64px, 9vw, 112px) 0 clamp(64px, 9vw, 104px);
 }
 
-.gallery-head {
+.gal-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px 40px;
-  max-width: var(--wrap);
-  margin: 0 auto clamp(24px, 4.6vh, 48px);
-  padding: 0 var(--pad-x);
+  gap: 24px 48px;
 }
 
-.gallery-title {
+.gal-head-main {
+  min-width: 0;
+}
+
+.gal-title {
   margin: 0;
-  font-family: "instrument-serif", Georgia, serif;
+  max-width: 16ch;
+  font-family: var(--font-ivy), Georgia, serif;
   font-weight: 400;
-  font-size: clamp(40px, 5.8vw, 88px);
-  line-height: 0.96;
-  letter-spacing: -0.024em;
-  color: var(--ink);
+  font-size: clamp(40px, 6.2vw, 96px);
+  line-height: 0.92;
+  letter-spacing: -0.028em;
+  color: #232c36;
 }
 
-.gallery-title em {
+.gal-title em {
   font-style: italic;
-  color: #0078f0;
+  color: #2f3944;
 }
 
-.gallery-lede {
-  margin: 16px 0 0;
-  max-width: 42em;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #48535f;
+.gal-lede {
+  margin: 20px 0 0;
+  max-width: 44em;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.65;
+  color: #3c4652;
 }
 
-.gallery-tools {
+.gal-tools {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 12px;
+  gap: 14px;
   flex: none;
 }
 
-.gallery-filters {
+.gal-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   justify-content: flex-end;
 }
 
-.gallery-arrows {
+.gal-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(13, 20, 28, 0.16);
+  background: rgba(255, 255, 255, 0.62);
+  font-family: var(--font-satoshi), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: #3c4652;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.gal-pill:hover {
+  background: #ffffff;
+  color: #10151c;
+}
+
+.gal-pill.is-on {
+  background: #0d141c;
+  border-color: #0d141c;
+  color: #ffffff;
+}
+
+.gal-pill:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.gal-arrows {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.gallery-btn {
+.gal-arrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -69,29 +104,29 @@
   padding: 0;
   border-radius: 999px;
   border: 1px solid rgba(13, 20, 28, 0.2);
-  background: none;
+  background: transparent;
   color: var(--ink);
   cursor: pointer;
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
-.gallery-btn:hover {
+.gal-arrow:hover {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
 }
 
-.gallery-btn:focus-visible {
+.gal-arrow:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
 
 .gallery-rail {
   display: flex;
-  gap: 24px;
+  gap: 20px;
   overflow-x: auto;
-  padding: 4px max(var(--pad-x), calc((100vw - 1296px) / 2)) 12px;
-  scroll-padding-left: max(var(--pad-x), calc((100vw - 1296px) / 2));
+  padding: clamp(32px, 5vw, 56px) max(var(--pad-x), calc((100vw - 1392px) / 2)) 8px;
+  scroll-padding-left: max(var(--pad-x), calc((100vw - 1392px) / 2));
   scrollbar-width: none;
   -ms-overflow-style: none;
   cursor: grab;
@@ -115,10 +150,10 @@
 
 .gallery-card {
   flex: none;
-  width: clamp(280px, 30vw, 430px);
+  width: clamp(270px, 28vw, 400px);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   padding: 0;
   border: 0;
   background: none;
@@ -131,10 +166,11 @@
 .gallery-fig {
   position: relative;
   margin: 0;
-  aspect-ratio: 16 / 10;
-  border-radius: 24px;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
   overflow: hidden;
-  background: #e3e6e2;
+  background: #dfe4e8;
+  border: 1px solid rgba(13, 20, 28, 0.06);
 }
 
 .gallery-fig img {
@@ -152,15 +188,15 @@
 
 .gallery-open {
   position: absolute;
-  right: 16px;
-  top: 16px;
+  right: 14px;
+  top: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
   border-radius: 999px;
-  background: rgba(242, 240, 234, 0.92);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--ink);
   opacity: 0;
   transform: translateY(6px) scale(0.9);
@@ -185,26 +221,26 @@
 .gallery-meta {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-  border-radius: var(--r-3);
+  gap: 6px;
+  padding: 0 2px;
 }
 
 .gallery-tag {
   font-family: var(--font-sf-mono), monospace;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--blue-deep);
+  color: #48535f;
 }
 
 .gallery-name {
-  font-family: "instrument-serif", Georgia, serif;
+  font-family: var(--font-ivy), Georgia, serif;
   font-weight: 400;
-  font-size: clamp(24px, 1.9vw, 28px);
-  line-height: 1.1;
-  color: var(--ink);
+  font-size: clamp(22px, 1.8vw, 28px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: #10151c;
 }
 
 .gallery-note {
@@ -216,7 +252,7 @@
 .gallery-progress {
   position: relative;
   height: 1px;
-  margin: clamp(24px, 4vh, 32px) max(var(--pad-x), calc((100vw - 1296px) / 2)) 0;
+  margin-top: clamp(12px, 2vw, 20px);
   background: rgba(13, 20, 28, 0.14);
   overflow: hidden;
 }
@@ -232,32 +268,35 @@
 }
 
 .gallery-empty {
-  padding-top: 32px;
+  padding: 24px 0 0;
   text-align: center;
   color: #48535f;
 }
 
 /* Static grid fallback: phones and reduced motion. */
 @media (max-width: 1023px), (prefers-reduced-motion: reduce) {
-  .gallery-head {
+  .gal-head {
     flex-direction: column;
     align-items: flex-start;
   }
-  .gallery-tools {
+  .gal-tools {
     width: 100%;
     align-items: flex-start;
   }
-  .gallery-arrows,
+  .gal-filters {
+    justify-content: flex-start;
+  }
+  .gal-arrows,
   .gallery-progress {
     display: none;
   }
   .gallery-rail {
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));
-    gap: 16px;
+    gap: 20px;
     overflow: visible;
     cursor: default;
-    padding-inline: var(--pad-x);
+    padding: clamp(28px, 5vw, 40px) var(--pad-x) 8px;
   }
   .gallery-card {
     width: 100%;
@@ -281,6 +320,13 @@
     transition: none;
   }
   .gallery-open {
+    transition: none;
+  }
+  .gallery-card:hover .gallery-fig img {
+    transform: none;
+  }
+  .gal-pill,
+  .gal-arrow {
     transition: none;
   }
 }

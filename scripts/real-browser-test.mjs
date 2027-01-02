@@ -361,7 +361,109 @@ await sleep(300);
 const mapsAfter = await evaluate("document.querySelectorAll('[data-map-facade] iframe').length");
 check("contact map embeds after Load click", Number(mapsAfter) === 1, `iframes=${mapsAfter}`);
 
-// 7. Mobile: viewport, touch layout, burger opens drawer.
+// 7. Service pages: every /service/<id>.html renders its content and uses the
+// light theme (no dark section background).
+const lightBg = (bg) => {
+  const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(bg || "");
+  if (!m) return true;
+  const alpha = m[4] === undefined ? 1 : Number(m[4]);
+  if (alpha < 0.5) return true;
+  return (Number(m[1]) + Number(m[2]) + Number(m[3])) / 3 >= 200;
+};
+for (const service of SERVICES) {
+  const path = `/service/${service.id}.html`;
+  const data = await audit(path, { wait: 1900 });
+  results.push(data);
+  const linkRaw = await evaluate(
+    `JSON.stringify([...document.querySelectorAll('a[href]')].map(a => a.href).filter(h => h.startsWith(location.origin)))`,
+  );
+  if (typeof linkRaw === "string" && linkRaw.length) {
+    for (const h of JSON.parse(linkRaw)) internalLinks.add(new URL(h).pathname + new URL(h).search + new URL(h).hash);
+  } else {
+    problems.push(`service ${service.id}: could not read internal links`);
+  }
+  if (data.status !== 200) problems.push(`service ${service.id}: HTTP ${data.status}`);
+  if (EXPECT_PRERENDER && !data.prerendered) problems.push(`service ${service.id}: not prerendered`);
+  if (!data.headerMounted) problems.push(`service ${service.id}: header not mounted`);
+  if (data.h1 !== 1) problems.push(`service ${service.id}: h1 count ${data.h1}`);
+  if (!data.ldOk) problems.push(`service ${service.id}: invalid JSON-LD`);
+  if (!data.robots) problems.push(`service ${service.id}: robots meta missing`);
+  if (!data.ogImageAbsolute) problems.push(`service ${service.id}: og:image not absolute`);
+  if (data.badImgs.length) problems.push(`service ${service.id}: broken images ${data.badImgs.join(", ")}`);
+  if (data.missingAlt) problems.push(`service ${service.id}: ${data.missingAlt} images without alt`);
+  if (data.consoleErrors.length) problems.push(`service ${service.id}: console errors ${data.consoleErrors.join(" | ")}`);
+  if (data.failedRequests.length) problems.push(`service ${service.id}: failed requests ${data.failedRequests.join(" | ")}`);
+
+  const sp = JSON.parse(
+    await evaluate(
+      `JSON.stringify({
+        hero: !!document.querySelector('.sp-hero'),
+        heroImg: (() => { const img = document.querySelector('.sp-hero-media img'); return !!img && img.complete && img.naturalWidth > 0; })(),
+        h1: (document.querySelector('.sp-hero-title')?.innerText || '').replace(/\\s+/g, ' ').trim(),
+        titleLines: document.querySelectorAll('.sp-hero-title .sp-tline').length,
+        pointsTitle: (document.querySelector('.sp-points-title')?.innerText || '').replace(/\\s+/g, ' ').trim(),
+        bubbles: [...document.querySelectorAll('.sp-bubble')].map(b => b.innerText.trim()),
+        cards: document.querySelectorAll('.sp-sol-card').length,
+        cardHrefs: [...document.querySelectorAll('.sp-sol-card')].map(a => a.getAttribute('href') || ''),
+        sectionBg: ['.sp-intro', '.sp-solutions', '.sp-cta', '.sp-gallery', '.sp-marquee'].map(sel => {
+          const el = document.querySelector(sel);
+          if (!el) return { sel, bg: 'rgb(255,255,255)', missing: true };
+          let node = el;
+          let bg = getComputedStyle(node).backgroundColor;
+          while (node && (bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent')) { node = node.parentElement; if (node) bg = getComputedStyle(node).backgroundColor; }
+          return { sel, bg };
+        }),
+        solCardBg: getComputedStyle(document.querySelector('.sp-sol-card') || document.body).backgroundColor,
+        overflow: (() => { const c = document.getElementById('instruct-main-container'); return { sw: document.documentElement.scrollWidth, iw: innerWidth, csw: c ? c.scrollWidth : 0, ciw: c ? c.clientWidth : 0 }; })()
+      })`,
+    ),
+  );
+  const serviceOk =
+    sp.hero &&
+    sp.heroImg &&
+    sp.h1 === service.name &&
+    sp.titleLines >= 1 &&
+    sp.bubbles.length === service.bullets.length &&
+    sp.bubbles.every((b, i) => b === service.bullets[i]) &&
+    sp.pointsTitle.toLowerCase().includes('key points') &&
+    sp.cards === 4 &&
+    sp.cardHrefs.every((h) => /^\/service\/[a-z0-9-]+\.html$/.test(h)) &&
+    sp.cardHrefs.every((h) => h !== path);
+  check(
+    `service ${service.id}: hero, key points and 4 related cards`,
+    serviceOk,
+    JSON.stringify({ hero: sp.hero, heroImg: sp.heroImg, h1: sp.h1, bubbles: sp.bubbles.length, cards: sp.cards, cardHrefs: sp.cardHrefs }),
+  );
+  const lightOk =
+    sp.sectionBg.every((s) => !s.missing && lightBg(s.bg)) && lightBg(sp.solCardBg);
+  check(
+    `service ${service.id}: light theme on every section`,
+    lightOk,
+    JSON.stringify({ sectionBg: sp.sectionBg, solCardBg: sp.solCardBg }),
+  );
+}
+
+// 7b. Service pages on a phone: no horizontal overflow.
+for (const service of SERVICES) {
+  await goto(`/service/${service.id}.html`, { width: 390, height: 844, wait: 1400 });
+  const ov = JSON.parse(
+    await evaluate(
+      `JSON.stringify({
+        sw: document.documentElement.scrollWidth,
+        iw: innerWidth,
+        csw: document.getElementById('instruct-main-container')?.scrollWidth || 0,
+        ciw: document.getElementById('instruct-main-container')?.clientWidth || 0
+      })`,
+    ),
+  );
+  check(
+    `mobile service ${service.id} has no horizontal overflow`,
+    ov.sw <= ov.iw + 1 && ov.csw <= ov.ciw + 1,
+    `scrollWidth=${ov.sw}/${ov.csw} innerWidth=${ov.iw}/${ov.ciw}`,
+  );
+}
+
+// 8. Mobile: viewport, touch layout, burger opens drawer.
 for (const [name, path] of [["home", "/"], ["services", "/services.html"]]) {
   const data = await audit(path, { width: 390, height: 844, wait: 1400 });
   checks: {

@@ -16,9 +16,11 @@ const PAGES = {
   workflow: () => import("./pages/workflow.js"),
   contact: () => import("./pages/contact.js"),
   faq: () => import("./pages/faq.js"),
+  service: () => import("./pages/service.js"),
 };
 
-const requested = document.body.dataset.page || "home";
+const rawPage = document.body.dataset.page || "home";
+const [requested, variant] = rawPage.split(":");
 const pageName = PAGES[requested] ? requested : "home";
 const page = await PAGES[pageName]();
 
@@ -30,7 +32,7 @@ app.innerHTML = renderShell();
 
 // 2. Page content into the main slot.
 const mount = document.getElementById("page-main");
-mount.innerHTML = page.render();
+mount.innerHTML = page.render({ service: variant });
 
 // 3. Everything below is not needed for the first paint. Load its code in
 // lazy chunks, then start smooth scroll, the header island, and page scenes.
@@ -57,7 +59,7 @@ async function boot() {
   }
   requestAnimationFrame(raf);
 
-  mountHeader({ page: pageName, lenis });
+  mountHeader({ page: pageName === "service" ? "services" : pageName, lenis });
 
   const [{ initIntro }, { initShell }, { initReveal }, { initCookie }] = await behaviorsPromise;
   initIntro({ lenis });

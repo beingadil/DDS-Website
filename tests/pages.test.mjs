@@ -13,7 +13,14 @@ import { NAV_LINKS, SITE } from "../src/data/site.js";
 
 const root = process.cwd();
 const read = (p) => readFileSync(resolve(root, p), "utf8");
-const htmlFiles = readdirSync(root).filter((f) => f.endsWith(".html")).sort();
+const htmlFiles = [
+  ...readdirSync(root).filter((f) => f.endsWith(".html")),
+  ...(existsSync(resolve(root, "service"))
+    ? readdirSync(resolve(root, "service"))
+        .filter((f) => f.endsWith(".html"))
+        .map((f) => `service/${f}`)
+    : []),
+].sort();
 
 test("manifest lists exactly the root HTML files", () => {
   assert.deepEqual(PAGES.map((p) => p.file).sort(), htmlFiles);

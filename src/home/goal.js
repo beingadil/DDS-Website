@@ -175,7 +175,7 @@ export function initGoal({ container } = {}) {
     const FULL = "inset(0% 0% 0% 0% round 0px)";
     gsap.set(media, { clipPath: FRAME });
     gsap.set(mediaIn, { scale: 1.14 });
-    gsap.set(words, { opacity: 0.22 });
+    gsap.set(words, { opacity: 0.26 });
 
     let duration = FALLBACK_DURATION;
     let targetTime = 0;
@@ -212,7 +212,7 @@ export function initGoal({ container } = {}) {
     const stagger = n > 1 ? (0.94 - wordStart - wordDur) / (n - 1) : 0;
     tl.fromTo(media, { clipPath: FRAME }, { clipPath: FULL, ease: "none", duration: 0.56 }, 0)
       .fromTo(mediaIn, { scale: 1.14 }, { scale: 1, ease: "none", duration: 0.8 }, 0)
-      .fromTo(words, { opacity: 0.22 }, { opacity: 1, stagger, duration: wordDur, ease: "none" }, wordStart);
+      .fromTo(words, { opacity: 0.26 }, { opacity: 1, stagger, duration: wordDur, ease: "none" }, wordStart);
 
     targetTime = tl.scrollTrigger.progress * duration;
 

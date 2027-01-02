@@ -1,0 +1,58 @@
+/* Shared kit for the inner pages (gallery, workflow, FAQ, contact). */
+.pg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--font-satoshi), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.pg-btn--ink {
+  background: #0d141c;
+  color: #ffffff;
+}
+
+.pg-btn--ink:hover {
+  background: #0078f0;
+  color: #ffffff;
+}
+
+.pg-btn--ghost {
+  background: rgba(255, 255, 255, 0.78);
+  color: #10151c;
+  border-color: rgba(13, 20, 28, 0.14);
+}
+
+.pg-btn--ghost:hover {
+  background: #ffffff;
+}
+
+.pg-btn:focus-visible {
+  outline: 2px solid #0078f0;
+  outline-offset: 3px;
+}
+
+.pg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-btn {
+    transition: none;
+  }
+}

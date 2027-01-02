@@ -1,133 +1,156 @@
 import "./contact.css";
+import "./service.css";
 import { icon } from "../icons.js";
 import { escapeHtml } from "../util.js";
-import { pageHeroHTML, ctaBandHTML } from "../shell.js";
+import { ctaBandHTML } from "../shell.js";
 import { faqHTML } from "./workflow.js";
 import { SITE, SERVICES, FAQS, waLink } from "../data/site.js";
+import { createPicture } from "../data/picture.js";
+import contactManifest from "../data/image-manifest.contact.json" with { type: "json" };
+import { arrowNE } from "../home/ui.js";
+import { initPageMotion, photoHeroHTML, wordsReveal } from "./page-hero.js";
 
-const FIELD =
-  "contact-field glass-3 glass-flat w-full rounded-5 border border-neutral-250 bg-neutral-50 px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none transition focus:border-brand-400 focus:bg-white focus:ring-2 focus:ring-brand-100";
-const LABEL = "text-sm font-medium text-neutral-700";
+const picture = createPicture(contactManifest);
+
+const HERO = {
+  img: "service/implant-planning.jpg",
+  alt: "Technician planning an implant case on a monitor in the lab",
+};
 
 function contactRowHTML({ iconName, label, value, href, note }) {
-  const inner = `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-3 bg-brand-50">${icon(iconName, 18, "#0078F0")}</div>
-    <div class="flex min-w-0 flex-col">
-      <p class="font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-neutral-400">${label}</p>
-      <p class="truncate text-sm font-medium text-neutral-800">${value}</p>
-      ${note ? `<p class="text-xs text-neutral-500">${note}</p>` : ""}
-    </div>`;
+  const inner = `<span class="contact-row-ico">${icon(iconName, 18, "#0078F0")}</span>
+    <span class="contact-row-body">
+      <span class="contact-row-label font-sf-mono">${label}</span>
+      <span class="contact-row-value">${value}</span>
+      ${note ? `<span class="contact-row-note">${note}</span>` : ""}
+    </span>`;
   return href
-    ? `<a href="${href}" ${href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""} class="flex items-center gap-3 rounded-6 p-2 transition-colors hover:bg-neutral-50">${inner}</a>`
-    : `<div class="flex items-center gap-3 p-2">${inner}</div>`;
+    ? `<a href="${href}" ${href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""} class="contact-row">${inner}</a>`
+    : `<div class="contact-row">${inner}</div>`;
 }
 
 export function render() {
-  return `${pageHeroHTML({
-    eyebrow: "Contact",
-    title: "Talk to the lab on WhatsApp.",
-    subtitle:
-      "Send your case, ask about a service or book a home intraoral scan in Lahore or Gujranwala. There is no online payment on this website — we confirm price and delivery time on WhatsApp.",
+  return `<div class="sp pg-contact">
+  ${photoHeroHTML({
+    picture,
+    img: HERO.img,
+    alt: HERO.alt,
+    stats: [
+      ["Mon–Sat", "Lab hours"],
+      ["12–24h", "CAD turnaround"],
+    ],
+    lines: [
+      ["Talk to", true],
+      ["the lab", false],
+    ],
+    titleId: "contact-title",
   })}
   <section class="contact-sec">
     <div class="wrap contact-grid">
-      <div class="flex flex-col gap-5">
-        <div class="glass-2 glass-flat contact-card">
-          <div class="flex flex-col gap-3">
-            <div class="flex h-11 w-11 items-center justify-center rounded-3 bg-brand-50 ring-1 ring-brand-100">${icon("chat-bubble-oval-left", 20, "#0078F0")}</div>
-            <h2 class="font-ivy-pesto text-[32px] leading-[1.15] text-neutral-900">WhatsApp is the fastest way</h2>
-            <p class="text-sm leading-relaxed text-neutral-600">Send scans, photos, prescriptions or a simple question. We reply during working hours and confirm every case before work starts.</p>
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="${waLink("Hello Digital Dental Solution, I would like to ask about a case.")}" target="_blank" rel="noopener" class="glass-btn glass-btn--green inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold">
-                ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>WhatsApp us</span>
-              </a>
-              <span class="font-sf-mono text-xs text-neutral-500">${SITE.phoneDisplay}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-2 glass-flat contact-card">
+      <div class="contact-info">
+        <p class="sp-eyebrow"><i></i>Contact</p>
+        <h2 class="contact-title" data-pg-words>${wordsReveal("Send scans.")} <em>${wordsReveal("Ask anything.")}</em></h2>
+        <p class="contact-lede" data-pg-reveal>WhatsApp is the fastest way. Send scans, photos, prescriptions or a simple question. We reply during working hours and confirm every case before work starts.</p>
+        <div class="contact-rows" data-pg-reveal>
           ${contactRowHTML({ iconName: "phone", label: "Phone / WhatsApp", value: SITE.phoneDisplay, href: waLink("Hello Digital Dental Solution, I would like to ask about a case."), note: "Fastest way to send scans and case details" })}
           ${contactRowHTML({ iconName: "envelope", label: "Email", value: SITE.email, href: `mailto:${SITE.email}`, note: "For scan links and large files" })}
           ${contactRowHTML({ iconName: "clock", label: "Working hours", value: SITE.hours })}
         </div>
+        <div class="contact-cta" data-pg-reveal>
+          <a href="${waLink("Hello Digital Dental Solution, I would like to ask about a case.")}" target="_blank" rel="noopener" class="pg-btn pg-btn--ink">
+            ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>WhatsApp us</span>${arrowNE(15)}
+          </a>
+          <span class="contact-phone font-sf-mono">${SITE.phoneDisplay}</span>
+        </div>
       </div>
 
-      <form id="enquiry-form" class="glass-2 glass-flat contact-form" novalidate>
-        <div class="flex flex-col gap-1">
-          <h2 class="font-ivy-pesto text-[32px] leading-[1.15] text-neutral-900">Send a case enquiry</h2>
-          <p class="text-sm text-neutral-500">Fill this short form, then press the button. WhatsApp opens with your message ready to send.</p>
+      <form id="enquiry-form" class="contact-form" data-pg-reveal novalidate>
+        <div class="contact-form-head">
+          <h2 class="contact-form-title">Send a case enquiry</h2>
+          <p class="contact-form-sub">Fill this short form, then press the button. WhatsApp opens with your message ready to send.</p>
         </div>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="flex flex-col gap-1.5">
-            <label class="${LABEL}" for="enq-name">Your name <span class="text-brand-600">*</span></label>
-            <input id="enq-name" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Dr. Ayesha Khan" class="${FIELD}">
+        <div class="cf-grid">
+          <div class="cf-row">
+            <label class="cf-label" for="enq-name">Your name <span class="cf-req">*</span></label>
+            <input id="enq-name" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Dr. Ayesha Khan" class="cf-field">
           </div>
-          <div class="flex flex-col gap-1.5">
-            <label class="${LABEL}" for="enq-clinic">Clinic or patient</label>
-            <input id="enq-clinic" name="clinic" type="text" autocomplete="organization" placeholder="Smile Dental Studio, Lahore" class="${FIELD}">
+          <div class="cf-row">
+            <label class="cf-label" for="enq-clinic">Clinic or patient</label>
+            <input id="enq-clinic" name="clinic" type="text" autocomplete="organization" placeholder="Smile Dental Studio, Lahore" class="cf-field">
           </div>
         </div>
-        <div class="flex flex-col gap-1.5">
-          <label class="${LABEL}" for="enq-service">Service <span class="text-brand-600">*</span></label>
-          <select id="enq-service" name="service" required class="${FIELD} appearance-none">
+        <div class="cf-row">
+          <label class="cf-label" for="enq-service">Service <span class="cf-req">*</span></label>
+          <select id="enq-service" name="service" required class="cf-field">
             <option value="" disabled selected>Choose a service</option>
             ${SERVICES.map((s) => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join("")}
             <option value="Other / not sure yet">Other / not sure yet</option>
           </select>
         </div>
-        <div class="flex flex-col gap-1.5">
-          <label class="${LABEL}" for="enq-message">Case details <span class="text-brand-600">*</span></label>
-          <textarea id="enq-message" name="message" rows="4" required maxlength="1200" placeholder="Tooth numbers, shade, scan type, city for a home visit, and when you need the case." class="${FIELD} resize-y"></textarea>
+        <div class="cf-row">
+          <label class="cf-label" for="enq-message">Case details <span class="cf-req">*</span></label>
+          <textarea id="enq-message" name="message" rows="4" required maxlength="1200" placeholder="Tooth numbers, shade, scan type, city for a home visit, and when you need the case." class="cf-field"></textarea>
         </div>
-        <p id="enq-error" class="hidden text-sm text-red-600" role="alert">Please add your name, a service and the case details.</p>
-        <button type="submit" class="glass-btn glass-btn--ink inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold">
+        <p id="enq-error" class="hidden cf-error" role="alert">Please add your name, a service and the case details.</p>
+        <button type="submit" class="pg-btn pg-btn--ink contact-submit">
           ${icon("chat-bubble-oval-left", 16, "#ffffff")}<span>Send on WhatsApp</span>
         </button>
-        <p id="enq-status" class="hidden text-sm text-neutral-500" role="status"></p>
-        <p class="text-xs text-neutral-400">No online payment. We reply on WhatsApp to confirm the price and the delivery time.</p>
+        <p id="enq-status" class="hidden cf-status" role="status"></p>
+        <p class="cf-note">No online payment. We reply on WhatsApp to confirm the price and the delivery time.</p>
       </form>
     </div>
   </section>
 
   <section class="contact-locations">
     <div class="wrap">
-      <div class="flex flex-col items-center gap-2 pb-8 text-center">
-        <p class="reveal font-sf-mono text-xs uppercase tracking-wider text-brand-600">Our locations</p>
-        <h2 class="reveal pb-0.5 text-center font-ivy-pesto text-h2 font-normal leading-[1.3]">Find the lab</h2>
-        <p class="reveal text-sm text-neutral-500">Directions, parking and a map for each location.</p>
+      <div class="contact-sec-head">
+        <div>
+          <p class="sp-eyebrow"><i></i>Our locations</p>
+          <h2 class="contact-sec-title" data-pg-words>${wordsReveal("Find")} <em>${wordsReveal("the lab.")}</em></h2>
+          <p class="contact-sec-lede" data-pg-reveal>Directions, parking and a map for each location.</p>
+        </div>
       </div>
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div class="contact-locs">
         ${SITE.locations
           .map(
-            (l) => `<div class="glass-2 glass-flat contact-loc">
-              <div class="flex items-center gap-2">
-                ${icon("map-pin", 16, "#0078F0")}
-                <span class="font-sf-mono text-[10px] font-semibold uppercase tracking-wider text-brand-700">${l.label}</span>
+            (l) => `<article class="contact-loc" data-pg-reveal>
+              <div class="contact-loc-head">
+                <span class="contact-loc-label">
+                  ${icon("map-pin", 16, "#0078F0")} ${l.label}
+                </span>
+                <h3 class="contact-loc-city">${l.city}</h3>
               </div>
-              <p class="font-ivy-pesto text-[28px] leading-[1.1] text-neutral-900">${l.city}</p>
-              <p class="text-sm text-neutral-600">${l.address}</p>
-              <p class="text-xs leading-relaxed text-neutral-500">${l.note}</p>
-              <div class="overflow-hidden rounded-6 border border-neutral-200" data-map-facade>
-                <div class="flex h-[240px] flex-col items-center justify-center gap-3 bg-neutral-100 p-4 text-center">
-                  <p class="text-sm font-medium text-neutral-800">Map of ${escapeHtml(l.city)}</p>
-                  <p class="max-w-xs text-xs leading-relaxed text-neutral-500">The interactive map is loaded from Google Maps only when you ask for it — nothing is sent to Google before that.</p>
-                  <button type="button" class="glass-btn glass-btn--ink inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold" data-map-load data-map-src="${escapeHtml(l.mapEmbed)}" data-map-title="Map of ${escapeHtml(l.city)}">Load map</button>
+              <p class="contact-loc-address">${l.address}</p>
+              <p class="contact-loc-note">${l.note}</p>
+              <div class="contact-map" data-map-facade>
+                <div class="contact-map-facade">
+                  <p class="contact-map-title">Map of ${escapeHtml(l.city)}</p>
+                  <p class="contact-map-copy">The interactive map is loaded from Google Maps only when you ask for it — nothing is sent to Google before that.</p>
+                  <button type="button" class="pg-btn pg-btn--ink" data-map-load data-map-src="${escapeHtml(l.mapEmbed)}" data-map-title="Map of ${escapeHtml(l.city)}">Load map</button>
                 </div>
               </div>
-              <div class="flex flex-col gap-2 text-sm text-neutral-600">
-                <p><span class="font-medium text-neutral-800">Directions:</span> ${l.directions}</p>
-                <p><span class="font-medium text-neutral-800">Parking:</span> ${l.parking}</p>
+              <dl class="contact-loc-facts">
+                <div>
+                  <dt>Directions</dt>
+                  <dd>${l.directions}</dd>
+                </div>
+                <div>
+                  <dt>Parking</dt>
+                  <dd>${l.parking}</dd>
+                </div>
+              </dl>
+              <div class="contact-loc-actions">
+                <a href="${escapeHtml(l.mapLink)}" target="_blank" rel="noopener" class="pg-btn pg-btn--ghost">
+                  Open in Google Maps ${arrowNE(14)}
+                </a>
               </div>
-              <div class="flex flex-wrap gap-3">
-                <a href="${escapeHtml(l.mapLink)}" target="_blank" rel="noopener" class="glass-btn glass-btn--ink inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold">Open in Google Maps</a>
-              </div>
-            </div>`,
+            </article>`,
           )
           .join("")}
       </div>
       ${
         SITE.googleBusinessProfile
-          ? `<div class="mt-6 flex justify-center"><a href="${SITE.googleBusinessProfile}" target="_blank" rel="noopener" class="glass-btn glass-btn--ink inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold">View our Google Business Profile</a></div>`
+          ? `<div class="contact-gbp"><a href="${SITE.googleBusinessProfile}" target="_blank" rel="noopener" class="pg-btn pg-btn--ink">View our Google Business Profile ${arrowNE(15)}</a></div>`
           : ""
       }
     </div>
@@ -135,18 +158,21 @@ export function render() {
 
   <section class="contact-faq">
     <div class="wrap">
-      <div class="flex flex-col items-center gap-2 pb-8 text-center">
-        <p class="reveal font-sf-mono text-xs uppercase tracking-wider text-brand-600">FAQ</p>
-        <h2 class="reveal pb-0.5 text-center font-ivy-pesto text-h2 font-normal leading-[1.3]">Before you message us</h2>
+      <div class="contact-sec-head contact-sec-head--center">
+        <div>
+          <p class="sp-eyebrow"><i></i>FAQ</p>
+          <h2 class="contact-sec-title" data-pg-words>${wordsReveal("Before you")} <em>${wordsReveal("message us.")}</em></h2>
+        </div>
       </div>
       ${faqHTML(FAQS.slice(0, 4))}
     </div>
   </section>
+
   ${ctaBandHTML()}
-  `;
+  </div>`;
 }
 
-export function init() {
+export function init({ container } = {}) {
   document.querySelectorAll("[data-map-load]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const wrap = btn.closest("[data-map-facade]");
@@ -204,4 +230,7 @@ export function init() {
     status.textContent = "WhatsApp is opening in a new tab. Press send there to finish your message.";
     status.classList.remove("hidden");
   });
+
+  const root = document.querySelector(".pg-contact");
+  return initPageMotion(root, container);
 }

@@ -110,7 +110,7 @@ function Header({ page, lenis }) {
             rel="noopener"
             variant="primary"
             size="sm"
-            className="header-wa max-md:hidden bg-[#128C7E] text-white hover:bg-[#0F7A6A]"
+            className="header-wa max-md:hidden bg-[#0d141c] text-white hover:bg-[#0078f0]"
             icon={whatsappIcon}
             endContent={<Icon icon="externalLink" size="sm" />}
           />
